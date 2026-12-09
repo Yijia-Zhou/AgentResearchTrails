@@ -55,9 +55,12 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
   - Zenodo DOI / URL: `[Pending release / 待发布后填入]`
 
 - **Public Case Materials Copy / 案例材料公开副本**:
-  - Directory / Archive: `case-materials-public-2026-12-09` (39 files, ~981 MB, 14 sanitized archives + `公开版说明.md` + `公开版哈希对照.csv`)
+  - File: `case-materials-public-2026-12-09.zip` (1,025,372,535 bytes / ~977.9 MiB; 39 top-level items including 14 sanitized archives + `公开版说明.md` + `公开版哈希对照.csv` + `case-materials-public-2026-12-09.files.json`)
+  - Archive SHA-256: `b6cfe63022e7f22ec20cbf24bd7e814656bce427d891148fd63d66b9d92e5159`
   - PBE Round-3 combined archive (5 parts reassembled): 436,152,135 bytes, SHA-256 `7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c`
-  - GitHub / Zenodo URL: `[Pending release / 待发布后填入]`
+  - GitHub Release Page: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0
+  - Direct Archive URL: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/case-materials-public-2026-12-09.zip
+  - Zenodo DOI / URL: `[Pending release / 待发布后填入]`
 
 ## Sanitization, Provenance & Open Attribution / 脱敏、来源与署名说明
 

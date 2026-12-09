@@ -26,9 +26,11 @@ Large archival bundles are published via **GitHub Releases** (outside git histor
 
 - **Release [`v1.0.0`](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0)**:
   - `research-session-logs-public-2026-12-06.zip` (20,231,740 bytes, 77 sessions: 12 main + 65 sub-sessions; 38,891 logical events; 61,572 raw records)
-  - SHA-256: `aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6`
-  - Direct download: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip
-- **Public Case Materials Copy** (`case-materials-public-2026-12-09`, 39 files, ~981 MB, PBE Round-3 5-part combined SHA-256 `7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c`): pending release packaging / Zenodo upload.
+    - SHA-256: `aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6`
+    - Direct download: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip
+  - `case-materials-public-2026-12-09.zip` (1,025,372,535 bytes / ~977.9 MiB, 39 top-level items: 14 sanitized case archives, redaction notes, hash mapping CSV, and `.files.json`; PBE Round-3 5-part combined SHA-256 `7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c`)
+    - SHA-256: `b6cfe63022e7f22ec20cbf24bd7e814656bce427d891148fd63d66b9d92e5159`
+    - Direct download: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/case-materials-public-2026-12-09.zip
 
 ## Reproducing the Static Site Build / 静态导出复现
 
