@@ -1,0 +1,34 @@
+[
+ {
+  "title": "PBE 局部条件（证明） / PBE local condition (proof)",
+  "sessionIds": [
+   "be05b716-e307-4344-af85-b62d14bd4ca2",
+   "a1ec2ea6-202e-4679-a67c-f26f95b743ed",
+   "82a5409e-dc35-4cb8-abf6-7c293c2bd604"
+  ]
+ },
+ {
+  "title": "PN4 五维 MUB 熵（证明） / PN4 five-dimensional MUB entropy (proof)",
+  "sessionIds": [
+   "f97ea4d6-1a22-402f-a220-8ffff106687c",
+   "be0e9c81-9845-4f2c-a2a3-e307951446c1",
+   "3d185685-02a4-433b-aa2d-1e78dd48af12",
+   "e2170f6f-8505-4abb-a933-ba9d7a712b7e",
+   "6677b976-2ebb-4851-a0fc-52e70e4a3438",
+   "3ae3f10d-f107-47f1-a532-7e6635f97509",
+   "1bb44ccf-75b6-4dfc-a7be-842fc0cff71c"
+  ]
+ },
+ {
+  "title": "C356 泛函审计（零结果审计） / C356 functional audit (null-result audit)",
+  "sessionIds": [
+   "7b437f2f-ee1e-4620-af5c-30e531b2f4a4"
+  ]
+ },
+ {
+  "title": "RNN 混沌起点（未定论） / RNN onset of chaos (inconclusive)",
+  "sessionIds": [
+   "b5b0b2dc-1214-4f3a-a5e4-f8b3b48db251"
+  ]
+ }
+]

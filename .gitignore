@@ -1,0 +1,9 @@
+dist/
+node_modules/
+*.zip
+*.zip.*
+__pycache__/
+*.pyc
+.wrangler/
+.DS_Store
+Thumbs.db
