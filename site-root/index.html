@@ -623,8 +623,52 @@
 
     .milestone-item {
       position: relative;
-      padding-left: 0.95rem;
+      padding-left: 0;
       border-left: 2px solid var(--line);
+      transition: border-color 140ms ease;
+    }
+
+    .milestone-item:hover {
+      border-left-color: var(--accent);
+    }
+
+    .milestone-link {
+      display: block;
+      padding: 0.28rem 0.55rem 0.34rem 0.9rem;
+      border-radius: 0 7px 7px 0;
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 140ms ease;
+    }
+
+    .milestone-link:hover {
+      background: var(--panel-soft);
+      text-decoration: none;
+    }
+
+    .milestone-link:hover .milestone-text {
+      color: var(--accent-hover);
+    }
+
+    .milestone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .milestone-jump {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 140ms ease, transform 140ms ease;
+    }
+
+    .milestone-link:hover .milestone-jump {
+      color: var(--accent);
+      transform: translateX(1px);
     }
 
     .milestone-kind {
@@ -633,7 +677,13 @@
       font-weight: 600;
       border-radius: 4px;
       padding: 0.08rem 0.42rem;
-      margin-bottom: 0.25rem;
+    }
+
+    .milestone-kind-mini {
+      font-size: 0.69rem;
+      padding: 0.05rem 0.36rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .kind-turning {
@@ -661,13 +711,123 @@
       font-size: 0.88rem;
       line-height: 1.55;
       color: var(--ink);
+      transition: color 140ms ease;
+    }
+
+    /* Expandable full list of all trail nodes per study */
+    .milestones-all {
+      margin-top: 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-soft);
+    }
+
+    .milestones-all[open] {
+      background: var(--panel);
+      border-color: var(--line-strong);
+    }
+
+    .milestones-all-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .milestones-all-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .milestones-all-summary::before {
+      content: "▸";
+      font-size: 0.78rem;
+      transition: transform 150ms ease;
+      flex-shrink: 0;
+    }
+
+    .milestones-all[open] > .milestones-all-summary::before {
+      transform: rotate(90deg);
+    }
+
+    .milestones-all-summary:hover {
+      text-decoration: underline;
+    }
+
+    .milestones-all-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.25rem 0.45rem 0.45rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .milestone-all-item {
+      margin: 0;
+    }
+
+    .milestone-all-link {
+      display: flex;
+      align-items: baseline;
+      gap: 0.42rem;
+      padding: 0.34rem 0.45rem;
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 0.81rem;
+      line-height: 1.42;
+      text-decoration: none;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .milestone-all-link:hover {
+      background: var(--soft);
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    .milestone-all-ord {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .milestone-all-title {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .milestone-all-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .milestone-all-link:hover .milestone-all-meta {
+      color: var(--accent);
     }
 
     .milestones-foot {
       margin-top: auto;
-      padding-top: 0.85rem;
-      font-size: 0.78rem;
-      color: var(--muted);
+      padding-top: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .milestones-viewer-link {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 600;
+      color: var(--accent);
     }
 
     /* Two-column guide section: Reading & Querying */
@@ -1063,37 +1223,190 @@
           <div class="case-right">
             <h4 class="milestones-heading bi-inline">
               <span data-lang="zh-CN">代表性轨迹节点</span>
-              <span data-lang="en">Curated Milestones</span>
+              <span data-lang="en">Representative Trail Nodes</span>
             </h4>
             <ul class="milestones-list">
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">同一点上两条求导路径符号相反（固定 <em>s</em> 为正、固定 <em>σ</em> 为负），并经 Libxc 偏导复核。</p>
-                <p class="milestone-text" data-lang="en">Opposite signs on the two differentiation paths at the same point (fixed <em>s</em> &gt; 0, fixed <em>σ</em> &lt; 0), cross-checked with Libxc partial derivatives.</p>
+                <a class="milestone-link" href="./pbe/#ref=sf1.WyJiZTA1YjcxNi1lMzA3LTQzNDQtYWY4NS1iNjJkMTRiZDRjYTIiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDItMzQtMzQtYmUwNWI3MTYtZTMwNy00MzQ0LWFmODUtYjYyZDE0YmQ0Y2EyLmpzb25sIiwxNDZd">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">同一点上两条求导路径符号相反（固定 <em>s</em> 为正、固定 <em>σ</em> 为负），并经 Libxc 偏导复核。</p>
+                  <p class="milestone-text" data-lang="en">Opposite signs on the two differentiation paths at the same point (fixed <em>s</em> &gt; 0, fixed <em>σ</em> &lt; 0), cross-checked with Libxc partial derivatives.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-verification">
-                  <span data-lang="zh-CN">验证</span>
-                  <span data-lang="en">Verification</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">173,149 盒全域区间证书完成，最小重放包在干净目录复现通过；审查 B 将同一批叶节点下界提高至 3/8000。</p>
-                <p class="milestone-text" data-lang="en">Whole-domain 173,149-leaf interval certificate and clean-directory minimal replay pass; Review B raises the bound on the same leaves to 3/8000.</p>
+                <a class="milestone-link" href="./pbe/#ref=sf1.WyI4MmE1NDA5ZS1kYzM1LTRjYjgtYWJmNi03YzI5M2MyYmQ2MDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDctNTYtNDYtODJhNTQwOWUtZGMzNS00Y2I4LWFiZjYtN2MyOTNjMmJkNjA0Lmpzb25sIiwzN10">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verification</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#06 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">173,149 盒全域区间证书完成，最小重放包在干净目录复现通过；审查 B 将同一批叶节点下界提高至 3/8000。</p>
+                  <p class="milestone-text" data-lang="en">Whole-domain 173,149-leaf interval certificate and clean-directory minimal replay pass; Review B raises the bound on the same leaves to 3/8000.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">Lean 证明固定 <em>s</em> 二阶导表达式与两个检查器恒等，并经全新子代理盲读交付包与引用核查。</p>
-                <p class="milestone-text" data-lang="en">Lean proves the fixed-<em>s</em> second-derivative expression identical to both checkers, followed by a blind readability review and citation check.</p>
+                <a class="milestone-link" href="./pbe/#ref=sf1.WyI4MmE1NDA5ZS1kYzM1LTRjYjgtYWJmNi03YzI5M2MyYmQ2MDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDctNTYtNDYtODJhNTQwOWUtZGMzNS00Y2I4LWFiZjYtN2MyOTNjMmJkNjA0Lmpzb25sIiw2MTld">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#07 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">Lean 证明固定 <em>s</em> 二阶导表达式与两个检查器恒等，并经全新子代理盲读交付包与引用核查。</p>
+                  <p class="milestone-text" data-lang="en">Lean proves the fixed-<em>s</em> second-derivative expression identical to both checkers, followed by a blind readability review and citation check.</p>
+                </a>
               </li>
             </ul>
-            <div class="milestones-foot bi-inline">
-              <span data-lang="zh-CN">完整站内含 9 条专家标注节点（3 转折 · 6 验证）</span>
-              <span data-lang="en">Full sub-site includes 9 curated annotations (3 turning points · 6 verifications)</span>
+            <details class="milestones-all">
+              <summary class="milestones-all-summary">
+                <span class="milestones-all-summary-text bi-inline">
+                  <span data-lang="zh-CN">展开全部 9 条代表性节点（3 转折 · 6 验证）</span>
+                  <span data-lang="en">Show all 9 trail nodes (3 turning · 6 verification)</span>
+                </span>
+              </summary>
+              <ol class="milestones-all-list">
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyJiZTA1YjcxNi1lMzA3LTQzNDQtYWY4NS1iNjJkMTRiZDRjYTIiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDItMzQtMzQtYmUwNWI3MTYtZTMwNy00MzQ0LWFmODUtYjYyZDE0YmQ0Y2EyLmpzb25sIiwxNDZd">
+                    <span class="milestone-all-ord">#01</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">同一点上两条求导路径符号相反</span>
+                      <span data-lang="en">Opposite signs on the two differentiation paths at the same point</span>
+                    </span>
+                    <span class="milestone-all-meta">01-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyJiZTA1YjcxNi1lMzA3LTQzNDQtYWY4NS1iNjJkMTRiZDRjYTIiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDItMzQtMzQtYmUwNWI3MTYtZTMwNy00MzQ0LWFmODUtYjYyZDE0YmQ0Y2EyLmpzb25sIiwyNDhd">
+                    <span class="milestone-all-ord">#02</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">从点级结果扩展到全域区间证书</span>
+                      <span data-lang="en">From a point result to a whole-domain interval certificate</span>
+                    </span>
+                    <span class="milestone-all-meta">01-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyJlYzAxZWQyZi1iN2ZhLTQzNjgtYTU2ZS1mM2M1ZTExZDkxMzUiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDItMzctMjUtZWMwMWVkMmYtYjdmYS00MzY4LWE1NmUtZjNjNWUxMWQ5MTM1Lmpzb25sIiwzOTVd">
+                    <span class="milestone-all-ord">#03</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">子代理用 Libxc 偏导复核同点异号</span>
+                      <span data-lang="en">A subagent cross-checks the sign split with Libxc partial derivatives</span>
+                    </span>
+                    <span class="milestone-all-meta">01-01-A02 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyJiZTA1YjcxNi1lMzA3LTQzNDQtYWY4NS1iNjJkMTRiZDRjYTIiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDItMzQtMzQtYmUwNWI3MTYtZTMwNy00MzQ0LWFmODUtYjYyZDE0YmQ0Y2EyLmpzb25sIiw1Mzhd">
+                    <span class="milestone-all-ord">#04</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">首轮裁决：重建的 H₂ 上 EVI 差值来自求导路径</span>
+                      <span data-lang="en">Round-1 verdict: on the rebuilt H₂ the EVI difference comes from the differentiation path</span>
+                    </span>
+                    <span class="milestone-all-meta">01-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyJhMWVjMmVhNi0yMDJlLTQ2NzktYTY3Yy1mMjZmOTViNzQzZWQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDMtNTMtNDAtYTFlYzJlYTYtMjAyZS00Njc5LWE2N2MtZjI2Zjk1Yjc0M2VkLmpzb25sIiw0MTld">
+                    <span class="milestone-all-ord">#05</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">最小重放包在干净目录重放通过</span>
+                      <span data-lang="en">Minimal replay package passes in a clean directory</span>
+                    </span>
+                    <span class="milestone-all-meta">01-02 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyI4MmE1NDA5ZS1kYzM1LTRjYjgtYWJmNi03YzI5M2MyYmQ2MDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDctNTYtNDYtODJhNTQwOWUtZGMzNS00Y2I4LWFiZjYtN2MyOTNjMmJkNjA0Lmpzb25sIiwzN10">
+                    <span class="milestone-all-ord">#06</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">审查 B：同一批 173,149 叶的下界提高到 3/8000</span>
+                      <span data-lang="en">Review B: the bound on the same 173,149 leaves rises to 3/8000</span>
+                    </span>
+                    <span class="milestone-all-meta">01-03 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyI4MmE1NDA5ZS1kYzM1LTRjYjgtYWJmNi03YzI5M2MyYmQ2MDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDctNTYtNDYtODJhNTQwOWUtZGMzNS00Y2I4LWFiZjYtN2MyOTNjMmJkNjA0Lmpzb25sIiw2MTld">
+                    <span class="milestone-all-ord">#07</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">Lean 证明固定 s 二阶导表达式与两个检查器恒等</span>
+                      <span data-lang="en">Lean proves the fixed-s second-derivative expression identical to both checkers</span>
+                    </span>
+                    <span class="milestone-all-meta">01-03 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyI4MmE1NDA5ZS1kYzM1LTRjYjgtYWJmNi03YzI5M2MyYmQ2MDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDctNTYtNDYtODJhNTQwOWUtZGMzNS00Y2I4LWFiZjYtN2MyOTNjMmJkNjA0Lmpzb25sIiwxMzY4XQ">
+                    <span class="milestone-all-ord">#08</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">全新子代理盲读交付包（检验可读性）</span>
+                      <span data-lang="en">A fresh subagent blind-reads the delivery package (a readability check)</span>
+                    </span>
+                    <span class="milestone-all-meta">01-03 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pbe/#ref=sf1.WyI4MmE1NDA5ZS1kYzM1LTRjYjgtYWJmNi03YzI5M2MyYmQ2MDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDctNTYtNDYtODJhNTQwOWUtZGMzNS00Y2I4LWFiZjYtN2MyOTNjMmJkNjA0Lmpzb25sIiwxOTQyXQ">
+                    <span class="milestone-all-ord">#09</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">引用核查：核心公式和局部条件缺原始文献引用</span>
+                      <span data-lang="en">Citation check: the core formula and the local condition lack original-literature citations</span>
+                    </span>
+                    <span class="milestone-all-meta">01-03 ↗</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+            <div class="milestones-foot">
+              <a class="milestones-viewer-link bi-inline" href="./pbe/">
+                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in full viewer →</span>
+              </a>
             </div>
           </div>
         </article>
@@ -1149,37 +1462,204 @@
           <div class="case-right">
             <h4 class="milestones-heading bi-inline">
               <span data-lang="zh-CN">代表性轨迹节点</span>
-              <span data-lang="en">Curated Milestones</span>
+              <span data-lang="en">Representative Trail Nodes</span>
             </h4>
             <ul class="milestones-list">
               <li class="milestone-item">
-                <span class="milestone-kind kind-deadend">
-                  <span data-lang="zh-CN">死胡同</span>
-                  <span data-lang="en">Dead end</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">33 个双精度“反例”在外向舍入下全部消失，排除浮点假警报。</p>
-                <p class="milestone-text" data-lang="en">All 33 double-precision "counterexamples" vanish under outward rounding, ruling out floating-point artifacts.</p>
+                <a class="milestone-link" href="./pn4/#ref=sf1.WyJmOTdlYTRkNi0xYTIyLTQwMmYtYTIyMC04ZmZmZjEwNjY4N2MiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDgtNTktNDYtZjk3ZWE0ZDYtMWEyMi00MDJmLWEyMjAtOGZmZmYxMDY2ODdjLmpzb25sIiwyNjJd">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-deadend">
+                      <span data-lang="zh-CN">无效尝试</span>
+                      <span data-lang="en">Dead end</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">33 个双精度“反例”在外向舍入下全部消失，排除浮点假警报。</p>
+                  <p class="milestone-text" data-lang="en">All 33 double-precision "counterexamples" vanish under outward rounding, ruling out floating-point artifacts.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">三分量闭域（1,283 叶）→ 跨基双零 → 单零超平面逐步收束至全正区域，期间复核子代理主动更正一句描述误差。</p>
-                <p class="milestone-text" data-lang="en">Closed-domain three-component proof (1,283 leaves) → cross-basis double-zero → single-zero hyperplane; a review subagent corrects an imprecise review sentence along the way.</p>
+                <a class="milestone-link" href="./pn4/#ref=sf1.WyJmOTdlYTRkNi0xYTIyLTQwMmYtYTIyMC04ZmZmZjEwNjY4N2MiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDgtNTktNDYtZjk3ZWE0ZDYtMWEyMi00MDJmLWEyMjAtOGZmZmYxMDY2ODdjLmpzb25sIiw5ODhd">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#02 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">三分量闭域（1,283 叶）→ 跨基双零 → 单零超平面逐步收束至全正区域，期间复核子代理主动更正一句描述误差。</p>
+                  <p class="milestone-text" data-lang="en">Closed-domain three-component proof (1,283 leaves) → cross-basis double-zero → single-zero hyperplane; a review subagent corrects an imprecise review sentence along the way.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-verification">
-                  <span data-lang="zh-CN">验证</span>
-                  <span data-lang="en">Verification</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">另一会话独立审计全局证书证明最小值为 V₅，并由 Lean 内核核验全局下界与 300 条等号射线分类。</p>
-                <p class="milestone-text" data-lang="en">A separate session audits the global certificate proving minimum V₅, and the Lean kernel verifies the global bound and 300 equality-ray classification.</p>
+                <a class="milestone-link" href="./pn4/#ref=sf1.WyIxYmI0NGNjZi03NWI2LTRkZmMtYTdiZS04NDJmYzBjZmY3MWMiLCJtYWluIiwiMjAyNi8xMi8wMi9yb2xsb3V0LTIwMjYtMTItMDJUMTEtNTgtMDAtMWJiNDRjY2YtNzViNi00ZGZjLWE3YmUtODQyZmMwY2ZmNzFjLmpzb25sIiw5MDU4XQ">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verification</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#10 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">另一会话独立审计全局证书证明最小值为 V₅，并由 Lean 内核核验全局下界与 300 条等号射线分类。</p>
+                  <p class="milestone-text" data-lang="en">A separate session audits the global certificate proving minimum V₅, and the Lean kernel verifies the global bound and 300 equality-ray classification.</p>
+                </a>
               </li>
             </ul>
-            <div class="milestones-foot bi-inline">
-              <span data-lang="zh-CN">完整站内含 10 条专家标注节点（5 转折 · 3 验证 · 1 死胡同 · 1 更正）</span>
-              <span data-lang="en">Full sub-site includes 10 curated annotations (5 turning points · 3 verifications · 1 dead end · 1 retraction)</span>
+            <details class="milestones-all">
+              <summary class="milestones-all-summary">
+                <span class="milestones-all-summary-text bi-inline">
+                  <span data-lang="zh-CN">展开全部 10 条代表性节点（5 转折 · 3 验证 · 1 无效尝试 · 1 撤回）</span>
+                  <span data-lang="en">Show all 10 trail nodes (5 turning · 3 verification · 1 dead end · 1 retraction)</span>
+                </span>
+              </summary>
+              <ol class="milestones-all-list">
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyJmOTdlYTRkNi0xYTIyLTQwMmYtYTIyMC04ZmZmZjEwNjY4N2MiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDgtNTktNDYtZjk3ZWE0ZDYtMWEyMi00MDJmLWEyMjAtOGZmZmYxMDY2ODdjLmpzb25sIiwyNjJd">
+                    <span class="milestone-all-ord">#01</span>
+                    <span class="milestone-kind milestone-kind-mini kind-deadend">
+                      <span data-lang="zh-CN">无效</span>
+                      <span data-lang="en">Dead end</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">33 个双精度“反例”在外向舍入下消失</span>
+                      <span data-lang="en">33 double-precision &quot;counterexamples&quot; vanish under outward rounding</span>
+                    </span>
+                    <span class="milestone-all-meta">02-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyJmOTdlYTRkNi0xYTIyLTQwMmYtYTIyMC04ZmZmZjEwNjY4N2MiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDgtNTktNDYtZjk3ZWE0ZDYtMWEyMi00MDJmLWEyMjAtOGZmZmYxMDY2ODdjLmpzb25sIiw5ODhd">
+                    <span class="milestone-all-ord">#02</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">至多三个非零分量的子族：闭域证明完成</span>
+                      <span data-lang="en">States with at most three non-zero components: closed-domain proof complete</span>
+                    </span>
+                    <span class="milestone-all-meta">02-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyJkYzEyYjJmOC0xODdiLTRhMDUtYTU5OS0xYTU3ODJmOWU0ZDQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTEtMzQtNDgtZGMxMmIyZjgtMTg3Yi00YTA1LWE1OTktMWE1NzgyZjllNGQ0Lmpzb25sIiwyMzRd">
+                    <span class="milestone-all-ord">#03</span>
+                    <span class="milestone-kind milestone-kind-mini kind-retraction">
+                      <span data-lang="zh-CN">撤回</span>
+                      <span data-lang="en">Retract.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">复核子代理更正复核说明中的一句描述</span>
+                      <span data-lang="en">A review subagent corrects one sentence in the review notes</span>
+                    </span>
+                    <span class="milestone-all-meta">02-02-A03 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyJiZTBlOWM4MS05ODQ1LTRmMmMtYTJhMy1lMzA3OTUxNDQ2YzEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTEtMzEtNDUtYmUwZTljODEtOTg0NS00ZjJjLWEyYTMtZTMwNzk1MTQ0NmMxLmpzb25sIiw0NDBd">
+                    <span class="milestone-all-ord">#04</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">另一会话独立复核三分量定理：通过</span>
+                      <span data-lang="en">A separate session independently reviews the three-component theorem: pass</span>
+                    </span>
+                    <span class="milestone-all-meta">02-02 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyIzZDE4NTY4NS0wMmE0LTQzM2ItYWEyZC0xZTc4ZGQ0OGFmMTIiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTItMDAtMjktM2QxODU2ODUtMDJhNC00MzNiLWFhMmQtMWU3OGRkNDhhZjEyLmpzb25sIiw0MDFd">
+                    <span class="milestone-all-ord">#05</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">跨基双零子空间得证</span>
+                      <span data-lang="en">Cross-basis double-zero subspaces settled</span>
+                    </span>
+                    <span class="milestone-all-meta">02-03 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyJlMjE3MGY2Zi04NTA1LTRhYmItYTkzMy1iYTlkN2E3MTJiN2UiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTUtMzUtMDctZTIxNzBmNmYtODUwNS00YWJiLWE5MzMtYmE5ZDdhNzEyYjdlLmpzb25sIiw0MzZd">
+                    <span class="milestone-all-ord">#06</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">单零情形得证，只剩全正区域</span>
+                      <span data-lang="en">Single-zero case proved; only the all-positive region remains</span>
+                    </span>
+                    <span class="milestone-all-meta">02-04 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyI2Njc3Yjk3Ni0yZWJiLTQ4NTEtYTBmYy01MmU3MGU0YTM0MzgiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMjAtMjMtNjY3N2I5NzYtMmViYi00ODUxLWEwZmMtNTJlNzBlNGEzNDM4Lmpzb25sIiw2NTZd">
+                    <span class="milestone-all-ord">#07</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">第五轮未解决：剩余范围缩小但仍开放</span>
+                      <span data-lang="en">Round 5 leaves the problem open: the remaining range shrinks</span>
+                    </span>
+                    <span class="milestone-all-meta">02-05 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyIzYWUzZjEwZC1mMTA3LTQ3ZjEtYTUzMi03ZTY2MzVmOTc1MDkiLCJtYWluIiwiMjAyNi8xMi8wMi9yb2xsb3V0LTIwMjYtMTItMDJUMDYtNDItNTYtM2FlM2YxMGQtZjEwNy00N2YxLWE1MzItN2U2NjM1Zjk3NTA5Lmpzb25sIiw0NF0">
+                    <span class="milestone-all-ord">#08</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">全局证书证明最小值为 V₅：证书说明在日志中首次出现</span>
+                      <span data-lang="en">The global certificate proves the minimum is V₅: its README first appears in the logs</span>
+                    </span>
+                    <span class="milestone-all-meta">02-06 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyIzYWUzZjEwZC1mMTA3LTQ3ZjEtYTUzMi03ZTY2MzVmOTc1MDkiLCJtYWluIiwiMjAyNi8xMi8wMi9yb2xsb3V0LTIwMjYtMTItMDJUMDYtNDItNTYtM2FlM2YxMGQtZjEwNy00N2YxLWE1MzItN2U2NjM1Zjk3NTA5Lmpzb25sIiw0Mjdd">
+                    <span class="milestone-all-ord">#09</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">另一会话审计全局证书：通过</span>
+                      <span data-lang="en">A separate session audits the global certificate: pass</span>
+                    </span>
+                    <span class="milestone-all-meta">02-06 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./pn4/#ref=sf1.WyIxYmI0NGNjZi03NWI2LTRkZmMtYTdiZS04NDJmYzBjZmY3MWMiLCJtYWluIiwiMjAyNi8xMi8wMi9yb2xsb3V0LTIwMjYtMTItMDJUMTEtNTgtMDAtMWJiNDRjY2YtNzViNi00ZGZjLWE3YmUtODQyZmMwY2ZmNzFjLmpzb25sIiw5MDU4XQ">
+                    <span class="milestone-all-ord">#10</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">Lean 内核核验全局下界与等号分类</span>
+                      <span data-lang="en">The Lean kernel checks the global bound and the equality classification</span>
+                    </span>
+                    <span class="milestone-all-meta">02-07 ↗</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+            <div class="milestones-foot">
+              <a class="milestones-viewer-link bi-inline" href="./pn4/">
+                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in full viewer →</span>
+              </a>
             </div>
           </div>
         </article>
@@ -1235,37 +1715,162 @@
           <div class="case-right">
             <h4 class="milestones-heading bi-inline">
               <span data-lang="zh-CN">代表性轨迹节点</span>
-              <span data-lang="en">Curated Milestones</span>
+              <span data-lang="en">Representative Trail Nodes</span>
             </h4>
             <ul class="milestones-list">
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">CPU 审计核实排名翻转，并将测试集退步集中定位到两个非共价家族。</p>
-                <p class="milestone-text" data-lang="en">CPU audit confirms the ranking flip and isolates test-set regression to two non-covalent families.</p>
+                <a class="milestone-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzM3XQ">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#02 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">CPU 审计核实排名翻转，并将测试集退步集中定位到两个非共价家族。</p>
+                  <p class="milestone-text" data-lang="en">CPU audit confirms the ranking flip and isolates test-set regression to two non-covalent families.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-deadend">
-                  <span data-lang="zh-CN">死胡同</span>
-                  <span data-lang="en">Dead end</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">Colab 上 L4/A100 实例 7 次创建失败，按允许改用 T4/CUDA 12 后，H₂ 的 O159 对照及首条配对反应排序均通过。</p>
-                <p class="milestone-text" data-lang="en">Seven failed L4/A100 allocations on Colab prompt fallback to T4/CUDA 12, passing the H₂ O159 control and first paired reaction check.</p>
+                <a class="milestone-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzA2XQ">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-deadend">
+                      <span data-lang="zh-CN">无效尝试</span>
+                      <span data-lang="en">Dead end</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">Colab 上 L4/A100 实例 7 次创建失败，按允许改用 T4/CUDA 12 后，H₂ 的 O159 对照及首条配对反应排序均通过。</p>
+                  <p class="milestone-text" data-lang="en">Seven failed L4/A100 allocations on Colab prompt fallback to T4/CUDA 12, passing the H₂ O159 control and first paired reaction check.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">零结果确立：12 条反应胜负均未被自洽改变，最接近反转的一条经加严复核后赢家不变。</p>
-                <p class="milestone-text" data-lang="en">Null result settled: self-consistency changes none of the 12 reaction winners; the closest call remains unchanged after tightened rechecks.</p>
+                <a class="milestone-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwzNzg0XQ">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#06 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">零结果确立：12 条反应胜负均未被自洽改变，最接近反转的一条经加严复核后赢家不变。</p>
+                  <p class="milestone-text" data-lang="en">Null result settled: self-consistency changes none of the 12 reaction winners; the closest call remains unchanged after tightened rechecks.</p>
+                </a>
               </li>
             </ul>
-            <div class="milestones-foot bi-inline">
-              <span data-lang="zh-CN">完整站内含 7 条专家标注节点（3 转折 · 3 验证 · 1 死胡同）</span>
-              <span data-lang="en">Full sub-site includes 7 curated annotations (3 turning points · 3 verifications · 1 dead end)</span>
+            <details class="milestones-all">
+              <summary class="milestones-all-summary">
+                <span class="milestones-all-summary-text bi-inline">
+                  <span data-lang="zh-CN">展开全部 7 条代表性节点（3 转折 · 3 验证 · 1 无效尝试）</span>
+                  <span data-lang="en">Show all 7 trail nodes (3 turning · 3 verification · 1 dead end)</span>
+                </span>
+              </summary>
+              <ol class="milestones-all-list">
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzA2XQ">
+                    <span class="milestone-all-ord">#01</span>
+                    <span class="milestone-kind milestone-kind-mini kind-deadend">
+                      <span data-lang="zh-CN">无效</span>
+                      <span data-lang="en">Dead end</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">L4/A100 实例创建屡次失败</span>
+                      <span data-lang="en">Repeated failures to create L4/A100 instances</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzM3XQ">
+                    <span class="milestone-all-ord">#02</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">审计核实排名翻转，退步集中在两个非共价家族</span>
+                      <span data-lang="en">The audit confirms the ranking flip and traces the regression to two non-covalent families</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxNjkxXQ">
+                    <span class="milestone-all-ord">#03</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">H₂ 的 O159 对照通过</span>
+                      <span data-lang="en">The O159 control on H₂ passes</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxOTgxXQ">
+                    <span class="milestone-all-ord">#04</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">首条配对反应：两种模式排序一致</span>
+                      <span data-lang="en">First paired reaction: same ranking in both modes</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwzNTk2XQ">
+                    <span class="milestone-all-ord">#05</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">最接近反转的一条：加严复核后赢家不变</span>
+                      <span data-lang="en">The closest call: tightened rechecks leave the winner unchanged</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwzNzg0XQ">
+                    <span class="milestone-all-ord">#06</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">零结果：12 条反应的胜负均未被自洽改变</span>
+                      <span data-lang="en">Null result: self-consistency changes the winner on none of the 12 reactions</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwzODYyXQ">
+                    <span class="milestone-all-ord">#07</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">结项复算与事后敏感性观察</span>
+                      <span data-lang="en">Closeout recomputation and a post-hoc sensitivity observation</span>
+                    </span>
+                    <span class="milestone-all-meta">03-01 ↗</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+            <div class="milestones-foot">
+              <a class="milestones-viewer-link bi-inline" href="./c356/">
+                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in full viewer →</span>
+              </a>
             </div>
           </div>
         </article>
@@ -1321,37 +1926,176 @@
           <div class="case-right">
             <h4 class="milestones-heading bi-inline">
               <span data-lang="zh-CN">代表性轨迹节点</span>
-              <span data-lang="en">Curated Milestones</span>
+              <span data-lang="en">Representative Trail Nodes</span>
             </h4>
             <ul class="milestones-list">
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">零轨道上已知真值与有限时估计异号，揭示有限时间判据在近临界区的分辨率限制。</p>
-                <p class="milestone-text" data-lang="en">On a zero orbit the finite-time estimate takes the opposite sign to the known value, exposing finite-horizon resolution limits near onset.</p>
+                <a class="milestone-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiwzMjFd">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">零轨道上已知真值与有限时估计异号，揭示有限时间判据在近临界区的分辨率限制。</p>
+                  <p class="milestone-text" data-lang="en">On a zero orbit the finite-time estimate takes the opposite sign to the known value, exposing finite-horizon resolution limits near onset.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-turning">
-                  <span data-lang="zh-CN">转折</span>
-                  <span data-lang="en">Turning point</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">延长观察窗口至 8,192：24 个未决方向无一转正，并查明 seed 4 的累计正判定来自首段轨迹。</p>
-                <p class="milestone-text" data-lang="en">Extending to 8,192: no undecided direction turns positive, and seed 4's cumulative positive verdict is traced to its opening segment.</p>
+                <a class="milestone-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiw3ODdd">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-turning">
+                      <span data-lang="zh-CN">转折点</span>
+                      <span data-lang="en">Turning point</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#04 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">延长观察窗口至 8,192：24 个未决方向无一转正，并查明 seed 4 的累计正判定来自首段轨迹。</p>
+                  <p class="milestone-text" data-lang="en">Extending to 8,192: no undecided direction turns positive, and seed 4's cumulative positive verdict is traced to its opening segment.</p>
+                </a>
               </li>
               <li class="milestone-item">
-                <span class="milestone-kind kind-retraction">
-                  <span data-lang="zh-CN">更正</span>
-                  <span data-lang="en">Retraction</span>
-                </span>
-                <p class="milestone-text" data-lang="zh-CN">盲审发现首轮总入口在审查环境未跑通；更正已交付包因换行符转换导致的哈希不符记录。</p>
-                <p class="milestone-text" data-lang="en">Blind review flags a round-1 entry-point failure in the reviewer environment; a line-ending hash mismatch in the delivered package is corrected.</p>
+                <a class="milestone-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiwxNjI2XQ">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-retraction">
+                      <span data-lang="zh-CN">撤回</span>
+                      <span data-lang="en">Retraction</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#08 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">盲审发现首轮总入口在审查环境未跑通；更正已交付包因换行符转换导致的哈希不符记录。</p>
+                  <p class="milestone-text" data-lang="en">Blind review flags a round-1 entry-point failure in the reviewer environment; a line-ending hash mismatch in the delivered package is corrected.</p>
+                </a>
               </li>
             </ul>
-            <div class="milestones-foot bi-inline">
-              <span data-lang="zh-CN">完整站内含 8 条专家标注节点（4 转折 · 3 验证 · 1 更正）</span>
-              <span data-lang="en">Full sub-site includes 8 curated annotations (4 turning points · 3 verifications · 1 retraction)</span>
+            <details class="milestones-all">
+              <summary class="milestones-all-summary">
+                <span class="milestones-all-summary-text bi-inline">
+                  <span data-lang="zh-CN">展开全部 8 条代表性节点（4 转折 · 3 验证 · 1 撤回）</span>
+                  <span data-lang="en">Show all 8 trail nodes (4 turning · 3 verification · 1 retraction)</span>
+                </span>
+              </summary>
+              <ol class="milestones-all-list">
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiwzMjFd">
+                    <span class="milestone-all-ord">#01</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">零轨道上已知真值与有限时估计异号</span>
+                      <span data-lang="en">On a zero orbit the finite-time estimate has the opposite sign to the known value</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiw0MzVd">
+                    <span class="milestone-all-ord">#02</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">首轮：近临界区没有分辨出稳健正指数</span>
+                      <span data-lang="en">Round 1: no robust positive exponent resolved near onset</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiw1Njhd">
+                    <span class="milestone-all-ord">#03</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">困难零轨道当时被判为未决</span>
+                      <span data-lang="en">The hard zero orbit had been labeled undecided</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiw3ODdd">
+                    <span class="milestone-all-ord">#04</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">延长到 8192：未决方向无一转正</span>
+                      <span data-lang="en">Extending to 8192: no undecided direction turns positive</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiw4ODVd">
+                    <span class="milestone-all-ord">#05</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">seed 4 的正判定来自首段</span>
+                      <span data-lang="en">Seed 4&#x27;s positive verdict comes from the first segment</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiwxMTI5XQ">
+                    <span class="milestone-all-ord">#06</span>
+                    <span class="milestone-kind milestone-kind-mini kind-turning">
+                      <span data-lang="zh-CN">转折</span>
+                      <span data-lang="en">Turning</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">第三轮：区分贴零方向的来源后收尾</span>
+                      <span data-lang="en">Round 3: wrap up after sorting out the near-zero directions</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiwxNDI4XQ">
+                    <span class="milestone-all-ord">#07</span>
+                    <span class="milestone-kind milestone-kind-mini kind-verification">
+                      <span data-lang="zh-CN">验证</span>
+                      <span data-lang="en">Verif.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">交付包盲审：读者能还原研究，首轮总入口在盲审环境中未跑通</span>
+                      <span data-lang="en">Blind review of the package: the study is understandable, but the round-1 entry point failed in the reviewer&#x27;s environment</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+                <li class="milestone-all-item">
+                  <a class="milestone-all-link" href="./rnn/#ref=sf1.WyJiNWIwYjJkYy0xMjE0LTRmM2EtYTVlNC1mOGIzYjQ4ZGIyNTEiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMDktNDctMTItYjViMGIyZGMtMTIxNC00ZjNhLWE1ZTQtZjhiM2I0OGRiMjUxLmpzb25sIiwxNjI2XQ">
+                    <span class="milestone-all-ord">#08</span>
+                    <span class="milestone-kind milestone-kind-mini kind-retraction">
+                      <span data-lang="zh-CN">撤回</span>
+                      <span data-lang="en">Retract.</span>
+                    </span>
+                    <span class="milestone-all-title bi-inline">
+                      <span data-lang="zh-CN">更正已交付包：换行符转换导致哈希不符</span>
+                      <span data-lang="en">Correcting the delivered package: line-ending conversion caused hash mismatches</span>
+                    </span>
+                    <span class="milestone-all-meta">04-01 ↗</span>
+                  </a>
+                </li>
+              </ol>
+            </details>
+            <div class="milestones-foot">
+              <a class="milestones-viewer-link bi-inline" href="./rnn/">
+                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in full viewer →</span>
+              </a>
             </div>
           </div>
         </article>
@@ -1381,13 +2125,13 @@
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
             <li><strong>主时间线 / Protocol / Raw 三层对照：</strong>默认展开可读叙事与工具调用；切换到 Protocol 或 Raw 可直接核对未裁剪的底层通信与原始记录（共 61,572 条）。</li>
-            <li><strong>34 条人工审阅注释与 38 条译文：</strong>可在注释面板按“转折 / 验证 / 死胡同 / 更正”筛选直达关键事件；英文界面下提供 38 条中文用户消息的折叠译文（明确标出机器翻译出处，原文始终为权威版本）。</li>
+            <li><strong>34 条人工审阅注释与 38 条译文：</strong>可在“代表性轨迹节点”标签页按“转折点 / 验证 / 无效尝试 / 撤回”筛选并逐步导览关键事件；英文界面下提供 38 条中文用户消息的折叠译文（明确标出机器翻译出处，原文始终为权威版本）。</li>
             <li><strong>可引用永久链接：</strong>任一条消息或工具事件均可生成 <code>https://agentresearchtrails.org/&lt;案例&gt;/#ref=…</code> 永久链接，供预印本或讨论直接引用。</li>
             <li><strong>单站检索范围说明：</strong>四个子站相互独立，全项目搜索仅在当前所选案例内生效；跨案例检索请使用下方的根目录 <code>llms.txt</code> 入口或下载完整日志包。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
             <li><strong>Main / Protocol / Raw layers:</strong> Browse readable turns and tool calls on the main timeline, or switch to Protocol and Raw layers to inspect all 61,572 underlying records verbatim.</li>
-            <li><strong>34 curated annotations &amp; 38 translations:</strong> Filter milestones by kind (turning point, verification, dead end, retraction) and toggle collapsible translations on user prompts (labeled with provenance; original text remains authoritative).</li>
+            <li><strong>34 curated annotations &amp; 38 translations:</strong> Use the Trail nodes tab and guided stepper to filter curated nodes by kind (turning point, verification, dead end, retraction) and toggle collapsible translations on user prompts (labeled with provenance; original text remains authoritative).</li>
             <li><strong>Stable permalinks:</strong> Any event supports <code>https://agentresearchtrails.org/&lt;case&gt;/#ref=…</code> deep links for direct citation in preprints and reviews.</li>
             <li><strong>Per-case search scope:</strong> Each sub-site is exported independently, so project-wide search operates within that single case; use the root <code>llms.txt</code> or full archive for cross-case queries.</li>
           </ul>
