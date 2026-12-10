@@ -4,6 +4,8 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 
 四项由 AI 代理主导完成的研究完整过程记录：**2 个证明（PBE、PN4）+ 1 个零结果审计（C356）+ 1 个未定论（RNN）**，由开源工具 [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) 静态导出为人类可浏览时间线与 AI Agent 可直接检索的纯文本档案。
 
+**Live Site / 在线访问**: https://agentresearchtrails.org
+
 ## Repository Contents / 仓库内容
 
 - [`site-root/index.html`](site-root/index.html) & [`site-root/llms.txt`](site-root/llms.txt) — Bilingual root landing page and top-level agent index linking `/pbe/`, `/pn4/`, `/c356/`, and `/rnn/`.

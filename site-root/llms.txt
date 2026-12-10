@@ -1,5 +1,7 @@
 # AgentResearchTrails
 
+Canonical URL / 主站地址: https://agentresearchtrails.org/
+
 Complete, searchable AI research session trails across four studies:
 **two proofs (PBE, PN4), one null-result audit (C356), and one inconclusive study (RNN)**.
 四项由 AI 代理主导完成的研究完整过程记录：**2 个证明（PBE、PN4）+ 1 个零结果审计（C356）+ 1 个未定论（RNN）**。
