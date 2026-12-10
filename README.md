@@ -11,20 +11,36 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 - [`site-root/index.html`](site-root/index.html) & [`site-root/llms.txt`](site-root/llms.txt) — Bilingual root landing page and top-level agent index linking `/pbe/`, `/pn4/`, `/c356/`, and `/rnn/`.
 - [`overlay/`](overlay/) — Finalized bilingual annotations (`annotations.json`, 34 reviewed entries), user-message translations (`translations.json`, 38 entries across 57 occurrences), and case groupings (`cases.json`).
 - [`tools/split_case_sites.py`](tools/split_case_sites.py) — Deterministic splitter dividing the public `codex-home` logs, overlays, and `cases.json` into the four per-case static export inputs (`pbe`, `pn4`, `c356`, `rnn`).
+- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
 - [`wrangler.jsonc`](wrangler.jsonc) — Pure static configuration for Cloudflare Workers Static Assets (`./dist`).
 
 ## Four Studies / 四个研究案例
 
-| Case | Outcome | Sessions | Key Verification & Scope Boundary |
-|---|---|---|---|
-| **PBE** (`/pbe/`) | Proof / 证明 | 28 (3 main + 25 sub) | 192-bit Arb opposite-sign certification, 173,149-leaf interval certificate (`Q_s > 10⁻⁶`; Review B raised to `3/8000` outside these logs), clean-directory minimal replay, and Lean 4 identity formalization. EVI attribution is scoped to rebuilt H₂ only. |
-| **PN4** (`/pn4/`) | Proof / 证明 | 28 (7 main + 21 sub) | Refutation of 33 double-precision "counterexamples" via outward rounding, ≤3-component proof (1,283 leaves), cross-basis double-zero & single-zero hyperplanes, independent audit of the global certificate (`V₅`), and Lean 4 kernel check of the bound and 300 equality rays. Global certificate generation occurred in an out-of-log cloud session (documented in session `02-06`). |
-| **C356** (`/c356/`) | Null-result audit / 零结果审计 | 4 (1 main + 3 sub) | CPU audit confirming the C356/C2 validation-vs-test ranking flip across two non-covalent families, plus self-consistent T4/CUDA 12 trials across 12 preselected reactions: self-consistency changes none of the 12 winners relative to fixed density (strictly scoped to those 12 reactions). |
-| **RNN** (`/rnn/`) | Inconclusive / 未定论 | 17 (1 main + 16 sub) | Three rounds (`N = 64/128`, extended to `T = 8,192`) finding no robust positive Lyapunov exponent near `g ≤ 1.15`, tracing seed 4's positive verdict to its initial segment, and deferring `N = 2048`. Includes blind readability review and a CRLF line-ending hash correction. |
+| Case | Outcome | Sessions | Zenodo Concept DOI | Key Verification & Scope Boundary |
+|---|---|---|---|---|
+| **PBE** (`/pbe/`) | Proof / 证明 | 28 (3 main + 25 sub) | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | 192-bit Arb opposite-sign certification, 173,149-leaf interval certificate (`Q_s > 10⁻⁶`; Review B raised to `3/8000` outside these logs), clean-directory minimal replay, and Lean 4 identity formalization. EVI attribution is scoped to rebuilt H₂ only. |
+| **PN4** (`/pn4/`) | Proof / 证明 | 28 (7 main + 21 sub) | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | Refutation of 33 double-precision "counterexamples" via outward rounding, ≤3-component proof (1,283 leaves), cross-basis double-zero & single-zero hyperplanes, independent audit of the global certificate (`V₅`), and Lean 4 kernel check of the bound and 300 equality rays. Global certificate generation occurred in an out-of-log cloud session (`02-06`). Concurrent independent work: `openquantumproblems.com/np/PN4` posted an unformalized 915,358,860-box note on 2026-12-07; this study started 2026-12-01 and independently completed its 6,584,630-box, 821-module Lean 4 kernel proof on 2026-12-04. |
+| **C356** (`/c356/`) | Null-result audit / 零结果审计 | 4 (1 main + 3 sub) | [`10.5281/zenodo.25047871`](https://doi.org/10.5281/zenodo.25047871) | CPU audit confirming the C356/C2 validation-vs-test ranking flip across two non-covalent families, plus self-consistent T4/CUDA 12 trials across 12 preselected reactions: self-consistency changes none of the 12 winners relative to fixed density (strictly scoped to those 12 reactions). |
+| **RNN** (`/rnn/`) | Inconclusive / 未定论 | 17 (1 main + 16 sub) | [`10.5281/zenodo.25047984`](https://doi.org/10.5281/zenodo.25047984) | Three rounds (`N = 64/128`, extended to `T = 8,192`) finding no robust positive Lyapunov exponent near `g ≤ 1.15`, tracing seed 4's positive verdict to its initial segment, and deferring `N = 2048`. Includes blind readability review and a CRLF line-ending hash correction. |
 
 ## Release Artifacts / 发行包与校验
 
-Large archival bundles are published via **GitHub Releases** (outside git history):
+Large archival bundles are published on **Zenodo** (per-case Option B records aggregated in the [**AgentResearchTrails** Zenodo Community](https://zenodo.org/communities/agentresearchtrails)) alongside unified **GitHub Releases** mirrors (outside git history):
+
+### Zenodo Community & Per-Case DOI Datasets
+
+- **Zenodo Community**: https://zenodo.org/communities/agentresearchtrails (CC BY 4.0; authored verification scripts and Lean 4 code also reusable under MIT)
+
+| Case | Concept DOI (All Versions) | `v1.0.0` Record & DOI | Session-Log ZIP (`agentresearchtrails-<case>-logs-2026-12-06.zip`) | Case-Material ZIP (`agentresearchtrails-<case>-materials-2026-12-09.zip`) |
+|---|---|---|---|---|
+| **PBE** | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | [`10.5281/zenodo.25047152`](https://doi.org/10.5281/zenodo.25047152) (`25047152`) | `4,298,120` B · `6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8` | `440,732,524` B · `80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9` |
+| **PN4** | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | [`10.5281/zenodo.25047014`](https://doi.org/10.5281/zenodo.25047014) (`25047014`) | `8,075,416` B · `f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f` | `91,474,024` B · `7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5` |
+| **C356** | [`10.5281/zenodo.25047871`](https://doi.org/10.5281/zenodo.25047871) | [`10.5281/zenodo.25047872`](https://doi.org/10.5281/zenodo.25047872) (`25047872`) | `2,714,679` B · `4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243` | `236,048,175` B · `f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6` |
+| **RNN** | [`10.5281/zenodo.25047984`](https://doi.org/10.5281/zenodo.25047984) | [`10.5281/zenodo.25047985`](https://doi.org/10.5281/zenodo.25047985) (`25047985`) | `4,931,095` B · `e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269` | `257,062,968` B · `cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea` |
+
+*(Each Zenodo record also includes `.sha256` sidecars; `pn4` and `rnn` material bundles apply the 2026-12-10 relative-link revision replacing unshared Google Docs/Drive links with in-package relative paths while leaving all inner archives byte-for-byte identical to GitHub Release `v1.0.0`.)*
+
+### Unified GitHub Release Mirror
 
 - **Release [`v1.0.0`](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0)**:
   - `research-session-logs-public-2026-12-06.zip` (20,231,740 bytes, 77 sessions: 12 main + 65 sub-sessions; 38,891 logical events; 61,572 raw records)
@@ -38,7 +54,7 @@ Large archival bundles are published via **GitHub Releases** (outside git histor
 
 1. Unpack `research-session-logs-public-2026-12-06.zip` locally.
 2. Run `python3 tools/split_case_sites.py` to split `codex-home`, `overlay/`, and `cases.json` into `{pbe,pn4,c356,rnn}`.
-3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ `ed67dad`) using `--agent-text`, `--overlay`, `--agent-cases`, `--package-url`, and `--package-sha256` into `dist/<case>/`.
+3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ `b8bc5af`, with KaTeX math rendering & Trail Nodes UI) using `--agent-text`, `--overlay`, `--agent-cases`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
 4. Copy `site-root/index.html` and `site-root/llms.txt` to `dist/`.
 
 ## Open Content Attribution / 开放许可署名

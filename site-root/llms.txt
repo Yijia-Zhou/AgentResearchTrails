@@ -21,6 +21,8 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
 ### 1. PBE 局部条件（证明） / PBE local condition (proof)
 - Agent index / Agent 入口: [./pbe/llms.txt](./pbe/llms.txt)
 - Human viewer / 人类浏览站: [./pbe/](./pbe/)
+- Zenodo DOI (Concept / v1.0.0): https://doi.org/10.5281/zenodo.25047151 (v1.0.0: https://doi.org/10.5281/zenodo.25047152)
+- Zenodo Archives: logs https://zenodo.org/records/25047152/files/agentresearchtrails-pbe-logs-2026-12-06.zip?download=1 (SHA-256 `6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8`) | materials https://zenodo.org/records/25047152/files/agentresearchtrails-pbe-materials-2026-12-09.zip?download=1 (SHA-256 `80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9`)
 - Preprint / 预印本: `[Pending release / 待补充]`
 - Scope & summary: 28 sessions (3 main + 25 sub), 9 curated annotations. Certifies opposite second-derivative signs on the fixed-s vs. fixed-σ differentiation paths with 192-bit Arb, proves Q_s > 10⁻⁶ across a 173,149-box closed-domain interval certificate (raised to 3/8000 by Review B), delivers a clean-directory minimal replay package, and formalizes the fixed-s identity on r > 0, s ≥ 0 in Lean 4 followed by blind readability and citation checks.
 - Explicit boundary / 边界说明: EVI difference attribution applies strictly to rebuilt H₂ (no extrapolation to all Fig. 3 molecules). Independent Review B (3/8000) took place outside these logs (its derivation note is read in session 01-03).
@@ -28,13 +30,17 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
 ### 2. PN4 五维 MUB 熵（证明） / PN4 five-dimensional MUB entropy (proof)
 - Agent index / Agent 入口: [./pn4/llms.txt](./pn4/llms.txt)
 - Human viewer / 人类浏览站: [./pn4/](./pn4/)
+- Zenodo DOI (Concept / v1.0.0): https://doi.org/10.5281/zenodo.25047013 (v1.0.0: https://doi.org/10.5281/zenodo.25047014)
+- Zenodo Archives: logs https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-logs-2026-12-06.zip?download=1 (SHA-256 `f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f`) | materials https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1 (SHA-256 `7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5`)
 - Preprint / 预印本: `[Pending release / 待补充]`
 - Scope & summary: 28 sessions (7 main + 21 sub), 10 curated annotations. Shows 33 double-precision "counterexamples" vanishing under outward rounding, proves the ≤3-component closed-domain subfamily (1,283 leaves, 0 undecided) with independent verification, settles cross-basis double-zero and single-zero hyperplanes, narrows the all-positive region, independently audits the global certificate (minimum V₅), and verifies the global bound and 300 equality rays with the Lean 4 kernel.
-- Explicit boundary / 边界说明: The global certificate (`PN4_global_certificate.zip`) was generated in an out-of-log cloud session (its README describing continuation and full-tree reconstruction is read at the start of 02-06); the audit and Lean kernel check are fully in-log.
+- Explicit boundary / 边界说明: The global certificate (`PN4_global_certificate.zip`) was generated in an out-of-log cloud session (its README describing continuation and full-tree reconstruction is read at the start of 02-06); the audit and Lean kernel check are fully in-log. Concurrent independent work: on 2026-12-07, J.-P. Bruneton posted an unformalized 915,358,860-box integer branch-and-bound note on https://openquantumproblems.com/np/PN4; this archived study started on 2026-12-01 and independently completed its 6,584,630-box, 821-module Lean 4 kernel formalization on 2026-12-04. 同期独立研究说明：2026-12-07 题面站点发布了一份未形式化的 915,358,860 盒整数分支定界注记；本研究始于 2026-12-01，并于 2026-12-04 独立完成 6,584,630 盒与 821 个模块的 Lean 4 内核形式化证明。
 
 ### 3. C356 泛函审计（零结果审计） / C356 functional audit (null-result audit)
 - Agent index / Agent 入口: [./c356/llms.txt](./c356/llms.txt)
 - Human viewer / 人类浏览站: [./c356/](./c356/)
+- Zenodo DOI (Concept / v1.0.0): https://doi.org/10.5281/zenodo.25047871 (v1.0.0: https://doi.org/10.5281/zenodo.25047872)
+- Zenodo Archives: logs https://zenodo.org/records/25047872/files/agentresearchtrails-c356-logs-2026-12-06.zip?download=1 (SHA-256 `4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243`) | materials https://zenodo.org/records/25047872/files/agentresearchtrails-c356-materials-2026-12-09.zip?download=1 (SHA-256 `f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6`)
 - Preprint / 预印本: `[Pending release / 待补充]`
 - Scope & summary: 4 sessions (1 main + 3 sub), 7 curated annotations. CPU audit confirms the C356/C2 validation-vs-test ranking flip and traces test regression to two non-covalent families. After 7 failed Colab L4/A100 allocations, self-consistent GPU trials on T4/CUDA 12 pass the H₂ O159 control and establish a null result across 12 preselected reactions: self-consistency changes the winner on none of them relative to fixed density.
 - Explicit boundary / 边界说明: Strictly bounded to the 12 preselected reactions (cannot extrapolate to all 1,152 test reactions). A post-hoc sensitivity observation (dropping `Ionic43_2`) is explicitly separated from the pre-frozen verdict.
@@ -42,31 +48,40 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
 ### 4. RNN 混沌起点（未定论） / RNN onset of chaos (inconclusive)
 - Agent index / Agent 入口: [./rnn/llms.txt](./rnn/llms.txt)
 - Human viewer / 人类浏览站: [./rnn/](./rnn/)
+- Zenodo DOI (Concept / v1.0.0): https://doi.org/10.5281/zenodo.25047984 (v1.0.0: https://doi.org/10.5281/zenodo.25047985)
+- Zenodo Archives: logs https://zenodo.org/records/25047985/files/agentresearchtrails-rnn-logs-2026-12-06.zip?download=1 (SHA-256 `e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269`) | materials https://zenodo.org/records/25047985/files/agentresearchtrails-rnn-materials-2026-12-09.zip?download=1 (SHA-256 `cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea`)
 - Preprint / 预印本: `[Pending release / 待补充]`
 - Scope & summary: 17 sessions (1 main + 16 sub), 8 curated annotations. Across N=64/128 up to 1,024 and extended 8,192 time units, no robust positive Lyapunov exponent is resolved near onset (g ≤ 1.15); a zero orbit exposes opposite signs in finite-time estimation, none of 24 undecided directions turns positive, and seed 4's positive verdict traces to its first segment. N=2048 remains deferred.
 - Explicit boundary / 边界说明: Inconclusive within tested finite-size/finite-time resolution. Blind review verified package readability and reproducibility (not mathematical truth), and a CRLF line-ending hash mismatch in the delivered package was caught and corrected.
 
 ## Offline Archives & Checksums / 离线存档与校验信息
 
-- **Public Session Logs (v5) / 公开会话日志包 (v5)**:
+- **Zenodo Community & Per-Case Datasets / Zenodo 社区与分案数据集**:
+  - Community URL: https://zenodo.org/communities/agentresearchtrails (CC BY 4.0; authored verification scripts & Lean 4 code also reusable under MIT)
+  - PBE Concept DOI: https://doi.org/10.5281/zenodo.25047151 (`v1.0.0` Record `25047152`: https://doi.org/10.5281/zenodo.25047152)
+  - PN4 Concept DOI: https://doi.org/10.5281/zenodo.25047013 (`v1.0.0` Record `25047014`: https://doi.org/10.5281/zenodo.25047014; 2026-12-10 revision replaces 8 unshared Google Docs/Drive links with in-package relative paths)
+  - C356 Concept DOI: https://doi.org/10.5281/zenodo.25047871 (`v1.0.0` Record `25047872`: https://doi.org/10.5281/zenodo.25047872)
+  - RNN Concept DOI: https://doi.org/10.5281/zenodo.25047984 (`v1.0.0` Record `25047985`: https://doi.org/10.5281/zenodo.25047985; 2026-12-10 revision replaces 1 unshared Google Drive link with `04-RNN-near-chaos-v2.md`)
+
+- **Unified Public Session Logs Mirror (v5) / 公开会话日志总包镜像 (v5)**:
   - File: `research-session-logs-public-2026-12-06.zip`
   - Size: 20,231,740 bytes (~20.2 MB), 77 sessions (12 main + 65 sub)
   - SHA-256: `aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6`
   - GitHub Release Page: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0
   - Direct Archive URL: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip
-  - Zenodo DOI / URL: `[Pending release / 待发布后填入]`
+  - Zenodo Equivalent / 对应 Zenodo 分案记录: Split per-case session-log ZIPs + `.sha256` published across the four records in https://zenodo.org/communities/agentresearchtrails above.
 
-- **Public Case Materials Copy / 案例材料公开副本**:
+- **Unified Public Case Materials Mirror / 案例材料公开总包镜像**:
   - File: `case-materials-public-2026-12-09.zip` (1,025,372,535 bytes / ~977.9 MiB; 39 top-level items including 14 sanitized archives + `公开版说明.md` + `公开版哈希对照.csv` + `case-materials-public-2026-12-09.files.json`)
   - Archive SHA-256: `b6cfe63022e7f22ec20cbf24bd7e814656bce427d891148fd63d66b9d92e5159`
   - PBE Round-3 combined archive (5 parts reassembled): 436,152,135 bytes, SHA-256 `7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c`
   - GitHub Release Page: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0
   - Direct Archive URL: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/case-materials-public-2026-12-09.zip
-  - Zenodo DOI / URL: `[Pending release / 待发布后填入]`
+  - Zenodo Equivalent / 对应 Zenodo 分案记录: Split per-case sanitized materials ZIPs + `.sha256` (with 2026-12-10 PN4/RNN relative-link cleanup) published across the four records in https://zenodo.org/communities/agentresearchtrails above.
 
 ## Sanitization, Provenance & Open Attribution / 脱敏、来源与署名说明
 
 - Sanitization replaces credentials, private links, local paths, and personal configurations with explicit placeholders while keeping reasoning, errors, file edits, and research figures intact.
 - Publisher annotations (34) and user-message translations (38, covering 57 occurrences) are marked as publisher additions separate from raw records; the original text remains authoritative.
 - Open-license attribution: Content from `openquantumproblems.com` (*Open Problems in Quantum Mechanics for AI Agents*, J.-P. Bruneton and contributors, https://openquantumproblems.com/) is included under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-- Tooling: Exported with [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer).
+- Tooling: Exported with [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ `b8bc5af`, KaTeX math rendering & Trail Nodes UI).
