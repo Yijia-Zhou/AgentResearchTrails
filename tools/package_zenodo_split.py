@@ -233,7 +233,9 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
         if not path.is_file():
             continue
         rel = path.relative_to(case_dir).as_posix()
-        if rel == SUMS_NAME:
+        # Exclude overlay/sessions.json (added after the frozen v1.0.0 Zenodo release for static viewer UX)
+        # so reproducing the v1.0.0 session-log ZIPs preserves their published SHA-256 digests.
+        if rel in (SUMS_NAME, "overlay/sessions.json"):
             continue
         files_to_pack.append((rel, path))
     files_to_pack.sort(key=lambda item: item[0])

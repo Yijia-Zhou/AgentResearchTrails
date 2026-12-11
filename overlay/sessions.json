@@ -166,7 +166,7 @@
     {
       "sessionId": "82a5409e-dc35-4cb8-abf6-7c293c2bd604",
       "title": {
-        "en": "[01-03] PBE Lean 4 proof of the fixed-gradient second derivative"
+        "en": "[01-03] PBE Lean 4 formalization of the fixed-reduced-gradient derivative identity"
       }
     },
     {

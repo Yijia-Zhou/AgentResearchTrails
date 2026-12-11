@@ -184,9 +184,20 @@ def main() -> int:
     case_session_titles: dict[str, list[dict]] = {c: [] for c in EXPECTED_COUNTS}
     if sessions_doc is not None:
         assert sessions_doc.get("schemaVersion") == 1, f"Unexpected sessions.json schemaVersion: {sessions_doc.get('schemaVersion')!r}"
+        raw_sessions = sessions_doc.get("sessions")
+        assert isinstance(raw_sessions, list), "overlay/sessions.json 'sessions' must be a list"
         seen_title_sids: set[str] = set()
-        for entry in sessions_doc["sessions"]:
-            sid = entry["sessionId"]
+        for entry in raw_sessions:
+            assert isinstance(entry, dict), f"overlay/sessions.json entry must be an object: {entry!r}"
+            sid = entry.get("sessionId")
+            assert isinstance(sid, str) and sid.strip(), f"Invalid sessionId in overlay/sessions.json: {sid!r}"
+            title_obj = entry.get("title")
+            assert isinstance(title_obj, dict), f"overlay/sessions.json title for {sid} must be an object"
+            en_title = title_obj.get("en")
+            assert isinstance(en_title, str) and en_title.strip(), f"Missing/empty title.en for {sid} in overlay/sessions.json"
+            if "zh" in title_obj:
+                zh_title = title_obj["zh"]
+                assert isinstance(zh_title, str) and zh_title.strip(), f"Empty/invalid title.zh for {sid} in overlay/sessions.json"
             assert sid not in seen_title_sids, f"Duplicate sessionId in overlay/sessions.json: {sid}"
             seen_title_sids.add(sid)
             cname = session_to_case.get(sid)
@@ -264,7 +275,8 @@ def main() -> int:
             f"session_titles={titles_n}"
         )
 
-    print("SPLIT VERIFICATION PASSED: 77 sessions, 34 annotations, 38 translations, 57 occurrences, 0 errors.")
+    summary_titles = ", 77 session titles" if sessions_doc is not None else ""
+    print(f"SPLIT VERIFICATION PASSED: 77 sessions, 34 annotations, 38 translations, 57 occurrences{summary_titles}, 0 errors.")
     return 0
 
 

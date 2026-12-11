@@ -11,7 +11,7 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 - [`site-root/index.html`](site-root/index.html), [`site-root/llms.txt`](site-root/llms.txt), & [`site-root/_headers`](site-root/_headers) — Bilingual root landing page, top-level agent index linking `/pbe/`, `/pn4/`, `/c356/`, and `/rnn/`, and UTF-8 response headers for `.md`/`.txt` agent surfaces.
 - [`overlay/`](overlay/) — Finalized bilingual annotations (`annotations.json`, 34 reviewed entries), user-message translations (`translations.json`, 38 entries across 57 occurrences), English session titles (`sessions.json`, 77 entries), and case groupings (`cases.json`).
 - [`tools/split_case_sites.py`](tools/split_case_sites.py) — Deterministic splitter dividing the public `codex-home` logs, overlays, and `cases.json` into the four per-case static export inputs (`pbe`, `pn4`, `c356`, `rnn`).
-- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
+- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (excluding `overlay/sessions.json` so `v1.0.0` log ZIPs stay byte-for-byte reproducible, and rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
 - [`wrangler.jsonc`](wrangler.jsonc) — Pure static configuration for Cloudflare Workers Static Assets (`./dist`).
 
 ## Four Studies / 四个研究案例
@@ -52,9 +52,17 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 
 ## Reproducing the Static Site Build / 静态导出复现
 
-1. Unpack `research-session-logs-public-2026-12-06.zip` locally.
-2. Run `python3 tools/split_case_sites.py` to split `codex-home`, `overlay/`, and `cases.json` into `{pbe,pn4,c356,rnn}`.
-3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` + static-export English-reader improvements) using `--agent-text`, `--overlay`, `--agent-cases`, `--title "<Case> — AgentResearchTrails"`, `--home-url "../"`, `--home-label "AgentResearchTrails"`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
+1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/codex-home`).
+2. Split into `{pbe,pn4,c356,rnn}` using this repository's updated `./overlay` (do not reuse the older `overlay/` inside the `v1.0.0` log ZIP, which predates `sessions.json`):
+   ```bash
+   python3 tools/split_case_sites.py \
+     --codex-home ./logs/codex-home \
+     --overlay ./overlay \
+     --cases ./overlay/cases.json \
+     --out ./build/case-sites
+   ```
+   *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded so the generated ZIPs preserve their published SHA-256 digests.)*
+3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`2c64f44`](https://github.com/Yijia-Zhou/session-analyzer/commit/2c64f4460f7b63db93da07982a6c4d96c1e0212e)) using `--agent-text`, `--overlay`, `--agent-cases`, `--title "<Case> — AgentResearchTrails"`, `--home-url "../"`, `--home-label "AgentResearchTrails"`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
 4. Copy `site-root/index.html`, `site-root/llms.txt`, and `site-root/_headers` to `dist/`.
 
 ## Open Content Attribution / 开放许可署名

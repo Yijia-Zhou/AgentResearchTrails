@@ -11,7 +11,7 @@ Complete, searchable AI research session trails across four studies:
 1. **Complete trails of exploration and trial-and-error / 完整轨迹还原探索路径与试错过程**:
    All 77 sessions (12 main sessions + 65 sub-sessions; 38,891 logical events; 61,572 raw records) retain original messages, tool calls, and reasoning summaries—including dead ends, retractions/corrections, blind readability reviews, and cross-session audits—rendered via [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer).
 2. **Searchable & agent-readable Q&A / 检索工具与 Agent 接口支持按需答疑**:
-   Each case sub-site is independently exported with a human viewer (search, Main/Protocol/Raw layers, 34 curated annotations, 38 user-message translations across 57 occurrences, `#ref=...` permalinks) and a plain-text agent surface (`llms.txt` + `agents/index.json` + ~200 KB Markdown blocks). Any reader can use their own AI agent to locate specific steps, verify primary evidence, and answer technical questions against the logs.
+   Each case sub-site is independently exported with a human viewer (search, Main/Protocol/Raw layers, 34 curated annotations, 38 user-message translations across 57 occurrences, 77 English session titles, `#ref=...` permalinks) and a plain-text agent surface (`llms.txt` + `agents/index.json` + ~200 KB Markdown blocks). Any reader can use their own AI agent to locate specific steps, verify primary evidence, and answer technical questions against the logs.
 
 Note: Each case sub-site is standalone, so viewer search runs within that single case. Start from the per-case `llms.txt` files below to explore or cross-check across cases.
 说明：四个案例子站彼此独立，站内搜索仅在单个案例内生效。跨案例检索请分别读取下方各子站的 `llms.txt`。
@@ -82,6 +82,6 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
 ## Sanitization, Provenance & Open Attribution / 脱敏、来源与署名说明
 
 - Sanitization replaces credentials, private links, local paths, and personal configurations with explicit placeholders while keeping reasoning, errors, file edits, and research figures intact.
-- Publisher annotations (34) and user-message translations (38, covering 57 occurrences) are marked as publisher additions separate from raw records; the original text remains authoritative.
+- Publisher annotations (34), user-message translations (38, covering 57 occurrences), and English session titles (77) are marked as publisher additions separate from raw records; original titles and text remain authoritative.
 - Open-license attribution: Content from `openquantumproblems.com` (*Open Problems in Quantum Mechanics for AI Agents*, J.-P. Bruneton and contributors, https://openquantumproblems.com/) is included under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-- Tooling: Exported with [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ `b8bc5af`, KaTeX math rendering & Trail Nodes UI).
+- Tooling: Exported with [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ `2c64f44`, KaTeX math rendering, Trail Nodes UI & English-reader static overlay).
