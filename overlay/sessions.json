@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "sessions": [
+    {
+      "sessionId": "15e83b25-217d-435d-aff3-832450de2c5a",
+      "title": {
+        "en": "[01-01-A01] Research subagent 01-01-A01"
+      }
+    },
+    {
+      "sessionId": "ec01ed2f-b7fa-4368-a56e-f3c5e11d9135",
+      "title": {
+        "en": "[01-01-A02] Research subagent 01-01-A02"
+      }
+    },
+    {
+      "sessionId": "c21a7f20-e089-42ec-a731-f6e157b74b6c",
+      "title": {
+        "en": "[01-01-A03] Research subagent 01-01-A03"
+      }
+    },
+    {
+      "sessionId": "be05b716-e307-4344-af85-b62d14bd4ca2",
+      "title": {
+        "en": "[01-01] PBE Round 1 numerical adjudication"
+      }
+    },
+    {
+      "sessionId": "70f0313a-f3e5-4b96-ae86-b069990ba496",
+      "title": {
+        "en": "[01-02-A01] Research subagent 01-02-A01"
+      }
+    },
+    {
+      "sessionId": "ddd68400-3533-42aa-a3ad-7f725a111697",
+      "title": {
+        "en": "[01-02-A02] Research subagent 01-02-A02"
+      }
+    },
+    {
+      "sessionId": "f852cd7b-37b2-4a7c-a09f-34f6990f378f",
+      "title": {
+        "en": "[01-02-A03] Research subagent 01-02-A03"
+      }
+    },
+    {
+      "sessionId": "a1ec2ea6-202e-4679-a67c-f26f95b743ed",
+      "title": {
+        "en": "[01-02] PBE interval certificate replay"
+      }
+    },
+    {
+      "sessionId": "e857997e-efc5-459d-aecc-77b0ef4a8d19",
+      "title": {
+        "en": "[01-03-A01] Research subagent 01-03-A01"
+      }
+    },
+    {
+      "sessionId": "b33bc87d-aed6-46da-ae5b-cb3828e29324",
+      "title": {
+        "en": "[01-03-A02] Research subagent 01-03-A02"
+      }
+    },
+    {
+      "sessionId": "274aaa0d-0915-4d68-a49a-67318cf5ea67",
+      "title": {
+        "en": "[01-03-A03] Research subagent 01-03-A03"
+      }
+    },
+    {
+      "sessionId": "cbd0a164-901f-49a8-acf4-0d267dd5b63c",
+      "title": {
+        "en": "[01-03-A04] Research subagent 01-03-A04"
+      }
+    },
+    {
+      "sessionId": "d853125b-eaac-4a54-a68d-c5bccbbe0c95",
+      "title": {
+        "en": "[01-03-A05] Research subagent 01-03-A05"
+      }
+    },
+    {
+      "sessionId": "f90e4930-4d32-4ace-a9fc-43f820267262",
+      "title": {
+        "en": "[01-03-A06] Research subagent 01-03-A06"
+      }
+    },
+    {
+      "sessionId": "808cbcf4-c6ff-43b3-a46f-d47997161a8c",
+      "title": {
+        "en": "[01-03-A07] Research subagent 01-03-A07"
+      }
+    },
+    {
+      "sessionId": "93b4a72b-1ee5-42a7-a217-73a50cf1c5b6",
+      "title": {
+        "en": "[01-03-A08] Research subagent 01-03-A08"
+      }
+    },
+    {
+      "sessionId": "d2d89ef0-db1c-408e-af4d-12dc0334ba0e",
+      "title": {
+        "en": "[01-03-A09] PBE deliverable package blind review"
+      }
+    },
+    {
+      "sessionId": "e32ee10c-454d-4dd6-a1d9-032d4bd1ccee",
+      "title": {
+        "en": "[01-03-A10] Research subagent 01-03-A10"
+      }
+    },
+    {
+      "sessionId": "daea31dd-cbb6-4ab1-a3f6-c7ba2e3bc2b4",
+      "title": {
+        "en": "[01-03-A11] Research subagent 01-03-A11"
+      }
+    },
+    {
+      "sessionId": "5315a99b-678c-4eb3-a731-bb5952f13730",
+      "title": {
+        "en": "[01-03-A12] Research subagent 01-03-A12"
+      }
+    },
+    {
+      "sessionId": "b40dffde-e250-49f3-ade5-4e5b71fcdc6a",
+      "title": {
+        "en": "[01-03-A13] Research subagent 01-03-A13"
+      }
+    },
+    {
+      "sessionId": "3a55eeec-5391-4474-a307-ff0cadf3cb07",
+      "title": {
+        "en": "[01-03-A14] Research subagent 01-03-A14"
+      }
+    },
+    {
+      "sessionId": "334a10f4-d7dc-48c7-a863-615d4aa93139",
+      "title": {
+        "en": "[01-03-A15] Research subagent 01-03-A15"
+      }
+    },
+    {
+      "sessionId": "8c24bc14-c9fc-4e0f-ad51-ebe4479460fb",
+      "title": {
+        "en": "[01-03-A16] Research subagent 01-03-A16"
+      }
+    },
+    {
+      "sessionId": "64a5758f-f3a3-41f0-a067-73c1dc9b966b",
+      "title": {
+        "en": "[01-03-A17] Research subagent 01-03-A17"
+      }
+    },
+    {
+      "sessionId": "35f6c665-5235-41c7-ad94-5cc6af3954e9",
+      "title": {
+        "en": "[01-03-A18] Research subagent 01-03-A18"
+      }
+    },
+    {
+      "sessionId": "df201e9f-8bf1-4b1d-acdf-693fb4c58c42",
+      "title": {
+        "en": "[01-03-A19] Research subagent 01-03-A19"
+      }
+    },
+    {
+      "sessionId": "82a5409e-dc35-4cb8-abf6-7c293c2bd604",
+      "title": {
+        "en": "[01-03] PBE Lean 4 formalization of the fixed-reduced-gradient derivative identity"
+      }
+    },
+    {
+      "sessionId": "8eb0386a-11a5-47ef-a8c5-ed580536a74e",
+      "title": {
+        "en": "[02-01-A01] Research subagent 02-01-A01"
+      }
+    },
+    {
+      "sessionId": "dd63cc3c-b96b-426e-a003-19bd9975827c",
+      "title": {
+        "en": "[02-01-A02] Research subagent 02-01-A02"
+      }
+    },
+    {
+      "sessionId": "31949e6b-5903-42b3-aef4-d7549f10971d",
+      "title": {
+        "en": "[02-01-A03] Research subagent 02-01-A03"
+      }
+    },
+    {
+      "sessionId": "5e2d1301-81b5-4eca-aa88-35310b5f0434",
+      "title": {
+        "en": "[02-01-A04] Research subagent 02-01-A04"
+      }
+    },
+    {
+      "sessionId": "640fcb47-5b18-42e9-a14c-3642f72790fa",
+      "title": {
+        "en": "[02-01-A05] Research subagent 02-01-A05"
+      }
+    },
+    {
+      "sessionId": "4198d9a4-cb2d-4e1e-a54f-07378b34ad6b",
+      "title": {
+        "en": "[02-01-A06] Research subagent 02-01-A06"
+      }
+    },
+    {
+      "sessionId": "f97ea4d6-1a22-402f-a220-8ffff106687c",
+      "title": {
+        "en": "[02-01] PN4 ≤3-component stage proof"
+      }
+    },
+    {
+      "sessionId": "a61d735c-32d3-40af-ade8-92e8bd6d3056",
+      "title": {
+        "en": "[02-02-A01] Research subagent 02-02-A01"
+      }
+    },
+    {
+      "sessionId": "e4668c26-053b-44d3-a56e-8a7348a137a8",
+      "title": {
+        "en": "[02-02-A02] Research subagent 02-02-A02"
+      }
+    },
+    {
+      "sessionId": "dc12b2f8-187b-4a05-a599-1a5782f9e4d4",
+      "title": {
+        "en": "[02-02-A03] Research subagent 02-02-A03"
+      }
+    },
+    {
+      "sessionId": "be0e9c81-9845-4f2c-a2a3-e307951446c1",
+      "title": {
+        "en": "[02-02] PN4 independent verification of the ≤3-component proof"
+      }
+    },
+    {
+      "sessionId": "53667e4c-af4f-45b8-a737-b4c40f490273",
+      "title": {
+        "en": "[02-03-A01] Research subagent 02-03-A01"
+      }
+    },
+    {
+      "sessionId": "1a484014-ee81-4bb0-a637-67e3634f6fee",
+      "title": {
+        "en": "[02-03-A02] Research subagent 02-03-A02"
+      }
+    },
+    {
+      "sessionId": "60a950ad-dc26-47d4-ab63-42ec2ebd9be5",
+      "title": {
+        "en": "[02-03-A03] Research subagent 02-03-A03"
+      }
+    },
+    {
+      "sessionId": "3d185685-02a4-433b-aa2d-1e78dd48af12",
+      "title": {
+        "en": "[02-03] PN4 cross-basis double-zero case"
+      }
+    },
+    {
+      "sessionId": "37c96a81-5f71-46bc-a582-09673d6a0637",
+      "title": {
+        "en": "[02-04-A01] Research subagent 02-04-A01"
+      }
+    },
+    {
+      "sessionId": "2befa0ec-5912-42f1-aa71-7a6f7377edc1",
+      "title": {
+        "en": "[02-04-A02] Research subagent 02-04-A02"
+      }
+    },
+    {
+      "sessionId": "5ce750a7-eddc-4f6a-abe3-770fa2eb187a",
+      "title": {
+        "en": "[02-04-A03] Research subagent 02-04-A03"
+      }
+    },
+    {
+      "sessionId": "e2170f6f-8505-4abb-a933-ba9d7a712b7e",
+      "title": {
+        "en": "[02-04] PN4 single-zero hyperplane"
+      }
+    },
+    {
+      "sessionId": "f152f100-156e-41e8-ab40-260b12934ac7",
+      "title": {
+        "en": "[02-05-A01] Research subagent 02-05-A01"
+      }
+    },
+    {
+      "sessionId": "134b6a94-fcec-4426-a1d2-832680997848",
+      "title": {
+        "en": "[02-05-A02] Research subagent 02-05-A02"
+      }
+    },
+    {
+      "sessionId": "c8867421-dfe5-4c88-a313-aa45351367d3",
+      "title": {
+        "en": "[02-05-A03] Research subagent 02-05-A03"
+      }
+    },
+    {
+      "sessionId": "6677b976-2ebb-4851-a0fc-52e70e4a3438",
+      "title": {
+        "en": "[02-05] PN4 all-positive region (Round 5)"
+      }
+    },
+    {
+      "sessionId": "3ae3f10d-f107-47f1-a532-7e6635f97509",
+      "title": {
+        "en": "[02-06] PN4 independent audit of the global certificate"
+      }
+    },
+    {
+      "sessionId": "4ceba1a2-0553-4aaa-affc-0706035681bc",
+      "title": {
+        "en": "[02-07-A01] Research subagent 02-07-A01"
+      }
+    },
+    {
+      "sessionId": "7bc63063-d896-4de8-ab84-848b6a0baa77",
+      "title": {
+        "en": "[02-07-A02] Research subagent 02-07-A02"
+      }
+    },
+    {
+      "sessionId": "7d0a3a9e-ef22-4ec7-a313-beac635db159",
+      "title": {
+        "en": "[02-07-A03] Research subagent 02-07-A03"
+      }
+    },
+    {
+      "sessionId": "1bb44ccf-75b6-4dfc-a7be-842fc0cff71c",
+      "title": {
+        "en": "[02-07] PN4 Lean 4 kernel verification of the global theorem and equality classification"
+      }
+    },
+    {
+      "sessionId": "48053e9a-1946-4953-aca4-1f4fa1d8ee05",
+      "title": {
+        "en": "[03-01-A01] Research subagent 03-01-A01"
+      }
+    },
+    {
+      "sessionId": "b0fdb371-de1a-422d-a468-c433f55389a1",
+      "title": {
+        "en": "[03-01-A02] C356 independent check of Round 2 full snapshot"
+      }
+    },
+    {
+      "sessionId": "684598e0-dc2d-4c03-a5f5-99f73c5d1ad0",
+      "title": {
+        "en": "[03-01-A03] Research subagent 03-01-A03"
+      }
+    },
+    {
+      "sessionId": "7b437f2f-ee1e-4620-af5c-30e531b2f4a4",
+      "title": {
+        "en": "[03-01] C356 & C2 functional audit and two-round self-consistent trials"
+      }
+    },
+    {
+      "sessionId": "f86fadf0-799f-4f4e-ab14-cf28681d5b19",
+      "title": {
+        "en": "[04-01-A01] Research subagent 04-01-A01"
+      }
+    },
+    {
+      "sessionId": "1b66b800-90b0-4a43-a772-85bff1be9668",
+      "title": {
+        "en": "[04-01-A02] Research subagent 04-01-A02"
+      }
+    },
+    {
+      "sessionId": "81331e04-428d-4b29-a5ec-ea6067753301",
+      "title": {
+        "en": "[04-01-A03] Research subagent 04-01-A03"
+      }
+    },
+    {
+      "sessionId": "eadec620-2670-4117-a156-4b88e4640e72",
+      "title": {
+        "en": "[04-01-A04] Research subagent 04-01-A04"
+      }
+    },
+    {
+      "sessionId": "b709ed8d-2af7-4cc7-a90d-dd458c6484fe",
+      "title": {
+        "en": "[04-01-A05] Research subagent 04-01-A05"
+      }
+    },
+    {
+      "sessionId": "d40361ae-47ae-4856-a86e-69b80243e2a6",
+      "title": {
+        "en": "[04-01-A06] Research subagent 04-01-A06"
+      }
+    },
+    {
+      "sessionId": "45beb5ca-d627-449a-abcc-beb2a27d5c69",
+      "title": {
+        "en": "[04-01-A07] Research subagent 04-01-A07"
+      }
+    },
+    {
+      "sessionId": "c483d978-15b9-46cb-a5fc-7c3f75df42bd",
+      "title": {
+        "en": "[04-01-A08] Research subagent 04-01-A08"
+      }
+    },
+    {
+      "sessionId": "38d35672-37e5-43a0-ab54-ceb9ca71e332",
+      "title": {
+        "en": "[04-01-A09] Research subagent 04-01-A09"
+      }
+    },
+    {
+      "sessionId": "6c3a8df2-d5ea-4fbd-aa29-75a9e04bda1a",
+      "title": {
+        "en": "[04-01-A10] Research subagent 04-01-A10"
+      }
+    },
+    {
+      "sessionId": "889cf036-52e8-4a3b-a8c0-76f5ac0a5871",
+      "title": {
+        "en": "[04-01-A11] Research subagent 04-01-A11"
+      }
+    },
+    {
+      "sessionId": "81416046-895c-4e0e-a4ea-18d4eb888181",
+      "title": {
+        "en": "[04-01-A12] Research subagent 04-01-A12"
+      }
+    },
+    {
+      "sessionId": "9a41cb1f-ba14-4be1-a83d-ea269be952fb",
+      "title": {
+        "en": "[04-01-A13] Research subagent 04-01-A13"
+      }
+    },
+    {
+      "sessionId": "4b544010-8036-40d1-aeba-d0b8b329e5fd",
+      "title": {
+        "en": "[04-01-A14] Research subagent 04-01-A14"
+      }
+    },
+    {
+      "sessionId": "658c427a-0d3c-4b89-a904-8b09ac4adae6",
+      "title": {
+        "en": "[04-01-A15] Research subagent 04-01-A15"
+      }
+    },
+    {
+      "sessionId": "bb3ea80c-257f-4c20-a3ee-d7cfb9949a70",
+      "title": {
+        "en": "[04-01-A16] RNN final deliverable package blind review"
+      }
+    },
+    {
+      "sessionId": "b5b0b2dc-1214-4f3a-a5e4-f8b3b48db251",
+      "title": {
+        "en": "[04-01] RNN three rounds of experiments near the onset of chaos"
+      }
+    }
+  ]
+}

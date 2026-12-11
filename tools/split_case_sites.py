@@ -127,6 +127,12 @@ def main() -> int:
     # 3. Load overlays and cases.json
     ann_doc = json.loads((overlay_dir / "annotations.json").read_text(encoding="utf-8"))
     tr_doc = json.loads((overlay_dir / "translations.json").read_text(encoding="utf-8"))
+    sessions_overlay_path = overlay_dir / "sessions.json"
+    sessions_doc = (
+        json.loads(sessions_overlay_path.read_text(encoding="utf-8"))
+        if sessions_overlay_path.is_file()
+        else None
+    )
     cases_doc = json.loads(cases_path.read_text(encoding="utf-8"))
 
     # Map cases.json entries
@@ -174,6 +180,34 @@ def main() -> int:
             case_translations[cname].append(cloned)
             total_occ_out += len(occs)
 
+    # Split optional session titles
+    case_session_titles: dict[str, list[dict]] = {c: [] for c in EXPECTED_COUNTS}
+    if sessions_doc is not None:
+        assert sessions_doc.get("schemaVersion") == 1, f"Unexpected sessions.json schemaVersion: {sessions_doc.get('schemaVersion')!r}"
+        raw_sessions = sessions_doc.get("sessions")
+        assert isinstance(raw_sessions, list), "overlay/sessions.json 'sessions' must be a list"
+        seen_title_sids: set[str] = set()
+        for entry in raw_sessions:
+            assert isinstance(entry, dict), f"overlay/sessions.json entry must be an object: {entry!r}"
+            sid = entry.get("sessionId")
+            assert isinstance(sid, str) and sid.strip(), f"Invalid sessionId in overlay/sessions.json: {sid!r}"
+            title_obj = entry.get("title")
+            assert isinstance(title_obj, dict), f"overlay/sessions.json title for {sid} must be an object"
+            en_title = title_obj.get("en")
+            assert isinstance(en_title, str) and en_title.strip(), f"Missing/empty title.en for {sid} in overlay/sessions.json"
+            if "zh" in title_obj:
+                zh_title = title_obj["zh"]
+                assert isinstance(zh_title, str) and zh_title.strip(), f"Empty/invalid title.zh for {sid} in overlay/sessions.json"
+            assert sid not in seen_title_sids, f"Duplicate sessionId in overlay/sessions.json: {sid}"
+            seen_title_sids.add(sid)
+            cname = session_to_case.get(sid)
+            assert cname is not None, f"sessions.json sessionId {sid} not found in session_index"
+            case_session_titles[cname].append(entry)
+        assert len(seen_title_sids) == 77, f"Expected 77 session title entries, got {len(seen_title_sids)}"
+        for cname, expected_n in EXPECTED_COUNTS.items():
+            actual_n = len(case_session_titles[cname])
+            assert actual_n == expected_n, f"Case {cname}: expected {expected_n} session titles, got {actual_n}"
+
     assert sum(len(v) for v in case_annotations.values()) == 34, "Total annotations mismatch (expected 34)"
     assert sum(len(v) for v in case_translations.values()) == 38, "Total translations mismatch (expected 38)"
     assert total_occ_out == 57, f"Total occurrences mismatch (expected 57, got {total_occ_out})"
@@ -208,6 +242,11 @@ def main() -> int:
         (c_overlay / "translations.json").write_text(
             json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+        if sessions_doc is not None:
+            out_titles = {"schemaVersion": sessions_doc["schemaVersion"], "sessions": case_session_titles[cname]}
+            (c_overlay / "sessions.json").write_text(
+                json.dumps(out_titles, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
         (c_dir / "cases.json").write_text(
             json.dumps(case_groups[cname], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -219,19 +258,25 @@ def main() -> int:
         for t in out_tr["translations"]:
             for o in t["occurrences"]:
                 assert o["sessionId"] in case_sids
+        if sessions_doc is not None:
+            for s in case_session_titles[cname]:
+                assert s["sessionId"] in case_sids
         for g in case_groups[cname]:
             for s in g["sessionIds"]:
                 assert s in case_sids
 
         occ_n = sum(len(t["occurrences"]) for t in out_tr["translations"])
+        titles_n = len(case_session_titles[cname]) if sessions_doc is not None else 0
         print(
             f"[{cname}] sessions={len(case_rollouts[cname])} "
             f"annotations={len(out_ann['annotations'])} "
             f"translations={len(out_tr['translations'])} "
-            f"occurrences={occ_n}"
+            f"occurrences={occ_n} "
+            f"session_titles={titles_n}"
         )
 
-    print("SPLIT VERIFICATION PASSED: 77 sessions, 34 annotations, 38 translations, 57 occurrences, 0 errors.")
+    summary_titles = ", 77 session titles" if sessions_doc is not None else ""
+    print(f"SPLIT VERIFICATION PASSED: 77 sessions, 34 annotations, 38 translations, 57 occurrences{summary_titles}, 0 errors.")
     return 0
 
 
