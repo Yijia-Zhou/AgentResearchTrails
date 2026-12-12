@@ -67,6 +67,51 @@ SUMS_NAME = "SHA256SUMS.txt"
 LOGS_DATE_TIME = (2026, 12, 6, 0, 0, 0)
 MATERIALS_DATE_TIME = (2026, 12, 9, 0, 0, 0)
 
+# Frozen v1.0.0 user-message translations (38 entries covering 57 occurrences).
+# Filtering overlay/translations.json to this set (alongside excluding overlay/sessions.json)
+# keeps v1.0.0 Zenodo session-log ZIPs byte-for-byte reproducible even after post-v1.0.0
+# assistant-message translations are added to overlay/translations.json.
+V1_TRANSLATION_SHA256S: frozenset[str] = frozenset({
+    "ad7641e64aa3b229a04376761c4d2a3d65c5629981fcd54f769b18ff7079c774",
+    "649c6c75a746b9ab4a18c8a73e0a660ad08ae2bf2bd1451dad351049a13bf84e",
+    "c589aa583c8b8e78490ea136b5ab2ec8499ec8c69b3f5bdacc33d307b395c0fe",
+    "83d1c683a04fee6bcea051f36ae3d0a7a5aa511b5b03b54ea20b8c80ab7985fe",
+    "6e59cb9e2ca4832d44c38e5866a7732eaf35d4a4309cd55a7f64010a5cd6bb83",
+    "cb96c6be0a4a4ffece0f23455a4c6ee1e5da55057e8f2a9626e6a03e698923cc",
+    "2ec8fd3707d064f26662b0d23b06b8c4b2738150105536d0da1df7abc71d1621",
+    "21f3d3c6b3782eec39ba019b66dafbb931f9031e5be68f173a12ab26753ef78e",
+    "14ad36e80a44021f306c29be30e3336eba1361a0ee16fcb2f926bf5dc529b8ea",
+    "2a3c908dfc25dedd86a6985350d209a1b7e7e409008bf257c1a5851e3d1fdf78",
+    "7844bc527b24519ba9ad5830a6a70607bdfa8379c31a46f25044fa823c351026",
+    "69dc11582a101e00b0e6bb9ccd91fda4e7997c58adda2c8c1235e701d73bc152",
+    "e77757cbb4d49dc937f36ef696b1f15719ba358496a1c0b2aead9426090f4a6c",
+    "b62af0e6c1e120ae7c2486f3cda34c0df19292c07ca9a97b96ee30e4a02eec40",
+    "353d8319138282ae001d578a90b0be69ea252c4f74386cebc92e16f0e44a615c",
+    "197b07e96c7ce6666d123d4d56aaff30df320cd1b962a88eacf95c1fd8788051",
+    "47a9dec85165a88f73d9d6c28d209e2a66a3c2f1171c34b7e8cb6fa976b8ac64",
+    "46d5475a30422ca3e40459961ef0111d9e037b338e50063e5250b4cd446df77b",
+    "4af9e38db5f52ba7872b44b8f25b0c21f57c79a67ccba4245265835b489259f5",
+    "7947eb81c28f50b43dd63ba707317bfc8206239b3a4e0b63dceb5bd4e11e3d1a",
+    "d21100558c882225af3b686f84a60c5e6b6282caf8237db4975e707f6f292104",
+    "2fb2be8209d5912020af4470aa5e3d1e067e92acde7acd6e7821a06e3f188b4e",
+    "add49a89539cc148b78597f286b69042e027a1d818203a90bc4afe3cfa46a7d7",
+    "fa64fee862ee911471e7b836d77b3b150713a0d2b22e62b8c278e60e46ac44fd",
+    "42348c14e696be2fb504e2dcd3895be6b30fe613ed54d410ddfb1435ca6ed7db",
+    "adb1e4f807cb8dc17b890b6cbf832728db0b77297e49079e2c323f6d3cce3452",
+    "bba47acdce7890d7b092a8dabf73aedf3c87705d96fa7af6cccff46b0512cc56",
+    "403ef5b56c493712cf59003792b1a0f848f471b50232785968f19338221bb807",
+    "cff90475e078479bccc1d394fa3b0ac01e27bf6bcf9908183ea6ec4a82071fd2",
+    "cd845a0b1583e5965bcb2a35aee713dac79067668d38efc464fa37b4f9f6ab28",
+    "bd24e2d8d7debf1298eb27db55020230d9b7545890c5122fc1640cd3b0146f80",
+    "3cd5e479913bf03ceb1bfe406ba6c6cd0b6ed29742d4b19870a0202a6a75fd2b",
+    "0d424e119258ea65b0eb5657a9ab91429cc600c743374f552cae192fd02ea301",
+    "4dd83ca1cf51a28223d03b72d4a2f204fe1586ec78b2fe799313cdfde8525507",
+    "6f70975f37489cd7828f9ae7ee702246be8f4396ee5ba9cca8b99b5c1d0ac545",
+    "04d95b0488de0787b5b7fc18444564f7b7f175108b0a154aae3afb17c575cda3",
+    "024951342d02351d33e3198d37ff78aadd6f870fee2c237d164f75f8590ebb57",
+    "7c9691192f1b73408bbe4c0cb6d00db94375ca9d8fce0a0d5985e7a5178f083f",
+})
+
 MARKDOWN_LINK_REWRITES: dict[str, tuple[tuple[re.Pattern[str], str], ...]] = {
     "02 PN4 五维熵最小值/独立审计/PN4_global_audit_ZH.md": (
         (
@@ -233,8 +278,9 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
         if not path.is_file():
             continue
         rel = path.relative_to(case_dir).as_posix()
-        # Exclude overlay/sessions.json (added after the frozen v1.0.0 Zenodo release for static viewer UX)
-        # so reproducing the v1.0.0 session-log ZIPs preserves their published SHA-256 digests.
+        # Exclude overlay/sessions.json and post-v1.0.0 assistant-message translations (added after
+        # the frozen v1.0.0 Zenodo release for static viewer UX) so reproducing the v1.0.0 session-log
+        # ZIPs preserves their published SHA-256 digests.
         if rel in (SUMS_NAME, "overlay/sessions.json"):
             continue
         files_to_pack.append((rel, path))
@@ -243,7 +289,16 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
     sums_lines: list[str] = []
     with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as zo:
         for rel, src_path in files_to_pack:
-            data = src_path.read_bytes()
+            if rel == "overlay/translations.json":
+                tr_doc = json.loads(src_path.read_text(encoding="utf-8"))
+                kept = [
+                    entry for entry in tr_doc.get("translations", [])
+                    if entry.get("sourceSha256") in V1_TRANSLATION_SHA256S
+                ]
+                out_tr = {"schemaVersion": tr_doc["schemaVersion"], "translations": kept}
+                data = (json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            else:
+                data = src_path.read_bytes()
             sums_lines.append(f"{hashlib.sha256(data).hexdigest()}  {rel}\n")
             info = make_zip_info(f"{pkg_name}/{rel}", LOGS_DATE_TIME, zipfile.ZIP_DEFLATED)
             zo.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
