@@ -6,9 +6,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
+
+HEX64_RE = re.compile(r"^[a-f0-9]{64}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 CASE_PREFIXES = {
     "[01-": "pbe",
@@ -162,23 +166,60 @@ def main() -> int:
         assert "draft:" not in entry["author"], f"Annotation author still has draft prefix: {entry['author']}"
         case_annotations[cname].append(entry)
 
-    # Split translations (handle multi-case occurrences cleanly per spec)
+    # Validate and split translations (handle multi-case occurrences cleanly per spec)
+    assert tr_doc.get("schemaVersion") == 1, f"Unexpected translations.json schemaVersion: {tr_doc.get('schemaVersion')!r}"
+    raw_translations = tr_doc.get("translations")
+    assert isinstance(raw_translations, list) and len(raw_translations) >= 38, (
+        f"overlay/translations.json 'translations' must be a list with >= 38 entries, got {type(raw_translations).__name__}"
+    )
     case_translations: dict[str, list[dict]] = {c: [] for c in EXPECTED_COUNTS}
+    seen_tr_shas: set[str] = set()
+    seen_tr_occs: set[tuple[str, str]] = set()
+    expected_total_occ = 0
     total_occ_out = 0
-    for entry in tr_doc["translations"]:
+    for idx, entry in enumerate(raw_translations):
+        assert isinstance(entry, dict), f"translations[{idx}] must be an object"
+        sha = entry.get("sourceSha256")
+        assert isinstance(sha, str) and HEX64_RE.match(sha), f"translations[{idx}].sourceSha256 invalid: {sha!r}"
+        assert sha not in seen_tr_shas, f"Duplicate sourceSha256 in translations.json: {sha}"
+        seen_tr_shas.add(sha)
+        assert isinstance(entry.get("text"), str) and entry["text"].strip(), f"Empty translations[{idx}].text ({sha})"
+        for req_key in ("sourceLanguage", "targetLanguage"):
+            assert isinstance(entry.get(req_key), str) and entry[req_key].strip(), (
+                f"Invalid translations[{idx}].{req_key} ({sha})"
+            )
+        prov = entry.get("provenance")
+        assert prov in ("machine", "human"), f"Invalid translations[{idx}].provenance: {prov!r}"
+        if prov == "machine":
+            assert isinstance(entry.get("model"), str) and entry["model"].strip(), (
+                f"Missing translations[{idx}].model for machine translation ({sha})"
+            )
+        tr_date = entry.get("date")
+        assert isinstance(tr_date, str) and DATE_RE.match(tr_date), f"Invalid translations[{idx}].date: {tr_date!r}"
+        occs = entry.get("occurrences")
+        assert isinstance(occs, list) and occs, f"Empty/invalid translations[{idx}].occurrences ({sha})"
         by_case_occ: dict[str, list[dict]] = {c: [] for c in EXPECTED_COUNTS}
-        for occ in entry["occurrences"]:
-            sid = occ["sessionId"]
+        for occ in occs:
+            assert isinstance(occ, dict), f"Invalid occurrence in translations[{idx}]"
+            sid = occ.get("sessionId")
+            eid = occ.get("eventId")
+            assert isinstance(sid, str) and sid.strip() and isinstance(eid, str) and eid.strip(), (
+                f"Invalid occurrence identity in translations[{idx}]: {occ!r}"
+            )
+            occ_key = (sid, eid)
+            assert occ_key not in seen_tr_occs, f"Duplicate translation occurrence {(sid, eid)}"
+            seen_tr_occs.add(occ_key)
+            expected_total_occ += 1
             cname = session_to_case.get(sid)
             assert cname is not None, f"Translation occurrence sessionId {sid} not found in session_index"
             by_case_occ[cname].append(occ)
-        for cname, occs in by_case_occ.items():
-            if not occs:
+        for cname, matched_occs in by_case_occ.items():
+            if not matched_occs:
                 continue
             cloned = dict(entry)
-            cloned["occurrences"] = occs
+            cloned["occurrences"] = matched_occs
             case_translations[cname].append(cloned)
-            total_occ_out += len(occs)
+            total_occ_out += len(matched_occs)
 
     # Split optional session titles
     case_session_titles: dict[str, list[dict]] = {c: [] for c in EXPECTED_COUNTS}
@@ -209,8 +250,9 @@ def main() -> int:
             assert actual_n == expected_n, f"Case {cname}: expected {expected_n} session titles, got {actual_n}"
 
     assert sum(len(v) for v in case_annotations.values()) == 34, "Total annotations mismatch (expected 34)"
-    assert sum(len(v) for v in case_translations.values()) == 38, "Total translations mismatch (expected 38)"
-    assert total_occ_out == 57, f"Total occurrences mismatch (expected 57, got {total_occ_out})"
+    assert total_occ_out == expected_total_occ and expected_total_occ >= 57, (
+        f"Total occurrences mismatch (expected {expected_total_occ}, got {total_occ_out})"
+    )
 
     # 4. Write clean output tree per case and verify file hashes
     for cname in EXPECTED_COUNTS:
@@ -276,7 +318,12 @@ def main() -> int:
         )
 
     summary_titles = ", 77 session titles" if sessions_doc is not None else ""
-    print(f"SPLIT VERIFICATION PASSED: 77 sessions, 34 annotations, 38 translations, 57 occurrences{summary_titles}, 0 errors.")
+    per_case_entries = sum(len(v) for v in case_translations.values())
+    print(
+        f"SPLIT VERIFICATION PASSED: 77 sessions, 34 annotations, "
+        f"{len(raw_translations)} unique translations ({per_case_entries} per-case entries), "
+        f"{total_occ_out} occurrences{summary_titles}, 0 errors."
+    )
     return 0
 
 

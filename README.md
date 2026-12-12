@@ -8,10 +8,10 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 
 ## Repository Contents / 仓库内容
 
-- [`site-root/index.html`](site-root/index.html), [`site-root/llms.txt`](site-root/llms.txt), & [`site-root/_headers`](site-root/_headers) — Bilingual root landing page, top-level agent index linking `/pbe/`, `/pn4/`, `/c356/`, and `/rnn/`, and UTF-8 response headers for `.md`/`.txt` agent surfaces.
-- [`overlay/`](overlay/) — Finalized bilingual annotations (`annotations.json`, 34 reviewed entries), user-message translations (`translations.json`, 38 entries across 57 occurrences), English session titles (`sessions.json`, 77 entries), and case groupings (`cases.json`).
+- [`site-root/index.html`](site-root/index.html), [`site-root/llms.txt`](site-root/llms.txt), [`site-root/_headers`](site-root/_headers), [`site-root/favicon.svg`](site-root/favicon.svg), & [`site-root/favicon.ico`](site-root/favicon.ico) — Bilingual root landing page, top-level agent index linking `/pbe/`, `/pn4/`, `/c356/`, and `/rnn/`, UTF-8 response headers for `.md`/`.txt` agent surfaces, and site favicons.
+- [`overlay/`](overlay/) — Finalized bilingual annotations (`annotations.json`, 34 reviewed entries), message translations (`translations.json`, 469 unique entries across 520 occurrences: 38 user / 57 occurrences + 431 Chinese assistant replies / 463 occurrences), English session titles (`sessions.json`, 77 entries), and case groupings (`cases.json`).
 - [`tools/split_case_sites.py`](tools/split_case_sites.py) — Deterministic splitter dividing the public `codex-home` logs, overlays, and `cases.json` into the four per-case static export inputs (`pbe`, `pn4`, `c356`, `rnn`).
-- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (excluding `overlay/sessions.json` so `v1.0.0` log ZIPs stay byte-for-byte reproducible, and rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
+- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (excluding `overlay/sessions.json` and filtering `overlay/translations.json` to the frozen `v1.0.0` user-message subset so `v1.0.0` log ZIPs stay byte-for-byte reproducible, and rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
 - [`wrangler.jsonc`](wrangler.jsonc) — Pure static configuration for Cloudflare Workers Static Assets (`./dist`).
 
 ## Four Studies / 四个研究案例
@@ -61,9 +61,9 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
      --cases ./overlay/cases.json \
      --out ./build/case-sites
    ```
-   *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded so the generated ZIPs preserve their published SHA-256 digests.)*
+   *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and `overlay/translations.json` is filtered back to the 38 frozen `v1.0.0` user-message entries so the generated ZIPs preserve their published SHA-256 digests.)*
 3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`2c64f44`](https://github.com/Yijia-Zhou/session-analyzer/commit/2c64f4460f7b63db93da07982a6c4d96c1e0212e)) using `--agent-text`, `--overlay`, `--agent-cases`, `--title "<Case> — AgentResearchTrails"`, `--home-url "../"`, `--home-label "AgentResearchTrails"`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
-4. Copy `site-root/index.html`, `site-root/llms.txt`, and `site-root/_headers` to `dist/`.
+4. Copy `site-root/index.html`, `site-root/llms.txt`, `site-root/_headers`, `site-root/favicon.svg`, and `site-root/favicon.ico` to `dist/`.
 
 ## Open Content Attribution / 开放许可署名
 

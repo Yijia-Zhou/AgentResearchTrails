@@ -6,6 +6,8 @@
   <title>AgentResearchTrails — 完整 AI 研究会话轨迹档案 / Full AI Research Session Trails</title>
   <meta name="description" content="Four AI-driven research trails (two proofs: PBE, PN4; one null-result audit: C356; one inconclusive study: RNN) published with complete, readable session logs via session-analyzer.">
   <link rel="canonical" href="https://agentresearchtrails.org/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <script>
     (function () {
       var key = 'sessionAnalyzer.locale';
@@ -996,6 +998,8 @@
       }
     }
 
+    .clean-list code { overflow-wrap: anywhere; white-space: normal; }
+
     @media (max-width: 600px) {
       .topbar-inner {
         padding: 0.75rem 1rem;
@@ -1149,8 +1153,8 @@
           </span>
           <span>·</span>
           <span>
-            <span data-lang="zh-CN"><strong>34</strong> 条人工注释 · <strong>38</strong> 条用户消息译文</span>
-            <span data-lang="en"><strong>34</strong> annotations · <strong>38</strong> message translations</span>
+            <span data-lang="zh-CN"><strong>34</strong> 条人工注释 · <strong>77</strong> 条英文标题 · <strong>469</strong> 条消息译文（520 处，含用户与 AI 回复）</span>
+            <span data-lang="en"><strong>34</strong> annotations · <strong>77</strong> English titles · <strong>469</strong> translations (520 user &amp; assistant occurrences)</span>
           </span>
         </div>
       </div>
@@ -2128,14 +2132,14 @@
             <span data-lang="en">For Human Readers: Layered Views, Search &amp; Curated Notes</span>
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
-            <li><strong>主时间线 / Protocol / Raw 三层对照：</strong>默认展开可读叙事与工具调用；切换到 Protocol 或 Raw 可直接核对未裁剪的底层通信与原始记录（共 61,572 条）。</li>
-            <li><strong>34 条人工审阅注释与 38 条译文：</strong>可在“代表性轨迹节点”标签页按“转折点 / 验证 / 无效尝试 / 撤回”筛选并逐步导览关键事件；英文界面下提供 38 条中文用户消息的折叠译文（明确标出机器翻译出处，原文始终为权威版本）。</li>
+            <li><strong>主时间线 / Protocol / Raw 三层对照：</strong>在主时间线浏览对话与工具调用；切换到 Protocol 或 Raw 可直接核对未裁剪的底层通信与原始记录（共 61,572 条）。</li>
+            <li><strong>34 条人工审阅注释、77 条英文标题与 469 条消息译文（520 处）：</strong>可在“轨迹节点”标签页按“转折点 / 验证 / 无效尝试 / 撤回”筛选并逐步导览关键事件；英文界面提供 77 个英文会话标题。展开中文用户消息或 AI 回复后，英文译文默认显示在原文上方，可单独折叠。在收起的事件卡片底部也可直接打开译文。译文标有机器翻译来源，工具输出保留原文。内容以原始记录为准。</li>
             <li><strong>可引用永久链接：</strong>任一条消息或工具事件均可生成 <code>https://agentresearchtrails.org/&lt;案例&gt;/#ref=…</code> 永久链接，供预印本或讨论直接引用。</li>
             <li><strong>单站检索范围说明：</strong>四个子站相互独立，全项目搜索仅在当前所选案例内生效；跨案例检索请使用下方的根目录 <code>llms.txt</code> 入口或下载完整日志包。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
             <li><strong>Main / Protocol / Raw layers:</strong> Browse readable turns and tool calls on the main timeline, or switch to Protocol and Raw layers to inspect all 61,572 underlying records verbatim.</li>
-            <li><strong>34 curated annotations &amp; 38 translations:</strong> Use the Trail nodes tab and guided stepper to filter curated nodes by kind (turning point, verification, dead end, retraction) and toggle collapsible translations on user prompts (labeled with provenance; original text remains authoritative).</li>
+            <li><strong>34 curated annotations, 77 English titles &amp; 469 translations (520 occurrences):</strong> Use the Trail nodes tab and guided stepper to filter curated nodes by kind (turning point, verification, dead end, retraction). All 77 sessions have English titles. In English mode, expand a Chinese user message or assistant reply to see its translation above the original. You can collapse the translation separately or open it at the bottom of a collapsed event. Each translation identifies its source. Tool output is unchanged. The original record is authoritative.</li>
             <li><strong>Stable permalinks:</strong> Any event supports <code>https://agentresearchtrails.org/&lt;case&gt;/#ref=…</code> deep links for direct citation in preprints and reviews.</li>
             <li><strong>Per-case search scope:</strong> Each sub-site is exported independently, so project-wide search operates within that single case; use the root <code>llms.txt</code> or full archive for cross-case queries.</li>
           </ul>
@@ -2148,11 +2152,11 @@
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
             <li><strong>总索引入口：</strong><a href="./llms.txt"><code>/llms.txt</code></a> 汇总四站入口；每个子站的 <code>/&lt;case&gt;/llms.txt</code> 附有转折点索引、静态锚点与 <code>agents/index.json</code> 分块地图。</li>
-            <li><strong>分块 Markdown 与原文保真：</strong>全部会话拆为约 200 KB 的静态 <code>.md</code> 块，无须执行 JavaScript 即可逐块读取全部 message、工具调用与思维链摘要，并附带人工注释与译文小节。</li>
+            <li><strong>分块 Markdown 与原文保真：</strong>全部会话拆为约 200 KB 的静态 <code>.md</code> 块，无须执行 JavaScript 即可逐块读取全部 message、工具调用与思维链摘要，并附带英文会话标题、人工注释与用户/AI 消息译文小节。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
             <li><strong>Root &amp; case indexes:</strong> <a href="./llms.txt"><code>/llms.txt</code></a> links to each case's <code>/&lt;case&gt;/llms.txt</code>, turning-point table, and <code>agents/index.json</code> block manifest.</li>
-            <li><strong>Static Markdown blocks:</strong> Sessions are chunked into ~200 KB plain-text <code>.md</code> files so any agent can read messages, tool calls, reasoning summaries, and annotations without running JavaScript.</li>
+            <li><strong>Static Markdown blocks:</strong> Sessions are chunked into ~200 KB plain-text <code>.md</code> files so any agent can read messages, tool calls, reasoning summaries, English session titles, annotations, and user/assistant translations without running JavaScript.</li>
           </ul>
 
           <div class="prompt-box">
@@ -2284,13 +2288,13 @@
           <ul class="clean-list" data-lang="zh-CN">
             <li><strong>脱敏原则：</strong>在保留研究推导、命令错误、文件变更与结果截图的前提下，替换账户凭据、非公开链接、本机路径与全局配置；所有替换均附有位置、规则与原文 SHA-256 报告。</li>
             <li><strong>日志外环节不隐瞒：</strong>如 PBE 独立审查 B（3/8000 下界）、PN4 全局证书在云端会话的生成过程等未落入本地日志的环节，均在案例节点中明确标注说明。</li>
-            <li><strong>浏览工具与文本面：</strong>本站点由 <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> 静态导出生成，不依赖后端服务；注释与译文作为发布方附加层与原始记录明确分离。</li>
+            <li><strong>浏览工具与文本面：</strong>本站点由 <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> 静态导出生成，不依赖后端服务；注释、用户与 AI 消息译文及英文会话标题作为发布方附加层与原始记录明确分离。</li>
             <li><strong>开放许可署名：</strong>公开记录中包含的 <code>openquantumproblems.com</code> 题目页、研究笔记与 PDF 片段（<em>Open Problems in Quantum Mechanics for AI Agents</em>, J.-P. Bruneton and contributors, <a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>）按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
             <li><strong>Sanitization policy:</strong> Credentials, private URLs, local paths, and personal host configurations are replaced with explicit placeholders while keeping reasoning, command failures, edits, and research plots intact, accompanied by a per-edit SHA-256 report.</li>
             <li><strong>Out-of-log transparency:</strong> Steps completed outside local session logs—such as PBE Review B (3/8000) and the cloud generation of the PN4 global certificate—are explicitly documented in the case boundaries and annotations.</li>
-            <li><strong>Viewer &amp; agent surface:</strong> Exported statically with <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> (no server runtime required); publisher annotations and translations are strictly separated from raw records.</li>
+            <li><strong>Viewer &amp; agent surface:</strong> Exported statically with <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> (no server runtime required); publisher annotations, user/assistant message translations, and English session titles are strictly separated from raw records.</li>
             <li><strong>Open-content attribution:</strong> Problem statements, notes, and PDF excerpts from <em>Open Problems in Quantum Mechanics for AI Agents</em> by J.-P. Bruneton and contributors (<a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>) are included under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
           </ul>
         </article>
