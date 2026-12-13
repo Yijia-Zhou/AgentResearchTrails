@@ -68,3 +68,34 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 ## Open Content Attribution / 开放许可署名
 
 Problem pages, research notes, and PDF excerpts from `openquantumproblems.com` (*Open Problems in Quantum Mechanics for AI Agents*, J.-P. Bruneton and contributors, https://openquantumproblems.com/) included inside the session logs are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Manual Cloudflare deployment / 手动部署
+
+The **Deploy verified website** workflow runs only on manual dispatch from
+`main`. It uses the prebuilt `site-v1.1.0` release. No build, push or PR
+automatically deploys the site.
+
+1. In Settings → Environments → `production`, restrict deployment to the
+   `main` branch. Configure a required reviewer if approval is desired.
+   A solo operator who dispatches and approves must allow self-review.
+   Without an environment review rule, choosing production can deploy immediately
+   after preflight. Set environment secrets `CLOUDFLARE_ACCOUNT_ID` and
+   `CLOUDFLARE_API_TOKEN` for the existing Worker and configured domains.
+2. In Actions → Deploy verified website → Run workflow, select `main`
+   and `dry-run`. Check the release digest and Wrangler output. This offline
+   simulation does not verify account permissions.
+3. To publish, dispatch again with `production`. Approve the environment
+   request if configured. Both jobs verify the pinned ZIP and sidecar.
+   The deployed homepage, favicon, llms.txt, four case pages and data
+   configurations are checked on both domains. A failed live check may
+   follow a successful upload. Inspect the Worker version and any HTML
+   transformations or stale cache before retrying. Rollback is manual
+   from the Worker's deployment history.
+4. For a new release, retain both asset names. Update SITE_TAG, SITE_SHA256
+   and the run name in the workflow via review, using the independently
+   scanned ZIP digest. Keep the ZIP layout as files under dist/ without
+   directory entries. Review wrangler.jsonc and the pinned CLI at the same time.
+   The `v1.0.0` research archive stays separate.
+
+默认只做预检。生产部署前请在 GitHub 的 production 环境设置分支限制及审批规则。
+如果未设置审批，选择 production 后可能直接上线。线上检查失败不会自动回滚。

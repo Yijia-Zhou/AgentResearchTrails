@@ -1,0 +1,59 @@
+name: Deploy verified website
+run-name: "Cloudflare · site-v1.1.0 · ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Deployment mode
+        type: choice
+        required: true
+        default: dry-run
+        options: [dry-run, production]
+
+permissions:
+  contents: read
+
+env:
+  SITE_TAG: site-v1.1.0
+  SITE_SHA256: 5b7a07d070520aaead43c514bd6859d5d7c482ed439c13206897d8fdad73030a
+  WRANGLER_SEND_METRICS: "false"
+  WRANGLER_HIDE_BANNER: "true"
+
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Yijia-Zhou/AgentResearchTrails'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Download, verify and simulate deployment
+        run: bash tools/prepare_site.sh
+
+  deploy:
+    needs: preflight
+    if: inputs.mode == 'production' && github.ref == 'refs/heads/main'
+    environment: production
+    concurrency:
+      group: cloudflare-production
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Independently verify the release on the deployment runner
+        run: bash tools/prepare_site.sh
+      - name: Deploy verified assets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing production account ID}"
+          : "${CLOUDFLARE_API_TOKEN:?Missing production token}"
+          "$RUNNER_TEMP/cli/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
+      - name: Check live pages and exported data versions
+        run: python3 tools/verify_site_bundle.py --live
