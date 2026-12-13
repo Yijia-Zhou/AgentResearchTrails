@@ -84,6 +84,13 @@ automatically deploys the site.
 2. In Actions → Deploy verified website → Run workflow, select `main`
    and `dry-run`. Check the release digest and Wrangler output. This offline
    simulation does not verify account permissions.
+   To check an existing deployment, choose `verify-only` instead. This
+   downloads and verifies the same release, then compares 11 public
+   resources per domain byte for byte. It skips Wrangler and the production
+   job, requires no Cloudflare secrets and cannot publish changes.
+   After a successful upload followed by a failed live check, start a
+   **new** verify-only run instead of rerunning the deployment job.
+   HTTP errors include the URL, status and Cloudflare Ray ID if available.
 3. To publish, dispatch again with `production`. Approve the environment
    request if configured. Both jobs verify the pinned ZIP and sidecar.
    The deployed homepage, favicon, llms.txt, four case pages and data
@@ -99,3 +106,5 @@ automatically deploys the site.
 
 默认只做预检。生产部署前请在 GitHub 的 production 环境设置分支限制及审批规则。
 如果未设置审批，选择 production 后可能直接上线。线上检查失败不会自动回滚。
+
+如需单独验收线上版本，请新建一次 `verify-only` 运行。它会校验发布包并比对两个域名共 22 个资源，无需 Cloudflare 凭证。若上传成功但验收失败，请勿直接重跑生产部署任务。
