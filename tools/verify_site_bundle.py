@@ -1,0 +1,76 @@
+"""Verify the reviewed release before extraction, or smoke-test the deployed site."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import stat
+import sys
+import time
+from urllib.request import urlopen
+import zipfile
+
+CASES = ('pbe', 'pn4', 'c356', 'rnn')
+ROOT = Path('dist')
+
+
+def extract(path, digest):
+    with path.open('rb') as stream:
+        actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if actual != digest:
+        raise ValueError('ZIP differs from the reviewed SHA-256')
+    if Path(str(path) + '.sha256').read_text().split() != [digest, path.name]:
+        raise ValueError('Unexpected release checksum file')
+    with zipfile.ZipFile(path) as archive:
+        names = set()
+        total = 0
+        for item in archive.infolist():
+            name = item.filename
+            parts = name.split('/')
+            total += item.file_size
+            if (parts[0] != 'dist' or len(parts) < 2 or '\\' in name
+                    or any(x in ('', '.', '..') for x in parts)
+                    or name in names or stat.S_ISLNK(item.external_attr >> 16)
+                    or item.file_size > 25 * 1024**2 or total > 4 * 1024**3):
+                raise ValueError(f'Invalid asset or size: {name!r}')
+            names.add(name)
+        required = {'dist/' + f for f in ('index.html', 'favicon.ico', 'favicon.svg', 'llms.txt', '_headers')}
+        for case in CASES:
+            required.update(f'dist/{case}/{f}' for f in (
+                'index.html', 'static-config.json', 'llms.txt', 'agents/index.json', 'export-report.json'))
+        if required - names:
+            raise ValueError(f'Missing assets: {sorted(required - names)}')
+        for case in CASES:
+            config = json.loads(archive.read(f'dist/{case}/static-config.json'))
+            if not config['capabilities']['overlay'] or not re.fullmatch('[a-f0-9]{64}', config['dataVersion']):
+                raise ValueError(f'Invalid configuration for {case}')
+        ROOT.mkdir()  # Only extract into a fresh directory on a clean runner.
+        archive.extractall()
+        print(f'Checked {len(names)} files, {total} bytes, SHA-256 {actual}')
+
+
+def check_live():
+    files = ['index.html', 'favicon.ico', 'llms.txt']
+    for case in CASES:
+        files.extend([case + '/index.html', case + '/static-config.json'])
+    for host in ('agentresearchtrails.org', 'www.agentresearchtrails.org'):
+        for name in files:
+            url = 'https://' + host + '/' + name.removesuffix('index.html')
+            with urlopen(url, timeout=15) as response:
+                if response.read() != (ROOT / name).read_bytes():
+                    raise ValueError(f'Live bytes differ at {url}')
+        print(f'{host}: {len(files)} live files matched')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--live']:
+        for attempt in range(6):
+            try:
+                check_live()
+                break
+            except (OSError, ValueError) as error:
+                if attempt == 5:
+                    raise
+                print(error)
+                time.sleep(10)
+    else:
+        extract(Path(sys.argv[1]), sys.argv[2])
