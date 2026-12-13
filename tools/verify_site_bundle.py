@@ -49,6 +49,20 @@ def extract(path, digest):
         print(f'Checked {len(names)} files, {total} bytes, SHA-256 {actual}')
 
 
+def mismatch(url, expected, actual, response):
+    offset = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b),
+                  min(len(expected), len(actual)))
+    headers = getattr(response, 'headers', {})
+    fields = ('CF-Ray', 'CF-Cache-Status', 'Content-Type', 'Content-Encoding', 'CF-Mitigated')
+    metadata = ' '.join(f'{k}={ascii(headers.get(k, "-"))[:100]}' for k in fields)
+    markers = [m.decode() for m in (b'/cdn-cgi/', b'cloudflareinsights.com', b'cf-chl-')
+               if m in actual and m not in expected]
+    return (f'Live bytes differ at {url} HTTP={getattr(response, "status", None)} '
+            f'expected={len(expected)}:{hashlib.sha256(expected).hexdigest()} '
+            f'actual={len(actual)}:{hashlib.sha256(actual).hexdigest()} '
+            f'first_offset={offset} {metadata} added_markers={markers}')
+
+
 def check_live():
     files = ['index.html', 'favicon.ico', 'llms.txt']
     for case in CASES:
@@ -65,8 +79,10 @@ def check_live():
                 ray = error.headers.get('CF-Ray', 'unavailable')
                 raise OSError(f'{url} returned HTTP {error.code} (CF-Ray {ray})') from error
             with response:
-                if response.read() != (ROOT / name).read_bytes():
-                    raise ValueError(f'Live bytes differ at {url}')
+                expected = (ROOT / name).read_bytes()
+                actual = response.read()
+                if actual != expected:
+                    raise ValueError(mismatch(url, expected, actual, response))
         print(f'{host}: {len(files)} live files matched')
 
 

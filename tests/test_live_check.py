@@ -31,3 +31,12 @@ class LiveCheckTests(unittest.TestCase):
     def test_stale_content_still_fails(self, fetch, read):
         with self.assertRaisesRegex(ValueError, 'Live bytes differ'):
             site.check_live()
+
+    def test_mismatch_reports_diagnostics_without_body(self):
+        response = io.BytesIO()
+        response.headers = {'CF-Ray': 'sample-ray', 'CF-Cache-Status': 'HIT'}
+        response.status = 200
+        message = site.mismatch('https://example.org/', b'abc', b'abc/cdn-cgi/private', response)
+        for field in ('first_offset=3', 'HTTP=200', 'sample-ray', 'HIT', '/cdn-cgi/', 'actual='):
+            self.assertIn(field, message)
+        self.assertNotIn('private', message)
