@@ -6,7 +6,8 @@ import re
 import stat
 import sys
 import time
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 import zipfile
 
 CASES = ('pbe', 'pn4', 'c356', 'rnn')
@@ -55,7 +56,15 @@ def check_live():
     for host in ('agentresearchtrails.org', 'www.agentresearchtrails.org'):
         for name in files:
             url = 'https://' + host + '/' + name.removesuffix('index.html')
-            with urlopen(url, timeout=15) as response:
+            request = Request(url, headers={
+                'User-Agent': 'AgentResearchTrails-DeployCheck/1.0 (+https://github.com/Yijia-Zhou/AgentResearchTrails)',
+            })
+            try:
+                response = urlopen(request, timeout=15)
+            except HTTPError as error:
+                ray = error.headers.get('CF-Ray', 'unavailable')
+                raise OSError(f'{url} returned HTTP {error.code} (CF-Ray {ray})') from error
+            with response:
                 if response.read() != (ROOT / name).read_bytes():
                     raise ValueError(f'Live bytes differ at {url}')
         print(f'{host}: {len(files)} live files matched')

@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: dry-run
-        options: [dry-run, production]
+        options: [dry-run, verify-only, production]
 
 permissions:
   contents: read
@@ -28,7 +28,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Compare live sites with the verified release
+        if: inputs.mode == 'verify-only'
+        run: bash tools/prepare_site.sh --verify-only
       - name: Download, verify and simulate deployment
+        if: inputs.mode == 'dry-run' || inputs.mode == 'production'
         run: bash tools/prepare_site.sh
 
   deploy:
