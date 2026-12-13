@@ -14,7 +14,7 @@ Write $P_{bj}$ for the rank-one projector onto column $j$ of basis $b$. A densit
 
 $$S(\rho)=\sum_{b,j}\eta(p_{bj}),\qquad \eta(p)=-p\log_2 p,\qquad \eta(0)=0.$$
 
-The 30 numbers are grouped into six distributions of mass one. Treating them as one normalized distribution would change both the objective and the stated bound.
+Each of the six distributions has mass one, so the 30 probabilities sum to six.
 
 **Theorem.** Let $h_2(q)=\eta(q)+\eta(1-q)$ and $q=(5+\sqrt5)/10$. For every such density matrix,
 
@@ -36,11 +36,11 @@ $$\frac{|1-\omega^r|^2}{10}=\frac{1-\cos(2\pi r/5)}5$$
 
 as $r$ runs over the five residues. Indeed, evaluating a column at 0 and 1 gives phases differing by a linear function of its column index with nonzero slope. The choice of sign in the exponent permutes this list. There is one zero and there are two copies each of $(5+\sqrt5)/20$ and $(5-\sqrt5)/20$. Equivalently, they form two equal halves of a binary distribution with masses $q$ and $1-q$, plus the zero entry. The entropy is $1+h_2(q)$. Summing gives the claimed value.
 
-The same probability pattern holds for every candidate, including those whose defining columns come from a quadratic-phase basis. The formal calculation in `Equality.lean` and `EqualityFamily.lean` uses exact arithmetic in the fifth cyclotomic field. For example, it replaces the fourth power of the primitive root by minus the sum of the first four powers starting at degree zero. This keeps phase cancellation exact. In particular there is no tolerance for deciding whether a small computed amplitude vanishes.
+The same probability pattern holds for every candidate, including those whose defining columns come from a quadratic-phase basis. The formal calculation in `Equality.lean` and `EqualityFamily.lean` uses exact arithmetic in the fifth cyclotomic field. For example, it replaces the fourth power of the primitive root by minus the sum of the first four powers starting at degree zero. This representation lets us decide exactly when the phases cancel and an amplitude vanishes.
 
-Counting labels alone would give only an upper bound on the number of projectors. To see why the labels distinguish projectors, the defining basis is recognizable as the unique basis with just two nonzero readings. Their positions determine the unordered pair. Ordering it by $j<k$ removes the exchange ambiguity. In this basis the off-diagonal matrix entry of the projector then determines the relative phase. Global phase has already disappeared. Thus all $6\binom52\cdot5=300$ choices give distinct matrices. The formal implementation distinguishes the states via labelled measurement data in `state_injective`. The declarations `family_card` and `all_family_attain` give the cardinality and the entropy calculation separately.
+We can recover the label from the projector. The defining basis is the unique one with just two nonzero readings. Their positions determine the unordered pair. Ordering it by $j<k$ removes the exchange ambiguity. In this basis the off-diagonal matrix entry of the projector then determines the relative phase. Global phase has already disappeared. Thus all $6\binom52\cdot5=300$ choices give distinct matrices. The formal implementation distinguishes the states via labelled measurement data in `state_injective`. The declarations `family_card` and `all_family_attain` give the cardinality and the entropy calculation separately.
 
-This settles attainment, but even an exact classification within all two-coordinate subspaces would leave open the possibility of another state with lower entropy. The rest of the proof establishes strict inequality away from the candidate family.
+We now know that every candidate attains the proposed value. It remains to prove strict inequality for every other state.
 
 ## 3. Removing mixed states and most of the interior
 
@@ -50,7 +50,7 @@ $$\rho=\sum_{b,j}p_{bj}P_{bj}-I.$$
 
 Taking the trace against any one measurement projector checks the formula directly. The same-basis term gives the desired probability and the five other bases each contribute $1/5$, canceling the identity term. See `Tomography.lean` for the formal reconstruction.
 
-Different density matrices therefore differ in at least one distribution. Each distribution depends affinely on the state. Strict concavity of Shannon entropy on a probability simplex yields strict concavity of the sum on density matrices, including mixtures with zero probabilities. Applying this fact to a spectral decomposition proves two things. A bound for all pure states extends to all states. Once it is known, a nontrivial mixture of distinct pure states cannot attain it. These steps are separated in `Mixed.lean` so that the equality argument does not assume the conclusion it is intended to establish.
+Different density matrices therefore differ in at least one distribution. Each distribution depends affinely on the state. Strict concavity of Shannon entropy on a probability simplex yields strict concavity of the sum on density matrices, including mixtures with zero probabilities. Applying this fact to a spectral decomposition proves two things. A bound for all pure states extends to all states. Once it is known, a nontrivial mixture of distinct pure states cannot attain it. `Mixed.lean` proves the reduction to pure states first and then uses the lower bound to characterize equality.
 
 Taking the trace of the reconstruction formula against $\rho$ gives $\sum p_{bj}^2=1+\mathrm{Tr}(\rho^2)$. Thus for a pure state the first two power sums are 6 and 2. This makes it possible to discard a substantial part of the domain analytically.
 
@@ -64,7 +64,7 @@ $$\sum Q(p_{bj})=\frac{-251003\cdot2+180357\cdot6+4356\cdot30}{100000}=7.10816.$
 
 This exceeds $V_5\ln 2$, approximately $7.106456$. The strict comparison uses certified logarithmic bounds. Rounded decimal approximations only illustrate the size of the gap.
 
-For the polynomial comparison, `CertificateAnalytic.lean` verifies rational lower estimates at the 97 points $i/98$ for $2\le i\le98$. The endpoint allowance is $7/100000$. Concavity puts the true entropy above its chord. The quadratic exceeds its own chord on one mesh interval by at most $2.51003/(4\cdot98^2)$, less than the allowance. This gives a continuous estimate on the whole interval. The mesh has a specific interpolation guarantee here.
+For the polynomial comparison, `CertificateAnalytic.lean` verifies rational lower estimates at the 97 points $i/98$ for $2\le i\le98$. The endpoint allowance is $7/100000$. Concavity puts the true entropy above its chord. The quadratic exceeds its own chord on one mesh interval by at most $2.51003/(4\cdot98^2)$, less than the allowance. The endpoint allowance therefore covers the interpolation error on every mesh interval.
 
 Consequently, any remaining possible counterexample is a pure state outside the candidate set with some reading strictly below $1/49$. This is the reduction implemented in `Reduction.lean`. The case of equality at the cutoff was already covered by the polynomial argument.
 
@@ -72,7 +72,7 @@ Consequently, any remaining possible counterexample is a pure state outside the 
 
 A normalized vector in five complex dimensions has ten real components, one normalization constraint and one irrelevant overall phase. A convenient set of eight real coordinates comes from dividing by a nonzero component and setting the resulting first coordinate to one. This is a projective chart. Its use requires a justification that the chosen domain captures every remaining case.
 
-The proof in `ChartReduction.lean` first moves a minimum reading to computational outcome 4, numbering from zero. Among the other computational entries it selects a pivot of largest modulus and moves it to index 0. The pivot cannot vanish since the state has unit mass. Additional symmetries put coordinates in specified sectors and orient the representative. The transformations preserve total entropy and membership in the candidate family. Thus it is enough that each remaining state have at least one such representative. Uniqueness of the representative is unnecessary.
+The proof in `ChartReduction.lean` first moves a minimum reading to computational outcome 4, numbering from zero. Among the other computational entries it selects a pivot of largest modulus and moves it to index 0. The pivot cannot vanish since the state has unit mass. Additional symmetries put coordinates in specified sectors and orient the representative. The transformations preserve total entropy and membership in the candidate family. For the reduction, one such representative per state suffices.
 
 Let $z_0=1$ and use real and imaginary parts of $z_1,\ldots,z_4$ in that order. Multiply them by $J=16384$. The root in `Certificate.lean` is the product of the following closed intervals in the scaled coordinates.
 
@@ -89,7 +89,7 @@ The assertion `BoxSafe` is conditional at the point level. It requires strict in
 
 ## 5. Neighborhoods where equality is possible
 
-A box containing an actual minimizer cannot satisfy a positive uniform gap throughout. The proof handles such neighborhoods by retaining a factor measuring the distance from equality. For a unit candidate $c$ and a unit state vector $z$ put
+Near a minimizer we bound the entropy gap in terms of the distance from the minimizing ray. For a unit candidate $c$ and a unit state vector $z$ put
 
 $$t=1-|\langle c,z\rangle|^2.$$
 
@@ -103,9 +103,9 @@ To understand the estimate, fix the reference candidate and adjust the overall p
 
 $$p_i(z)-p_i=2\sqrt{t(1-t)}\,d_i+t(a_i-p_i).$$
 
-If $p_i=0$, the interference term is zero as well. The new probability is exactly $ta_i$. At a positive value this contributes $-ta_i\ln t-ta_i\ln a_i$ in natural units. At a zero value continuity gives zero. Expanding the logarithm about a zero reference probability would be invalid. The separate treatment avoids that step and retains the favorable entropy contribution of outcomes that become populated.
+If $p_i=0$, the interference term is zero as well. The new probability is exactly $ta_i$. At a positive value this contributes $-ta_i\ln t-ta_i\ln a_i$ in natural units. At zero the contribution vanishes by continuity. This exact expression captures the entropy gained as a previously absent outcome acquires positive probability.
 
-For the positive reference probabilities, the tangential first-order contribution cancels after summation. The proof bounds the logarithmic remainders and the quadratic terms together with the terms at the zero readings. The uniform coefficient $14/100$ comes from these estimates, not from fitting entropy along selected perturbations. To audit this part, start at `closed_reference_cap` in `LocalReference.lean` and follow the inequalities used there. The symmetry argument in `Caps.lean` transports the result to every candidate.
+For the positive reference probabilities, the tangential first-order contribution cancels after summation. The proof bounds the logarithmic remainders and the quadratic terms together with the terms at the zero readings. Combining these estimates gives the uniform coefficient $14/100$ throughout the closed cap. The theorem `closed_reference_cap` in `LocalReference.lean` establishes this bound for the reference candidate. The symmetry argument in `Caps.lean` transports the result to every candidate.
 
 Finally a leaf needs a bound that holds for all its points. `LocalCapInteger.lean` supplies the interval comparison for the squared overlap with a specified center. `CapLeaf.lean` combines this comparison with the local theorem. Boxes that cross a boundary can be subdivided until another test or a more precise enclosure applies. The existing certificate records the actual successful subdivisions.
 
@@ -129,9 +129,9 @@ For intuition, let $m$ be a box center in unscaled real coordinates and $h_i$ th
 
 $$F(m)-\sum_{i=1}^8|\partial_iF(m)|h_i-13\sum_{i=1}^8 h_i^2>0.$$
 
-In the implementation each quantity must be bounded with its error in the unfavorable direction. An underestimated derivative magnitude, for instance, could give an unjustified positive answer. `WeightedTaylor.lean` handles the replacement of exact logarithmic weights by approximations. `EqualityChecker.lean` connects the certified strict margin to a real entropy inequality. The calculation does not infer positivity from a floating-point sample at the center.
+The implementation tracks approximation errors in the center value and the linear term to obtain a lower bound valid across the box. `WeightedTaylor.lean` accounts for the errors introduced by approximating the logarithmic weights. `EqualityChecker.lean` then turns a positive certified margin into a strict entropy inequality.
 
-Some boxes are safe for a different reason. A disk or sector constraint may fail everywhere. The designated probability may be too large throughout, or a competing measurement may be provably smaller throughout. The integer domain checks in `CertificateDomainIntSound.lean` imply exclusion from the eligible set. Excluding the entire box is justified only when the relevant inequality has been certified over it. Failure of one sufficient test provides no evidence against the lower bound.
+Some boxes are safe for a different reason. A disk or sector constraint may fail everywhere. The designated probability may be too large throughout, or a competing measurement may be provably smaller throughout. The integer domain checks in `CertificateDomainIntSound.lean` imply exclusion from the eligible set. When a test is inconclusive, the search can try another test or subdivide the box.
 
 ## 7. From finite arithmetic to a covering argument
 
@@ -144,11 +144,11 @@ The completed tree has three kinds of terminal boxes.
 | Cap | 66,268 | Membership in a certified neighborhood with equality characterized |
 | Total | 6,584,630 | All terminal boxes accounted for |
 
-Strict boxes are processed in batches. The packed calculations use slots spaced 128 bits apart. The proof relates operations on large natural numbers to the intended operations in each slot. It also supplies range bounds. For example, the absolute signed margin is less than $2^{95}$, so the 96-bit sign test agrees with the integer sign. The logarithmic table has $2^{18}$ weights, with calibration against rational lower and upper bounds. See `CrossLeafFinalBounds.lean`, `CrossModelCalibration.lean` and `CrossLeafModelBankSound.lean`. The speed of evaluating packed operations would have little value without the lemmas that connect their outputs to individual boxes.
+Strict boxes are processed in batches. The packed calculations use slots spaced 128 bits apart. Range bounds keep the arithmetic in each slot well defined. For example, the absolute value of the signed margin is less than $2^{95}$, so the 96-bit sign test agrees with the integer sign. The logarithmic table has $2^{18}$ weights, with calibration against rational lower and upper bounds. Together, the lemmas in `CrossLeafFinalBounds.lean`, `CrossModelCalibration.lean` and `CrossLeafModelBankSound.lean` connect the packed computation to the inequality for each individual box.
 
-The next problem is geometric. A valid proof about a box elsewhere in the chart would not justify the current leaf. The checker encodes the sixteen endpoints by adding 16384 to each and using 16 bits per endpoint. The resulting 256-bit key specifies the box in the allowed range. When an internal node splits along an axis, the child intervals are closed and share the chosen midpoint. The proof of `half_key` in `KeyGeometry.lean` connects arithmetic on keys to this geometric operation.
+The next step is to match each certified box to its position in the tree. The checker encodes the sixteen endpoints by adding 16384 to each and using 16 bits per endpoint. The resulting 256-bit key specifies the box in the allowed range. When an internal node splits along an axis, the child intervals are closed and share the chosen midpoint. The proof of `half_key` in `KeyGeometry.lean` connects arithmetic on keys to this geometric operation.
 
-A depth-first scan consumes keys from three checked streams. Each leaf must match the box reached by the splits. The scan must finish with no residual keys. The inductive argument in `KeyScan.lean` proves safety at a subtree root using the safety of its leaves. The upper merge layers use `split_safe` again. Shared faces remain covered, even if a point has several possible paths through the tree. No appeal to a measure-zero exception is available in an equality classification.
+A depth-first scan consumes keys from three checked streams. Each leaf must match the box reached by the splits. The scan must finish with no residual keys. The inductive argument in `KeyScan.lean` proves safety at a subtree root using the safety of its leaves. The upper merge layers use `split_safe` again. The closed children cover their shared faces. This matters for equality because even a single omitted boundary point could be an additional minimizer.
 
 The companion Python check compares 12,149 packed subtrees and their joins to the certificate. The first eight levels correspond to 255 implicit splits, leaving 256 roots. The remaining forest has 6,584,630 leaves and 6,584,374 binary internal nodes. Their sum explains the 13,169,004 bytes of tags. Matching these bytes is a useful independent accounting check. The mathematical implications of the tags require the formal checker.
 
@@ -156,7 +156,7 @@ The companion Python check compares 12,149 packed subtrees and their joins to th
 
 Consider a parent interval with integer endpoints $[-3,2]$ in one coordinate. The floor midpoint is $-1$. The two children use $[-3,-1]$ and $[-1,2]$. A state with scaled coordinate $-1$ belongs to both children. The proof may apply either implication at that point. A state with scaled coordinate $-0.8$ belongs to the right child even though the certificate never stores that real number. If the two leaves use different tests, each test must justify the same safety predicate for its own closed box. The argument then extends one coordinate at a time with the other seven intervals unchanged.
 
-This also illustrates why a histogram of leaf kinds is insufficient. Swapping a strict leaf with a domain leaf could preserve every count while moving a valid bound to a box where it has no justification. The split sequence identifies the location, the endpoint key identifies the precise box at that location, and the checked stream supplies the corresponding mathematical fact. None of those three roles can be replaced by an aggregate count. Similarly, comparing root hashes is useful for identifying files but cannot explain why the root implies a statement about every density matrix. That implication is a separate mathematical theorem whose hypotheses can be inspected independently of the size of the search.
+The split sequence locates a leaf, the endpoint key identifies its box, and the checked stream supplies the proof for that box. Swapping two leaf certificates could preserve every count while breaking this correspondence. The root source hash identifies the generated file, and `safe_global` carries the root safety result back to the original claim.
 
 ## 8. Closing the proof
 
@@ -166,6 +166,6 @@ For a verification path that starts at the theorem rather than the generator, op
 
 ## 9. Relation to the separate solution
 
-The [7 December research note](https://openquantumproblems.com/research/six-mub-entropy-ququint.pdf?v=2026-12-07) reports the same minimum and equality set. It uses a logarithmic estimate near a candidate and chord bounds in an integer branch-and-bound calculation. The present proof uses the linear cap estimate and Taylor lower bound described above. The two local estimates have different ranges and different behavior as $t$ tends to zero. Likewise, visited boxes and terminal leaves measure different aspects of the computations. Comparing those counts alone would not establish a speed advantage.
+The [7 December research note](https://openquantumproblems.com/research/six-mub-entropy-ququint.pdf?v=2026-12-07) reports the same minimum and equality set. It uses a logarithmic estimate near a candidate and chord bounds in an integer branch-and-bound calculation. The present proof uses the linear cap estimate and Taylor lower bound described above. The local estimates differ in their ranges of validity and in their asymptotic behavior as $t$ tends to zero. A quantitative comparison of computational efficiency would require a common accounting of visited boxes, terminal leaves and arithmetic costs.
 
-The project dates and AI contribution statement are in the [overview](README.md). This guide explains the certificate deposited with AgentResearchTrails. An assessment of the other proof would require reviewing its own arguments and checker.
+The [overview](README.md) gives the project timeline and describes how AI contributed to the AgentResearchTrails proof. The two proofs have separate certificates and verification procedures.
