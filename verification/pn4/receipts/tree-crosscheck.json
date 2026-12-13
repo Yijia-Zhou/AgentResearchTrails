@@ -1,0 +1,34 @@
+{
+  "zip_sha256": "b2bdf136e0e4b2bcc5eb787ccd7d58c662d6d283351ca3b9959d32cf37670ed4",
+  "manifest_count": 1276,
+  "frozen_count": 420,
+  "input_zip_sha256": "e33248ff2f133b1eefe4c3523bde6cd5e487a90741ad9257be2c0273f76e9b96",
+  "original_tree_sha256": "ad1f67b75c400f849b3456cd1bd3c93df6ee944c8201bf6a1e7f5fb021fb7db8",
+  "bytes_confirmed": 13169004,
+  "top_splits": 255,
+  "subtrees": 12149,
+  "join_modules": 441,
+  "modules": 821,
+  "original_depth": 45,
+  "leaves": {
+    "strict": 5387228,
+    "domain": 1131134,
+    "cap": 66268
+  },
+  "numerical": {
+    "strict": [
+      2631,
+      5387228
+    ],
+    "domain": [
+      553,
+      1131134
+    ],
+    "weights": [
+      128,
+      262144
+    ]
+  },
+  "root_sha256": "7051735e4e8c064fecd8a31a85feb9cf8ec11c59d3711b4f5ad6e53362d55abe",
+  "recorded_olean_sha256": "7f84a6b9a9b116294ace3898e226117ec8dfc583b10c3619c49a31d7cd0d1abe"
+}
