@@ -4,7 +4,7 @@ The three procedures answer different questions. Only the last invokes Lean.
 
 ## 1. Inspect the claim
 
-Use [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25047013). Download the **materials** ZIP, 91,474,024 bytes. Keep it intact for step 2. The logs ZIP is optional.
+Use [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25047014). Download the **materials** ZIP, 91,474,024 bytes. Keep it intact for step 2. The logs ZIP is optional.
 
 Within the outer ZIP, locate `02 PN4 五维熵最小值/最终证明/PN4_Lean4_verified_7051735e4e8c.zip` below the top-level folder. Extract that inner ZIP into an empty, short local path for inspection. The root should contain `pn4_lean`, `pn4_global_review`, `audit` and `generated-tree`. Follow the [Lean guide](FORMALIZATION.md) from definitions to theorem types. The archived build and axiom logs document the original verification.
 

@@ -1,6 +1,6 @@
 # PN4 · Notes on the sanitized v1.0.0 archive
 
-These notes refer to [Zenodo 25047013](https://doi.org/10.5281/zenodo.25047013). The original deposit is unchanged.
+The [concept DOI](https://doi.org/10.5281/zenodo.25047013) follows releases. These notes refer to [Zenodo 25047014](https://doi.org/10.5281/zenodo.25047014). The original deposit is unchanged.
 
 ## E001 · Different hash domains in the optional tree check
 

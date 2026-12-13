@@ -27,7 +27,7 @@ jobs:
         run: |
           curl --fail --show-error --silent --location --retry 3 --retry-all-errors --max-time 150 \
             --output "$RUNNER_TEMP/pn4.zip" \
-            'https://zenodo.org/records/25047013/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1'
+            'https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1'
       - name: Verify archive, tree structure and recorded coverage (no Lean build)
         working-directory: verification/pn4
         run: |

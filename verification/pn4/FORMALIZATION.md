@@ -1,6 +1,6 @@
 # Reading the Lean proof
 
-All paths on this page are inside `PN4_Lean4_verified_7051735e4e8c.zip` from the [materials deposit](https://doi.org/10.5281/zenodo.25047013). Use the [replay guide](REPRODUCE.md) to locate it.
+All paths on this page are inside `PN4_Lean4_verified_7051735e4e8c.zip` from the [materials deposit](https://doi.org/10.5281/zenodo.25047014). Use the [replay guide](REPRODUCE.md) to locate it.
 
 ## Check the meaning before the proof
 

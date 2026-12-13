@@ -1,4 +1,4 @@
-"""Structural replay for Zenodo 25047013, adapted from its crosscheck.py.
+"""Structural replay for Zenodo 25047014, adapted from its crosscheck.py.
 
 No Lean invocation, archive extraction or execution of downloaded programs.
 The parsers target the pinned v1.0.0 serialization, not general Lean syntax.
