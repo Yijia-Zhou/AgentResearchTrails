@@ -16,6 +16,8 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 
 ## Four Studies / 四个研究案例
 
+**PN4** · [English proof guide, Lean declarations and certificate replay / 英文证明、Lean 声明与证书复核](verification/pn4/README.md)
+
 | Case | Outcome | Sessions | Zenodo Concept DOI | Key Verification & Scope Boundary |
 |---|---|---|---|---|
 | **PBE** (`/pbe/`) | Proof / 证明 | 28 (3 main + 25 sub) | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | 192-bit Arb opposite-sign certification, 173,149-leaf interval certificate (`Q_s > 10⁻⁶`; Review B raised to `3/8000` outside these logs), clean-directory minimal replay, and Lean 4 identity formalization. EVI attribution is scoped to rebuilt H₂ only. |
