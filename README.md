@@ -16,6 +16,8 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 
 ## Four Studies / 四个研究案例
 
+**Lean sources / Lean 源码** · [PBE derivative identities](https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pbe) · [PN4 entropy minimum and Windows replay](https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pn4)
+
 **PN4** · [English proof guide, Lean declarations and certificate replay / 英文证明、Lean 声明与证书复核](verification/pn4/README.md)
 
 | Case | Outcome | Sessions | Zenodo Concept DOI | Key Verification & Scope Boundary |

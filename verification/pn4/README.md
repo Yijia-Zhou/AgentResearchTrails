@@ -13,7 +13,7 @@ Exactly 300 pure states attain it. In the specified phase convention they are th
 ## Where to start
 
 - **Review the mathematics.** The [proof guide](PROOF.md) explains why strict concavity removes mixed states, why zeros in the probability vector matter, and how the certificate covers a continuum.
-- **Review the formal claim.** Compare `Statement.lean` and `MergedAll.lean` using the [declaration map](FORMALIZATION.md). The archived Windows logs record a successful Lean run.
+- **Review the formal claim.** Compare [Statement.lean](https://github.com/Yijia-Zhou/AgentResearchProofs/blob/2559f598532847fde743230a9c1dd645290b4483d69fb7ed7b7887ba71a9e80c/pn4/pn4_lean/PN4/Statement.lean#L18-L40) and [MergedAll.lean](https://github.com/Yijia-Zhou/AgentResearchProofs/blob/2559f598532847fde743230a9c1dd645290b4483d69fb7ed7b7887ba71a9e80c/pn4/generated-tree/MergedAll.lean#L263-L269) using the [declaration map](FORMALIZATION.md). Inspect [TopAudit.lean](https://github.com/Yijia-Zhou/AgentResearchProofs/blob/2559f598532847fde743230a9c1dd645290b4483d69fb7ed7b7887ba71a9e80c/pn4/audit/TopAudit.lean), [all ten axiom reports](https://github.com/Yijia-Zhou/AgentResearchProofs/blob/2559f598532847fde743230a9c1dd645290b4483d69fb7ed7b7887ba71a9e80c/pn4/replay-2026-12-14/Declarations.log) and the [root replay log](https://github.com/Yijia-Zhou/AgentResearchProofs/blob/2559f598532847fde743230a9c1dd645290b4483d69fb7ed7b7887ba71a9e80c/pn4/replay-2026-12-14/RootRecheck.log) online.
 - **Check the distributed files.** Download the [materials ZIP](https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1) from [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25047014). Run the following from this directory with Python 3.9+.
 
 ```sh
