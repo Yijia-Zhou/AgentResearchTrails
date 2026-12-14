@@ -2,7 +2,17 @@
 
 **Project-reported result · PASS.** The project rebuilt the PN4 proof from [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25047014) in a fresh directory on the original Windows machine. Both shipped scripts ran unchanged, with no resume and no reuse of prior PN4 objects or receipts. The nine third-party dependencies were checked and copied to an isolated directory.
 
-This page summarizes the operator's completion report. The new logs and machine-generated receipts are awaiting privacy review and are omitted here. The [existing structural receipt](../tree-crosscheck.json) provides the historical values for comparison. The separate [GitHub Actions check](https://github.com/Yijia-Zhou/AgentResearchTrails/actions/runs/49116129438) covers archive structure only. For instructions see [Reproducing the PN4 checks](../../REPRODUCE.md).
+[Download the Windows replay evidence](PN4-Windows-replay-2026-12-14.zip) (12,385 bytes) · [SHA-256 file](PN4-Windows-replay-2026-12-14.zip.sha256) · [Licensing and attribution](LICENSE.md)
+
+## How to inspect the evidence
+
+Verify the ZIP against the adjacent checksum before extracting it. Its SHA-256 is `4760638fecec764218f7f36b1f0685bb404b54273bdb2cfcb1ca5e9182836ab8`. Inside the extracted directory, `SHA256SUMS.txt` covers the other 17 files.
+
+- Start with `Declarations.log` for the ten types and axiom lists. The corresponding Lean queries are in `Declarations.lean`.
+- Read `TopAudit.log` alongside `TopAudit.lean` for the expanded bound and equality conditions. See `RootRecheck.log` for the root replay and `full.exit` and `verify.exit` for the two stage exits.
+- Use `summary.json` to check coverage, tool versions and the original and distributed file digests. The commands and working directories in three measurement files (`MergedAll.json`, `TopAudit.json` and `RootRecheck.json`) use path placeholders. The mathematical output retains its original bytes.
+
+The [historical receipt](../tree-crosscheck.json) supplies the comparison values below. The separate [GitHub Actions check](https://github.com/Yijia-Zhou/AgentResearchTrails/actions/runs/49116129438) covers archive structure only. See [Reproducing the PN4 checks](../../REPRODUCE.md) for the full build instructions.
 
 ## Run and coverage
 
@@ -33,17 +43,17 @@ The report records a 91,474,024-byte materials ZIP and unchanged inputs after th
 | Generated root source | `7051735e4e8c064fecd8a31a85feb9cf8ec11c59d3711b4f5ad6e53362d55abe` |
 | Rebuilt `MergedAll.olean` | `7f84a6b9a9b116294ace3898e226117ec8dfc583b10c3619c49a31d7cd0d1abe` |
 
-The operator also checked the new object digest against the new `MergedAll-checked.json`, `TopAudit.json` and `RootRecheck.json`. This comparison concerns one machine and the toolchain below. Cross-platform byte reproducibility remains untested.
+The rebuilt object digest agrees with `MergedAll-checked.json`, `TopAudit.json` and `RootRecheck.json`. This comparison concerns one machine and the toolchain below. Cross-platform byte reproducibility remains untested.
 
 ## Declaration audit
 
-The report lists the same three axioms for each of the following ten declarations — `propext`, `Classical.choice` and `Quot.sound`.
+`Declarations.log` lists the same three axioms for each of the following ten declarations — `propext`, `Classical.choice` and `Quot.sound`.
 
 - Under `PN4.Archive.MergedAll` — `safe`, `original`, `global_bound`, `equality_iff`, `equality_count`, `rank_two_strict`.
 - `PN4.reference_attains`.
 - Under `PN4.FinalAudit` — `lower_bound`, `equality`, `count`.
 
-A separate temporary audit module imported the fresh build to supply explicit `#check` output for `safe` and `original`. It exited successfully. The [declaration map](../../FORMALIZATION.md) explains the mathematical scope. The report counts 213 deprecation and style warnings and no unresolved errors.
+The supplemental module `Declarations.lean` imported the fresh build to supply explicit `#check` output for `safe` and `original`. It exited successfully. The [declaration map](../../FORMALIZATION.md) explains the mathematical scope. The report counts 213 deprecation and style warnings and no unresolved errors.
 
 ## Environment
 
