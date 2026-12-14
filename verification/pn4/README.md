@@ -20,7 +20,7 @@ Exactly 300 pure states attain it. In the specified phase convention they are th
 python check_pn4_public.py agentresearchtrails-pn4-materials-2026-12-09.zip --expect receipts/tree-crosscheck.json
 ```
 
-The badge covers this structural check. It compares tree data and archived receipts. It does **not** evaluate the leaf inequalities or build Lean. The [Windows instructions](REPRODUCE.md) describe those additional steps. A fresh end-to-end build from the sanitized ZIP remains unconfirmed.
+The badge covers this structural check. It compares tree data and archived receipts. It does **not** evaluate the leaf inequalities or build Lean. The [Windows instructions](REPRODUCE.md) describe those additional steps. The [14 December Windows replay report](receipts/windows-replay-2026-12-14/REPLAY.md) records a successful full build from the public ZIP and a matching root object digest.
 
 ## Provenance and scope
 
