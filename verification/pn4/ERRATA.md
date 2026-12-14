@@ -14,4 +14,4 @@ The preflight comparison against the original archive found all 1,192 Lean files
 
 The public `ReplayFull.ps1` and `VerifyRoot.ps1` default to a placeholder for Python. The sample dependency directory is also a placeholder. Set both `-Python` and `-DependencyCache` explicitly as in [the replay guide](REPRODUCE.md). Use a fresh output directory for the public edition. Do not reuse a snapshot from a different source tree.
 
-The original Windows build succeeded according to archived logs. The public structural check succeeded separately. An end-to-end build of the sanitized Windows distribution still needs confirmation. Neither the original logs nor the Python check alone establish that the distributed scripts rebuild successfully.
+On 14 December 2026 the project [rebuilt the public distribution](receipts/windows-replay-2026-12-14/REPLAY.md) with the original scripts and explicit local paths. The path placeholders remain in v1.0.0. The separate Python structural check still requires the companion checker described under E001.

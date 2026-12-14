@@ -30,7 +30,7 @@ This procedure neither evaluates the numerical inequalities nor rechecks proof t
 
 ## 3. Full native Windows replay
 
-**Status.** The 4 December run recorded in `pn4_lean/STATUS_ZH.md` took about 7 hours 26 minutes including pauses and a resume. This is historical timing. The commands below account for public path redactions. A fresh full Windows run of this sanitized distribution remains unconfirmed.
+**Recorded runs.** The 4 December run in `pn4_lean/STATUS_ZH.md` took about 7 hours 26 minutes including pauses and a resume. The [14 December public archive replay](receipts/windows-replay-2026-12-14/REPLAY.md) took about 6 hours 15 minutes on the same Windows machine, with no resume or changes to the distributed scripts. The commands below supply the paths redacted from the public archive.
 
 Use native Windows, PowerShell 7 (recorded 7.6.10), Git, Python with pywin32 (recorded Python 3.9.13), and elan with `leanprover/lean4:v4.37.0-rc1`. The mathlib revision is `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. All package revisions come from `pn4_lean/lake-manifest.json`. The scripts use Windows Job Objects, junctions and native executables. The Linux Python check above does not exercise them.
 
@@ -95,4 +95,4 @@ $run = @{
 
 After an interrupted build use `.\pn4_lean\ReplayFull.ps1 -Stage Full -Resume @run` only for the same inputs and destination. Then run `VerifyRoot.ps1` again. A plain `lake build` of the library omits the generated certificate assembly.
 
-Look under the destination for `tree-key-g32/receipts/MergedAll.log` and `receipts/TopAudit.log`, `receipts/RootRecheck.log` and their JSON records. Require successful exits, the expected theorem types, the [documented axiom lists](FORMALIZATION.md) and a clean `replaying MergedAll` entry. Check that the root object digests agree within the new run. The stored object hash describes the historical run. Review logs for local paths before sharing them.
+Look under the destination for `tree-key-g32/receipts/MergedAll.log` and `receipts/TopAudit.log`, `receipts/RootRecheck.log` and their JSON records. Require successful exits, the expected theorem types, the [documented axiom lists](FORMALIZATION.md) and a clean `replaying MergedAll` entry. Check that the root object digests agree within the new run. The 14 December root object also matched the historical digest. Compare hashes across runs separately from the checks within each run. Review logs for local paths before sharing them.

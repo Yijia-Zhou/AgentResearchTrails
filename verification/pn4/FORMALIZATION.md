@@ -10,7 +10,7 @@ The membership test in `family` uses the matrix $cc^*$, so different global phas
 
 ## Start at the root
 
-In `generated-tree/MergedAll.lean` the namespace is `PN4.Archive.MergedAll`. Skip the large generated term for `safe` on a first pass. Inspect these types and the projection of each conclusion from `original`.
+In `generated-tree/MergedAll.lean` the namespace is `PN4.Archive.MergedAll`. Skip the large generated term for `safe` on a first pass. The first three results below `original` are its projections. The rank statement follows separately by applying `strict_of_rank_ge_two` to the global bound.
 
 | Declaration | Meaning |
 |---|---|
