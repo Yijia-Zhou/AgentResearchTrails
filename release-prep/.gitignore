@@ -1,0 +1,6 @@
+/reading/
+/exercises/
+/observations/
+/.stage-*/
+__pycache__/
+*.py[cod]
