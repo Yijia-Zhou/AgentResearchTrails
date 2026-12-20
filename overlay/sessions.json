@@ -4,19 +4,22 @@
     {
       "sessionId": "15e83b25-217d-435d-aff3-832450de2c5a",
       "title": {
-        "en": "[01-01-A01] Research subagent 01-01-A01"
+        "en": "[01-01-A01] H₂ paired C6 EVI recomputation (fixed s vs fixed σ)",
+        "zh": "[01-01-A01] H₂ 配对 C6 EVI 复算（固定 s 与固定 σ）"
       }
     },
     {
       "sessionId": "ec01ed2f-b7fa-4368-a56e-f3c5e11d9135",
       "title": {
-        "en": "[01-01-A02] Research subagent 01-01-A02"
+        "en": "[01-01-A02] Libxc 6.1.0 partial-derivative and interval-certificate check",
+        "zh": "[01-01-A02] Libxc 6.1.0 偏导与整域区间证书复核"
       }
     },
     {
       "sessionId": "c21a7f20-e089-42ec-a731-f6e157b74b6c",
       "title": {
-        "en": "[01-01-A03] Research subagent 01-01-A03"
+        "en": "[01-01-A03] XCVerifier, PB ζ=0 grid replay, and Khanna SI audit",
+        "zh": "[01-01-A03] XCVerifier、PB ζ=0 网格重放与 Khanna 补充资料核查"
       }
     },
     {
@@ -28,19 +31,22 @@
     {
       "sessionId": "70f0313a-f3e5-4b96-ae86-b069990ba496",
       "title": {
-        "en": "[01-02-A01] Research subagent 01-02-A01"
+        "en": "[01-02-A01] Build and clean-directory verify minimal replay ZIP",
+        "zh": "[01-02-A01] 打包并在空目录验收最小重放 ZIP"
       }
     },
     {
       "sessionId": "ddd68400-3533-42aa-a3ad-7f725a111697",
       "title": {
-        "en": "[01-02-A02] Research subagent 01-02-A02"
+        "en": "[01-02-A02] Paired molecular results and region contribution tables",
+        "zh": "[01-02-A02] 分子配对结果与分区贡献表汇总"
       }
     },
     {
       "sessionId": "f852cd7b-37b2-4a7c-a09f-34f6990f378f",
       "title": {
-        "en": "[01-02-A03] Research subagent 01-02-A03"
+        "en": "[01-02-A03] Case narrative and Session Analyzer event index check",
+        "zh": "[01-02-A03] 案例说明与 Session Analyzer 事件索引核对"
       }
     },
     {
@@ -52,49 +58,57 @@
     {
       "sessionId": "e857997e-efc5-459d-aecc-77b0ef4a8d19",
       "title": {
-        "en": "[01-03-A01] Research subagent 01-03-A01"
+        "en": "[01-03-A01] Verify Lean PBE spec and qSpec against SPEC.md",
+        "zh": "[01-03-A01] 核对 Lean PBE 规格定义与 qSpec 同 SPEC.md 一致性"
       }
     },
     {
       "sessionId": "b33bc87d-aed6-46da-ae5b-cb3828e29324",
       "title": {
-        "en": "[01-03-A02] Research subagent 01-03-A02"
+        "en": "[01-03-A02] Formalize fixed-s radial gradient derivatives (Gradient.lean)",
+        "zh": "[01-03-A02] 形式化固定 s 径向梯度导数（Gradient.lean）"
       }
     },
     {
       "sessionId": "274aaa0d-0915-4d68-a49a-67318cf5ea67",
       "title": {
-        "en": "[01-03-A03] Research subagent 01-03-A03"
+        "en": "[01-03-A03] Formalize C++ and C checker equivalence (Checkers.lean)",
+        "zh": "[01-03-A03] 形式化 C++ 与 C 检查器实数等价性（Checkers.lean）"
       }
     },
     {
       "sessionId": "cbd0a164-901f-49a8-acf4-0d267dd5b63c",
       "title": {
-        "en": "[01-03-A04] Research subagent 01-03-A04"
+        "en": "[01-03-A04] Archive case excerpts and Session Analyzer source recovery",
+        "zh": "[01-03-A04] 保存案例证据摘录与 Session Analyzer 源码恢复包"
       }
     },
     {
       "sessionId": "d853125b-eaac-4a54-a68d-c5bccbbe0c95",
       "title": {
-        "en": "[01-03-A05] Research subagent 01-03-A05"
+        "en": "[01-03-A05] Audit citations across 16 science docs and 47 public URLs",
+        "zh": "[01-03-A05] 核查 16 份科学说明与 47 条公开来源引用"
       }
     },
     {
       "sessionId": "f90e4930-4d32-4ace-a9fc-43f820267262",
       "title": {
-        "en": "[01-03-A06] Research subagent 01-03-A06"
+        "en": "[01-03-A06] Supplementary URL audit and W4-11 charge/multiplicity table",
+        "zh": "[01-03-A06] 补充 URL 审计与 W4-11 电荷多重度原表归档"
       }
     },
     {
       "sessionId": "808cbcf4-c6ff-43b3-a46f-d47997161a8c",
       "title": {
-        "en": "[01-03-A07] Research subagent 01-03-A07"
+        "en": "[01-03-A07] Review placeholder fields and final-verdict navigation",
+        "zh": "[01-03-A07] 审查“待回填”占位与最终裁决导航入口"
       }
     },
     {
       "sessionId": "93b4a72b-1ee5-42a7-a217-73a50cf1c5b6",
       "title": {
-        "en": "[01-03-A08] Research subagent 01-03-A08"
+        "en": "[01-03-A08] Verify checker return lines, integral check, and 3/8000 note",
+        "zh": "[01-03-A08] 核对检查器返回行、积分重算与 3/8000 阈值说明"
       }
     },
     {
@@ -106,61 +120,71 @@
     {
       "sessionId": "e32ee10c-454d-4dd6-a1d9-032d4bd1ccee",
       "title": {
-        "en": "[01-03-A10] Research subagent 01-03-A10"
+        "en": "[01-03-A10] Update Round-2 docs, links, and machine index with Review B",
+        "zh": "[01-03-A10] 更新二轮说明、链接与机器索引并回填审查 B"
       }
     },
     {
       "sessionId": "daea31dd-cbb6-4ab1-a3f6-c7ba2e3bc2b4",
       "title": {
-        "en": "[01-03-A11] Research subagent 01-03-A11"
+        "en": "[01-03-A11] Add verify_bound.py check for 173,149 leaves > 3/8000",
+        "zh": "[01-03-A11] 新增 verify_bound.py 复验 173,149 叶下界 > 3/8000"
       }
     },
     {
       "sessionId": "5315a99b-678c-4eb3-a731-bb5952f13730",
       "title": {
-        "en": "[01-03-A12] Research subagent 01-03-A12"
+        "en": "[01-03-A12] Update SOURCE_MAP.md line references for locked checkers",
+        "zh": "[01-03-A12] 修订 SOURCE_MAP.md 检查器源码行号映射"
       }
     },
     {
       "sessionId": "b40dffde-e250-49f3-ade5-4e5b71fcdc6a",
       "title": {
-        "en": "[01-03-A13] Research subagent 01-03-A13"
+        "en": "[01-03-A13] Verify revised ZIP command table and threshold docs",
+        "zh": "[01-03-A13] 复核新版 ZIP 命令表与双阈值文档一致性"
       }
     },
     {
       "sessionId": "3a55eeec-5391-4474-a307-ff0cadf3cb07",
       "title": {
-        "en": "[01-03-A14] Research subagent 01-03-A14"
+        "en": "[01-03-A14] Citation audit of PBE, PW92, and local-condition papers",
+        "zh": "[01-03-A14] 核查 PBE、PW92 与局部条件原始论文引用"
       }
     },
     {
       "sessionId": "334a10f4-d7dc-48c7-a863-615d4aa93139",
       "title": {
-        "en": "[01-03-A15] Research subagent 01-03-A15"
+        "en": "[01-03-A15] Citation audit of molecular scoring, PySCF, and Libxc",
+        "zh": "[01-03-A15] 核查分子评分、PySCF 与 Libxc 文献引用"
       }
     },
     {
       "sessionId": "8c24bc14-c9fc-4e0f-ad51-ebe4479460fb",
       "title": {
-        "en": "[01-03-A16] Research subagent 01-03-A16"
+        "en": "[01-03-A16] Citation audit of Lean 4 and mathlib dependencies",
+        "zh": "[01-03-A16] 核查 Lean 4 与 mathlib 软件学术引用"
       }
     },
     {
       "sessionId": "64a5758f-f3a3-41f0-a067-73c1dc9b966b",
       "title": {
-        "en": "[01-03-A17] Research subagent 01-03-A17"
+        "en": "[01-03-A17] Add six literature references to molecular methods doc",
+        "zh": "[01-03-A17] 为分子方法说明补齐六篇文献与 DOI 核验"
       }
     },
     {
       "sessionId": "35f6c665-5235-41c7-ad94-5cc6af3954e9",
       "title": {
-        "en": "[01-03-A18] Research subagent 01-03-A18"
+        "en": "[01-03-A18] Add PBE, PW92, Lean 4, and mathlib cites to R3 docs",
+        "zh": "[01-03-A18] 在 R3 源码表与结果说明补引 PBE/PW92/Lean/mathlib"
       }
     },
     {
       "sessionId": "df201e9f-8bf1-4b1d-acdf-693fb4c58c42",
       "title": {
-        "en": "[01-03-A19] Research subagent 01-03-A19"
+        "en": "[01-03-A19] Write REFERENCES_ZH.md consolidating sources and credits",
+        "zh": "[01-03-A19] 新增 REFERENCES_ZH.md 汇总研究来源与贡献说明"
       }
     },
     {
@@ -172,37 +196,43 @@
     {
       "sessionId": "8eb0386a-11a5-47ef-a8c5-ed580536a74e",
       "title": {
-        "en": "[02-01-A01] Research subagent 02-01-A01"
+        "en": "[02-01-A01] Replay upstream A5, B5, Gram5, and two-sparse checks",
+        "zh": "[02-01-A01] 重跑上游 A5、B5、Gram5 与二分量子族核验"
       }
     },
     {
       "sessionId": "dd63cc3c-b96b-426e-a003-19bd9975827c",
       "title": {
-        "en": "[02-01-A02] Research subagent 02-01-A02"
+        "en": "[02-01-A02] Independent Arb check of complex-phase control box",
+        "zh": "[02-01-A02] 用 Arb 独立验证复相位对照盒"
       }
     },
     {
       "sessionId": "31949e6b-5903-42b3-aef4-d7549f10971d",
       "title": {
-        "en": "[02-01-A03] Research subagent 02-01-A03"
+        "en": "[02-01-A03] Boundary-tube proof for minimum probability <= 2^-36",
+        "zh": "[02-01-A03] 证明最小概率 ≤ 2^-36 的边界邻域排除引理"
       }
     },
     {
       "sessionId": "5e2d1301-81b5-4eca-aa88-35310b5f0434",
       "title": {
-        "en": "[02-01-A04] Research subagent 02-01-A04"
+        "en": "[02-01-A04] Independent Arb replay of 1,283-leaf ≤3-component tree",
+        "zh": "[02-01-A04] 用 Arb 独立重算三分量 1,283 叶覆盖树"
       }
     },
     {
       "sessionId": "640fcb47-5b18-42e9-a14c-3642f72790fa",
       "title": {
-        "en": "[02-01-A05] Research subagent 02-01-A05"
+        "en": "[02-01-A05] Secant lower bound and directed-rounding checker (8 boxes)",
+        "zh": "[02-01-A05] 实现割线下界与定向舍入核查器（8 个未决盒）"
       }
     },
     {
       "sessionId": "4198d9a4-cb2d-4e1e-a54f-07378b34ad6b",
       "title": {
-        "en": "[02-01-A06] Research subagent 02-01-A06"
+        "en": "[02-01-A06] Exact rational replay of 2,565-node ≤3-component tree",
+        "zh": "[02-01-A06] 用精确有理端点重建核验 2,565 节点三分量树"
       }
     },
     {
@@ -214,19 +244,22 @@
     {
       "sessionId": "a61d735c-32d3-40af-ade8-92e8bd6d3056",
       "title": {
-        "en": "[02-02-A01] Research subagent 02-02-A01"
+        "en": "[02-02-A01] Independent Hermitian check of 1,283 ≤3-component leaves",
+        "zh": "[02-02-A01] 独立 Hermitian 方法复核 1,283 个三分量叶盒"
       }
     },
     {
       "sessionId": "e4668c26-053b-44d3-a56e-8a7348a137a8",
       "title": {
-        "en": "[02-02-A02] Research subagent 02-02-A02"
+        "en": "[02-02-A02] Tree geometry decoding and negative-control tamper tests",
+        "zh": "[02-02-A02] 树几何解码与两项负控篡改测试"
       }
     },
     {
       "sessionId": "dc12b2f8-187b-4a05-a599-1a5782f9e4d4",
       "title": {
-        "en": "[02-02-A03] Research subagent 02-02-A03"
+        "en": "[02-02-A03] Manual bound audit and correction of four-box wording",
+        "zh": "[02-02-A03] 手工复核 Hermitian 界并更正四盒描述措辞"
       }
     },
     {
@@ -238,19 +271,22 @@
     {
       "sessionId": "53667e4c-af4f-45b8-a737-b4c40f490273",
       "title": {
-        "en": "[02-03-A01] Research subagent 02-03-A01"
+        "en": "[02-03-A01] Cross-basis double-zero box trial and Arb leaf audit",
+        "zh": "[02-03-A01] 跨基双零闭盒对比与 Arb 叶盒及域外盒复核"
       }
     },
     {
       "sessionId": "1a484014-ee81-4bb0-a637-67e3634f6fee",
       "title": {
-        "en": "[02-03-A02] Research subagent 02-03-A02"
+        "en": "[02-03-A02] Local cap bound proof (t <= 1/128) for double-zero tree",
+        "zh": "[02-03-A02] 跨基双零局部帽下界证明与整盒判据复核"
       }
     },
     {
       "sessionId": "60a950ad-dc26-47d4-ab63-42ec2ebd9be5",
       "title": {
-        "en": "[02-03-A03] Research subagent 02-03-A03"
+        "en": "[02-03-A03] Double-zero 375 orbits, 20 rays, and 632,748-leaf tree check",
+        "zh": "[02-03-A03] 双零 375 轨道、20 射线与 632,748 叶树结构核查"
       }
     },
     {
@@ -262,19 +298,22 @@
     {
       "sessionId": "37c96a81-5f71-46bc-a582-09673d6a0637",
       "title": {
-        "en": "[02-04-A01] Research subagent 02-04-A01"
+        "en": "[02-04-A01] Single-zero 80 equality rays and 2.42M-node tree decoding",
+        "zh": "[02-04-A01] 单零面 80 条等号射线与 242 万节点树解码核验"
       }
     },
     {
       "sessionId": "2befa0ec-5912-42f1-aa71-7a6f7377edc1",
       "title": {
-        "en": "[02-04-A02] Research subagent 02-04-A02"
+        "en": "[02-04-A02] 6D single-zero bound benchmarks and Arb check of 8 floats",
+        "zh": "[02-04-A02] 单零六维判据实测与 8 个浮点候选 Arb 复核"
       }
     },
     {
       "sessionId": "5ce750a7-eddc-4f6a-abe3-770fa2eb187a",
       "title": {
-        "en": "[02-04-A03] Research subagent 02-04-A03"
+        "en": "[02-04-A03] Single-zero upstream replay and arithmetic review",
+        "zh": "[02-04-A03] 单零上游树重放与主树算术审阅"
       }
     },
     {
@@ -286,19 +325,22 @@
     {
       "sessionId": "f152f100-156e-41e8-ab40-260b12934ac7",
       "title": {
-        "en": "[02-05-A01] Research subagent 02-05-A01"
+        "en": "[02-05-A01] Verify two continuous probability bands and high-p bound",
+        "zh": "[02-05-A01] 独立复核两条连续概率带与大概率排除界"
       }
     },
     {
       "sessionId": "134b6a94-fcec-4426-a1d2-832680997848",
       "title": {
-        "en": "[02-05-A02] Research subagent 02-05-A02"
+        "en": "[02-05-A02] Audit continuous-band proofs and DP/high-p checkers",
+        "zh": "[02-05-A02] 审阅连续带证明并复跑 DP 与大概率检查器"
       }
     },
     {
       "sessionId": "c8867421-dfe5-4c88-a313-aa45351367d3",
       "title": {
-        "en": "[02-05-A03] Research subagent 02-05-A03"
+        "en": "[02-05-A03] Analyze depth-36 undecided hard box at offset 2,529,339",
+        "zh": "[02-05-A03] 分析偏移 2,529,339 的深度 36 未决困难盒"
       }
     },
     {
@@ -316,19 +358,22 @@
     {
       "sessionId": "4ceba1a2-0553-4aaa-affc-0706035681bc",
       "title": {
-        "en": "[02-07-A01] Research subagent 02-07-A01"
+        "en": "[02-07-A01] Static review of 420 frozen sources and 821-module order",
+        "zh": "[02-07-A01] 静态审查 420 项冻结源码与 821 模块依赖序"
       }
     },
     {
       "sessionId": "7bc63063-d896-4de8-ab84-848b6a0baa77",
       "title": {
-        "en": "[02-07-A02] Research subagent 02-07-A02"
+        "en": "[02-07-A02] Audit top-level Lean theorem types and wording",
+        "zh": "[02-07-A02] 审阅顶层 Lean 定理类型与文档口径"
       }
     },
     {
       "sessionId": "7d0a3a9e-ef22-4ec7-a313-beac635db159",
       "title": {
-        "en": "[02-07-A03] Research subagent 02-07-A03"
+        "en": "[02-07-A03] Add VerifyRoot.ps1 and update Lean packaging checks",
+        "zh": "[02-07-A03] 新增 VerifyRoot.ps1 并更新打包验收脚本"
       }
     },
     {
@@ -340,7 +385,8 @@
     {
       "sessionId": "48053e9a-1946-4953-aca4-1f4fa1d8ee05",
       "title": {
-        "en": "[03-01-A01] Research subagent 03-01-A01"
+        "en": "[03-01-A01] Plot per-reaction C356/C2 error gap comparison figure",
+        "zh": "[03-01-A01] 绘制 12 条反应 C356/C2 误差差距对比图"
       }
     },
     {
@@ -352,7 +398,8 @@
     {
       "sessionId": "684598e0-dc2d-4c03-a5f5-99f73c5d1ad0",
       "title": {
-        "en": "[03-01-A03] Research subagent 03-01-A03"
+        "en": "[03-01-A03] Verify closeout appendix and Ionic43_2 sensitivity stats",
+        "zh": "[03-01-A03] 核验结项附页与去 Ionic43_2 敏感性统计"
       }
     },
     {
@@ -364,91 +411,106 @@
     {
       "sessionId": "f86fadf0-799f-4f4e-ab14-cf28681d5b19",
       "title": {
-        "en": "[04-01-A01] Research subagent 04-01-A01"
+        "en": "[04-01-A01] Run Clark quickstart and slow test on Windows",
+        "zh": "[04-01-A01] 在 Windows 运行 Clark quickstart 与慢测试"
       }
     },
     {
       "sessionId": "1b66b800-90b0-4a43-a772-85bff1be9668",
       "title": {
-        "en": "[04-01-A02] Research subagent 04-01-A02"
+        "en": "[04-01-A02] Independent QR baseline and non-normal matrix control",
+        "zh": "[04-01-A02] 独立 QR 基线与非正规矩阵对照核验"
       }
     },
     {
       "sessionId": "81331e04-428d-4b29-a5ec-ea6067753301",
       "title": {
-        "en": "[04-01-A03] Research subagent 04-01-A03"
+        "en": "[04-01-A03] Audit 80 Round-1 blocks, 240 windows, and 23,040 records",
+        "zh": "[04-01-A03] 独立核对首轮 80 个块文件与 23,040 条记录"
       }
     },
     {
       "sessionId": "eadec620-2670-4117-a156-4b88e4640e72",
       "title": {
-        "en": "[04-01-A04] Research subagent 04-01-A04"
+        "en": "[04-01-A04] Extend 32 non-zero RNN runs to T = 8,192",
+        "zh": "[04-01-A04] 将 32 个非零配置延长运行至 T = 8,192"
       }
     },
     {
       "sessionId": "b709ed8d-2af7-4cc7-a90d-dd458c6484fe",
       "title": {
-        "en": "[04-01-A05] Research subagent 04-01-A05"
+        "en": "[04-01-A05] Audit 12,288 window records and 24-column transitions",
+        "zh": "[04-01-A05] 独立核对 12,288 条窗口记录与 24 列状态转移"
       }
     },
     {
       "sessionId": "d40361ae-47ae-4856-a86e-69b80243e2a6",
       "title": {
-        "en": "[04-01-A06] Research subagent 04-01-A06"
+        "en": "[04-01-A06] Check 10 near-stationary candidates and fixed-point spectra",
+        "zh": "[04-01-A06] 核查 10 个近静止非零候选与固定点谱顶"
       }
     },
     {
       "sessionId": "45beb5ca-d627-449a-abcc-beb2a27d5c69",
       "title": {
-        "en": "[04-01-A07] Research subagent 04-01-A07"
+        "en": "[04-01-A07] Attribute half-widths for 16 near-zero Lyapunov columns",
+        "zh": "[04-01-A07] 归因 16 个贴零 Lyapunov 方向的判定半宽"
       }
     },
     {
       "sessionId": "c483d978-15b9-46cb-a5fc-7c3f75df42bd",
       "title": {
-        "en": "[04-01-A08] Research subagent 04-01-A08"
+        "en": "[04-01-A08] State-replay and oscillation diagnostics on 17 networks",
+        "zh": "[04-01-A08] 17 张候选网络状态重放与振荡诊断"
       }
     },
     {
       "sessionId": "38d35672-37e5-43a0-ab54-ceb9ca71e332",
       "title": {
-        "en": "[04-01-A09] Research subagent 04-01-A09"
+        "en": "[04-01-A09] Cross-tabulate 16 near-zero columns and local contraction",
+        "zh": "[04-01-A09] 交叉核查 16 个贴零列与 g=1.05 局部收缩"
       }
     },
     {
       "sessionId": "6c3a8df2-d5ea-4fbd-aa29-75a9e04bda1a",
       "title": {
-        "en": "[04-01-A10] Research subagent 04-01-A10"
+        "en": "[04-01-A10] Write README_ZH.md reader guide for RNN delivery ZIP",
+        "zh": "[04-01-A10] 编写 RNN 交付包读者导读 README_ZH.md"
       }
     },
     {
       "sessionId": "889cf036-52e8-4a3b-a8c0-76f5ac0a5871",
       "title": {
-        "en": "[04-01-A11] Research subagent 04-01-A11"
+        "en": "[04-01-A11] Build verify.py and replay guide for 3,072 directions",
+        "zh": "[04-01-A11] 编写交付包 verify.py 与 3,072 方向复算核查"
       }
     },
     {
       "sessionId": "81416046-895c-4e0e-a4ea-18d4eb888181",
       "title": {
-        "en": "[04-01-A12] Research subagent 04-01-A12"
+        "en": "[04-01-A12] First blind readability review of RNN delivery ZIP",
+        "zh": "[04-01-A12] RNN 交付包首轮独立盲审"
       }
     },
     {
       "sessionId": "9a41cb1f-ba14-4be1-a83d-ea269be952fb",
       "title": {
-        "en": "[04-01-A13] Research subagent 04-01-A13"
+        "en": "[04-01-A13] Verify Clark, Wang–Dai, and Suetani primary citations",
+        "zh": "[04-01-A13] 核对 Clark、Wang–Dai 与 Suetani 原始论文引用"
       }
     },
     {
       "sessionId": "4b544010-8036-40d1-aeba-d0b8b329e5fd",
       "title": {
-        "en": "[04-01-A14] Research subagent 04-01-A14"
+        "en": "[04-01-A14] Write METHODS_SOURCES_ZH.md for methods and plots",
+        "zh": "[04-01-A14] 编写数值方法、统计量与图表来源说明"
       }
     },
     {
       "sessionId": "658c427a-0d3c-4b89-a904-8b09ac4adae6",
       "title": {
-        "en": "[04-01-A15] Research subagent 04-01-A15"
+        "en": "[04-01-A15] Audit 189 internal links and 465 upstream data hashes",
+        "zh": "[04-01-A15] 核查 189 条包内链接与 465 项上游数据哈希"
       }
     },
     {
