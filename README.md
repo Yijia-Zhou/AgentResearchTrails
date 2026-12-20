@@ -98,7 +98,7 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
      --cases ./overlay/cases.json \
      --out ./build/case-sites
    ```
-   *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and `overlay/translations.json` is filtered back to the 38 frozen `v1.0.0` user-message entries so the generated ZIPs preserve their published SHA-256 digests.)*
+   *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and the frozen `v1.0.0` `annotations.json` / `translations.json` snapshots under `overlay/v1.0.0/` are filtered per case so the generated ZIPs preserve their published SHA-256 digests.)*
 3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`2c64f44`](https://github.com/Yijia-Zhou/session-analyzer/commit/2c64f4460f7b63db93da07982a6c4d96c1e0212e)) using `--agent-text`, `--overlay`, `--agent-cases`, `--title "<Case> — AgentResearchTrails"`, `--home-url "../"`, `--home-label "AgentResearchTrails"`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
 4. Copy `site-root/index.html`, `site-root/llms.txt`, `site-root/_headers`, `site-root/favicon.svg`, and `site-root/favicon.ico` to `dist/`.
 

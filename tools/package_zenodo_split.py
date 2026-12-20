@@ -246,7 +246,39 @@ def filter_hash_csv(raw_csv_bytes: bytes, case_dir_name: str) -> tuple[bytes, in
     return ("\ufeff" + out_buf.getvalue()).encode("utf-8"), len(kept)
 
 
-def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict:
+def filter_v1_annotations(v1_ann_doc: dict, index_ids: set[str]) -> bytes:
+    kept = [
+        entry for entry in v1_ann_doc.get("annotations", [])
+        if entry.get("sessionId") in index_ids
+    ]
+    out_ann = {"schemaVersion": v1_ann_doc["schemaVersion"], "annotations": kept}
+    return (json.dumps(out_ann, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def filter_v1_translations(v1_tr_doc: dict, index_ids: set[str]) -> bytes:
+    kept = []
+    for entry in v1_tr_doc.get("translations", []):
+        if entry.get("sourceSha256") not in V1_TRANSLATION_SHA256S:
+            continue
+        matched_occs = [
+            occ for occ in entry.get("occurrences", [])
+            if occ.get("sessionId") in index_ids
+        ]
+        if not matched_occs:
+            continue
+        cloned = dict(entry)
+        cloned["occurrences"] = matched_occs
+        kept.append(cloned)
+    out_tr = {"schemaVersion": v1_tr_doc["schemaVersion"], "translations": kept}
+    return (json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def build_split_logs_package(
+    split_root: Path,
+    case: str,
+    out_dir: Path,
+    v1_overlay_dir: Path | None = None,
+) -> dict:
     case_dir = split_root / case
     codex_home = case_dir / "codex-home"
     index_path = codex_home / "session_index.jsonl"
@@ -269,6 +301,16 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
             f"got index={len(index_ids)} rollouts={len(rollouts)}"
         )
 
+    v1_ann_doc = None
+    v1_tr_doc = None
+    if v1_overlay_dir is not None:
+        v1_ann_path = v1_overlay_dir / "annotations.json"
+        v1_tr_path = v1_overlay_dir / "translations.json"
+        if v1_ann_path.is_file():
+            v1_ann_doc = json.loads(v1_ann_path.read_text(encoding="utf-8"))
+        if v1_tr_path.is_file():
+            v1_tr_doc = json.loads(v1_tr_path.read_text(encoding="utf-8"))
+
     pkg_name = f"agentresearchtrails-{case}-logs-2026-12-06"
     zip_path = out_dir / f"{pkg_name}.zip"
     tmp_zip = out_dir / f".{pkg_name}.zip.tmp"
@@ -278,8 +320,8 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
         if not path.is_file():
             continue
         rel = path.relative_to(case_dir).as_posix()
-        # Exclude overlay/sessions.json and post-v1.0.0 assistant-message translations (added after
-        # the frozen v1.0.0 Zenodo release for static viewer UX) so reproducing the v1.0.0 session-log
+        # Exclude overlay/sessions.json and post-v1.0.0 overlay updates (added after the frozen
+        # v1.0.0 Zenodo release for static viewer UX) so reproducing the v1.0.0 session-log
         # ZIPs preserves their published SHA-256 digests.
         if rel in (SUMS_NAME, "overlay/sessions.json"):
             continue
@@ -289,14 +331,19 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
     sums_lines: list[str] = []
     with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as zo:
         for rel, src_path in files_to_pack:
-            if rel == "overlay/translations.json":
-                tr_doc = json.loads(src_path.read_text(encoding="utf-8"))
-                kept = [
-                    entry for entry in tr_doc.get("translations", [])
-                    if entry.get("sourceSha256") in V1_TRANSLATION_SHA256S
-                ]
-                out_tr = {"schemaVersion": tr_doc["schemaVersion"], "translations": kept}
-                data = (json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            if rel == "overlay/annotations.json" and v1_ann_doc is not None:
+                data = filter_v1_annotations(v1_ann_doc, index_ids)
+            elif rel == "overlay/translations.json":
+                if v1_tr_doc is not None:
+                    data = filter_v1_translations(v1_tr_doc, index_ids)
+                else:
+                    tr_doc = json.loads(src_path.read_text(encoding="utf-8"))
+                    kept = [
+                        entry for entry in tr_doc.get("translations", [])
+                        if entry.get("sourceSha256") in V1_TRANSLATION_SHA256S
+                    ]
+                    out_tr = {"schemaVersion": tr_doc["schemaVersion"], "translations": kept}
+                    data = (json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
             else:
                 data = src_path.read_bytes()
             sums_lines.append(f"{hashlib.sha256(data).hexdigest()}  {rel}\n")
@@ -599,6 +646,12 @@ def parse_args() -> argparse.Namespace:
         help="Comma-separated case subset to build (default: pbe,pn4,c356,rnn).",
     )
     parser.add_argument(
+        "--v1-overlay",
+        type=Path,
+        default=None,
+        help="Path to frozen v1.0.0 overlay directory (defaults to <repo>/overlay/v1.0.0 when present).",
+    )
+    parser.add_argument(
         "--manifest-out",
         type=Path,
         help="Optional path to write a JSON summary of generated archives and digests.",
@@ -618,8 +671,15 @@ def main() -> int:
 
     if args.split_logs_root:
         split_root = args.split_logs_root.resolve()
+        if args.v1_overlay is not None:
+            v1_overlay_dir = args.v1_overlay.resolve()
+            if not v1_overlay_dir.is_dir():
+                raise FileNotFoundError(f"Missing --v1-overlay directory: {v1_overlay_dir}")
+        else:
+            default_v1 = Path(__file__).resolve().parent.parent / "overlay" / "v1.0.0"
+            v1_overlay_dir = default_v1 if default_v1.is_dir() else None
         for case in selected_cases:
-            res = build_split_logs_package(split_root, case, out_dir)
+            res = build_split_logs_package(split_root, case, out_dir, v1_overlay_dir=v1_overlay_dir)
             results.append(res)
             print(
                 f"[logs:{case}] {Path(res['zip_path']).name} | "
