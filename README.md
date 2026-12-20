@@ -8,9 +8,9 @@ Browse **77 redacted sessions** from four studies led by AI agents. PBE and PN4 
 
 ## What the records cover / 记录范围
 
-The archive contains 12 main sessions and 65 sub-sessions. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text.
+The archive contains 12 main sessions and 65 sub-sessions. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text. Specifically, topic selection, high-level planning, and multi-round prompt drafting were produced in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before the prompts were sent to local Codex; those cloud conversations could not be exported in full and are not archived here. No human domain experts edited prompts, proofs, or results outside the recorded workflow.
 
-可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。
+可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。具体而言，选题、高层规划与多轮提示词系在向本地 Codex 发送指令前的几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成；因云端对话无法完整导出而未一并收录。整个过程不存在日志外的人工领域专家修改。
 
 ## Try the review workflow / 体验脱敏与复核
 

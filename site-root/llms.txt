@@ -9,8 +9,8 @@ Searchable, privacy-redacted records of four AI-led studies. PBE and PN4 produce
 
 - The archive contains 77 sessions (12 main and 65 sub-sessions), 38,891 logical events and 61,572 records. It excludes PBE Review B and the cloud session that generated the PN4 global certificate. Later sessions read the resulting documents.
 - 共收录 77 个会话（12 主、65 子）。PBE 审查 B 与 PN4 全局证书生成会话均未收录，后续会话读取了相关材料。
-- A `reasoning` entry can contain only metadata. Cite a summary only if text is present. A `user` label alone does not establish who drafted a prompt.
-- `reasoning` 事件可能只有元数据，仅在有正文时引用摘要。`user` 标签本身无法证明提示词的起草者身份。
+- A `reasoning` entry can contain only metadata. Cite a summary only if text is present. A `user` label alone does not establish who drafted a prompt: topic selection, planning, and multi-round prompts were drafted in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before dispatch to local Codex (not archived because those cloud chats could not be exported in full), with no off-log edits by human domain experts.
+- `reasoning` 事件可能只有元数据，仅在有正文时引用摘要。`user` 标签本身无法证明提示词的起草者身份：选题、规划与多轮提示词系在指令发给本地 Codex 前几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成（因无法完整导出而未收录），不存在日志外人工专家修改。
 - The four viewers contain 34 curated notes in total. Each case's `llms.txt` lists turning points. Check the viewer for verifications, dead ends and retractions. Use `agents/index.json` to locate Markdown blocks and cite the event link when available.
 - 四个查看器合计有 34 条导览注释。子站 `llms.txt` 列出转折点，查看器还列出验证、无效尝试和撤回。可用 `agents/index.json` 定位文本块，再引用对应的事件链接。
 - [Repository / 项目仓库](https://github.com/Yijia-Zhou/AgentResearchTrails) · [ReleasePrep / 脱敏练习](https://github.com/Yijia-Zhou/AgentResearchTrails/tree/main/release-prep)
