@@ -142,14 +142,20 @@ def deliver(home, action):
         raise Stop(*obj["reason_codes"])
     checked,proof = inspect(home, stage)
     require(obj["coverage"] == checked[1], "PROTOCOL_ERROR")
-    with seal.open("xb") as stream:
+    # Only witness.json is active. Keep the proof private and inactive until
+    # readback at the final location succeeds, even if both rollback moves fail.
+    pending = private / ("pending-witness-" + secrets.token_hex(10) + ".json")
+    with pending.open("xb") as stream:
         stream.write(encode(proof))
     moved = False
     try:
         require(not os.path.lexists(target), "OUTPUT_EXISTS")
         stage.rename(target)
         moved = True
-        return inspect(home, target, seal)[0]
+        verified, _ = inspect(home, target, pending)
+        require(not os.path.lexists(seal), "OUTPUT_EXISTS")
+        pending.rename(seal)
+        return verified
     except BaseException:
         reverted = not moved
         if moved:
@@ -159,5 +165,5 @@ def deliver(home, action):
         with suppress(OSError):
             held = (stage / "held-witness.json" if reverted
                     else private / ("held-witness-" + secrets.token_hex(10) + ".json"))
-            seal.rename(held)
+            pending.rename(held)
         raise

@@ -277,6 +277,47 @@ def host_faults(t, verified):
         passed("protocol_"+name)
 
 
+def rollback_fault(t, lock_witness):
+    """Fail readback transiently, so a stale active witness could otherwise pass check."""
+    from workshop import delivery
+    from release_prep.checks import Stop
+
+    inspect = delivery.inspect
+    rename = Path.rename
+    locked = {t.target}
+    blocked = set()
+
+    def fail_after_move(home, folder, seal=None):
+        if folder == t.target:
+            check(seal is not None and seal.is_file())
+            if lock_witness:
+                locked.add(seal)
+            raise Stop("CHANGED")
+        return inspect(home, folder, seal)
+
+    def locked_rename(self, dst):
+        if self in locked:
+            blocked.add(self)
+            raise PermissionError("locked")
+        return rename(self, dst)
+
+    with patch.object(delivery, "inspect", side_effect=fail_after_move), \
+         patch.object(Path, "rename", locked_rename):
+        try:
+            delivery.deliver(t.home, "build")
+        except Stop as exc:
+            check(exc.reasons == ("CHANGED",))
+        else:
+            check(False)
+    check(blocked == locked and len(blocked) == 1 + int(lock_witness))
+    check(t.target.is_dir() and not (t.desk / "witness.json").exists())
+    kind = "pending" if lock_witness else "held"
+    check(len(list(t.desk.glob(kind + "-witness-*.json"))) == 1)
+    # With both locks released, the normal CLI must still refuse this copy.
+    check(t.run("check", "NO_COPY")["next_step"] == "STOP")
+    t.run("build", "OUTPUT_EXISTS")
+
+
 def suite(archive,prefix):
     data = unpack(archive)
     settings = operator(archive)
@@ -404,28 +445,37 @@ def suite(archive,prefix):
     check(not fresh.target.exists() and not (fresh.desk/"witness.json").exists())
     passed("draft_blocked_on_worker_failure")
 
-    # A failed post-rename readback whose rollback cannot move review-copy keeps the original reason.
-    orig_inspect = delivery.inspect
-    orig_rename = Path.rename
-    def fail_after_move(home, folder, seal=None):
-        if seal is not None:
-            raise Stop("CHANGED")
-        return orig_inspect(home, folder, seal)
-    def locked_target(self, dst):
-        if self == fresh.target:
-            raise PermissionError("locked")
-        return orig_rename(self, dst)
-    with patch.object(delivery, "inspect", side_effect=fail_after_move), \
-         patch.object(Path, "rename", locked_target):
+    # If the final rename fails, the checked copy must still be withdrawn.
+    active = fresh.desk / "witness.json"
+    rename = Path.rename
+    def block_activation(self, dst):
+        if dst == active:
+            check(fresh.target.is_dir() and not active.exists())
+            check(readback.call_args.args == (fresh.home, fresh.target, self))
+            raise PermissionError("activation blocked")
+        return rename(self, dst)
+
+    with patch.object(delivery, "inspect", wraps=delivery.inspect) as readback, \
+         patch.object(Path, "rename", block_activation):
         try:
             delivery.deliver(fresh.home, "build")
-        except Stop as exc:
-            check(exc.reasons == ("CHANGED",))
+        except PermissionError as exc:
+            check(str(exc) == "activation blocked")
         else:
             check(False)
-    check(fresh.target.exists() and not (fresh.desk / "witness.json").exists()
-          and len(list(fresh.desk.glob("held-witness-*.json"))) == 1)
+    check(not fresh.target.exists() and not active.exists())
+    fresh.run("check", "NO_COPY")
+    passed("witness_activation_failure_withdraws_copy")
+
+    rollback_fault(fresh, lock_witness=False)
     passed("build_rollback_preserves_reason")
+
+    both = begin(prefix, "both-locked", data)
+    both.rules(settings)
+    both.fill(both.review(settings[-2]))
+    both.run("step", "READY")
+    rollback_fault(both, lock_witness=True)
+    passed("double_rollback_failure_never_activates_witness")
 
     from workshop import desk
     before_entries = set(fresh.desk.iterdir())

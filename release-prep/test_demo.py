@@ -140,7 +140,7 @@ class DemoTests(unittest.TestCase):
 
 
 def run():
-    for suite,prefix,count in (("check_workshop","run",49),("check_workshop_review","probe",19)):
+    for suite,prefix,count in (("check_workshop","run",51),("check_workshop_review","probe",19)):
         with tempfile.TemporaryDirectory(prefix="rpt-") as folder:
             base = Path(folder)
             demo.copy_code(base)
