@@ -8,7 +8,7 @@ A surname in a conversation needs changing. The same word in **Taylor series** n
 
 ## Run the example
 
-Use a short, writable local copy of this directory. Start in the folder containing this README. Use CPython 3.12 or 3.13 and its standard library. No package installation, account, model, Codex client, local server or network connection is needed. If necessary, substitute `python3` or `py -3.13` for `python`.
+Use a short, writable local copy of this directory. Start in the folder containing this README. Use CPython 3.12 or newer (tested on 3.12–3.15) and its standard library. No package installation, account, model, Codex client, local server or network connection is needed. If necessary, substitute `python3` or `py -3.13` for `python`.
 
 ```sh
 python -I -B demo.py

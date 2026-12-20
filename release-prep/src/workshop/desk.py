@@ -1,4 +1,5 @@
 """A strict, resumable local text form. Context never travels over the CLI protocol."""
+from contextlib import suppress
 import json
 import os
 import tempfile
@@ -13,12 +14,20 @@ from .contract import encode
 def save(path, value):
     require(len(value) <= 1048576, "LIMIT")
     if os.path.lexists(path):
-        require(ordinary(path) and path.stat().st_nlink == 1, "UNSAFE_PATH")
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        tmp.write(value)
-        tmp.flush()
-        os.fsync(tmp.fileno())
-    Path(tmp.name).replace(path)
+        require(ordinary(path) and path.lstat().st_nlink == 1, "UNSAFE_PATH")
+    tmp_name = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+            tmp_name = tmp.name
+            tmp.write(value)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        Path(tmp_name).replace(path)
+    except BaseException:
+        if tmp_name is not None:
+            with suppress(OSError):
+                Path(tmp_name).unlink()
+        raise
 
 
 def load(path):

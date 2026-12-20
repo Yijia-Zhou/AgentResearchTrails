@@ -140,7 +140,9 @@ def read_tree(folder, expected):
 
 
 def execute(check_only):
-    if not check_only:
+    if check_only:
+        require(os.path.lexists(OUTPUT), "NO_COPY")
+    else:
         require(not os.path.lexists(OUTPUT), "OUTPUT_EXISTS")
     with tempfile.TemporaryDirectory(prefix="rp-") as td:
         base = Path(td)
@@ -177,6 +179,8 @@ def main(args):
     except Stop as e:
         if e.reasons == ("OUTPUT_EXISTS",):
             print("OUTPUT_EXISTS | Run demo.py check or start in a fresh extraction.")
+        elif e.reasons == ("NO_COPY",):
+            print("NO_COPY | Run demo.py first to build the reading copy.")
         else:
             print("STOP | " + ", ".join(sorted(e.reasons)))
     except Exception:

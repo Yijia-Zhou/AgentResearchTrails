@@ -151,7 +151,13 @@ def deliver(home, action):
         moved = True
         return inspect(home, target, seal)[0]
     except BaseException:
+        reverted = not moved
         if moved:
-            target.rename(stage)
-        seal.rename(stage / "held-witness.json")
+            with suppress(OSError):
+                target.rename(stage)
+                reverted = True
+        with suppress(OSError):
+            held = (stage / "held-witness.json" if reverted
+                    else private / ("held-witness-" + secrets.token_hex(10) + ".json"))
+            seal.rename(held)
         raise

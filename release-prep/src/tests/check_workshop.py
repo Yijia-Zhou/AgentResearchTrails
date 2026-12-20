@@ -325,6 +325,17 @@ def suite(archive,prefix):
     bad.fill(settings[:4]+[settings[2].split()[0]]+settings[5:])
     bad.run("step","OVERLAP")
     passed("overlap")
+    for index, value in (
+        (3, "{" + settings[3] + "}"),
+        (5, settings[4].replace("_", r"\u005f", 1)),
+        (5, "".join("%%%02x" % b for b in settings[4].encode())),
+        (5, "data:image/png;base64,AA"),
+    ):
+        attempt = list(settings)
+        attempt[index] = value
+        bad.fill(attempt)
+        bad.run("step", "RULES")
+    passed("early_invalid_replacements")
     bad.rules(settings)
     bad.fill(bad.review(settings[-2]))
     bad.run("step","READY")
@@ -392,6 +403,41 @@ def suite(archive,prefix):
             check(False)
     check(not fresh.target.exists() and not (fresh.desk/"witness.json").exists())
     passed("draft_blocked_on_worker_failure")
+
+    # A failed post-rename readback whose rollback cannot move review-copy keeps the original reason.
+    orig_inspect = delivery.inspect
+    orig_rename = Path.rename
+    def fail_after_move(home, folder, seal=None):
+        if seal is not None:
+            raise Stop("CHANGED")
+        return orig_inspect(home, folder, seal)
+    def locked_target(self, dst):
+        if self == fresh.target:
+            raise PermissionError("locked")
+        return orig_rename(self, dst)
+    with patch.object(delivery, "inspect", side_effect=fail_after_move), \
+         patch.object(Path, "rename", locked_target):
+        try:
+            delivery.deliver(fresh.home, "build")
+        except Stop as exc:
+            check(exc.reasons == ("CHANGED",))
+        else:
+            check(False)
+    check(fresh.target.exists() and not (fresh.desk / "witness.json").exists()
+          and len(list(fresh.desk.glob("held-witness-*.json"))) == 1)
+    passed("build_rollback_preserves_reason")
+
+    from workshop import desk
+    before_entries = set(fresh.desk.iterdir())
+    with patch.object(Path, "replace", side_effect=PermissionError("locked")):
+        try:
+            desk.save(fresh.sheet, b"blocked\n")
+        except PermissionError:
+            pass
+        else:
+            check(False)
+    check(set(fresh.desk.iterdir()) == before_entries)
+    passed("save_cleans_temp_on_replace_error")
 
 
 if __name__=="__main__":

@@ -116,9 +116,31 @@ class DemoTests(unittest.TestCase):
         with self.assertRaises(Stop):
             demo.unpack(bad)
 
+    def test_check_without_copy(self):
+        import io
+        from contextlib import redirect_stdout
+        missing = self.base/"missing-reading"
+        old = demo.OUTPUT
+        self.addCleanup(setattr,demo,"OUTPUT",old)
+        demo.OUTPUT = missing
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = demo.main(["check"])
+        self.assertEqual(code,1)
+        self.assertTrue(buf.getvalue().startswith("NO_COPY | "))
+
+    def test_reader_layout_details(self):
+        html = self.good["index.html"].decode("utf-8")
+        self.assertIn("section:target{",html)
+        self.assertIn('<section id="scope"><h2>What does the record establish?</h2>',html)
+        self.assertIn(".numbered{",html)
+        self.assertEqual(html.count('<pre class="record numbered">'),32)
+        self.assertIn('<pre class="record numbered"> 1  {',html)
+        self.assertIn('<pre class="record numbered">13  {',html)
+
 
 def run():
-    for suite,prefix,count in (("check_workshop","run",46),("check_workshop_review","probe",19)):
+    for suite,prefix,count in (("check_workshop","run",49),("check_workshop_review","probe",19)):
         with tempfile.TemporaryDirectory(prefix="rpt-") as folder:
             base = Path(folder)
             demo.copy_code(base)

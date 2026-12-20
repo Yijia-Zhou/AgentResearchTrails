@@ -1,8 +1,8 @@
 """Map decoded values to narrow wire permissions, then enumerate individual review sites."""
 import re
 from collections import Counter
-from release_prep import edits, native, scope
-from release_prep.checks import require, fingerprint, parse
+from release_prep import archive_rules, edits, native, rescan, scope
+from release_prep.checks import Stop, require, fingerprint, parse
 from release_prep.scope import INDEX
 from .catalog import utc
 
@@ -83,6 +83,18 @@ def check_term_sites(rows, word, groups):
     require(not pending, "TERM_SCOPE")
 
 
+def clean_edited(text, deny, field):
+    try:
+        probe = rescan.Probe(deny)
+        probe.walk(text, field=field)
+        require(not probe.hit, "RULES")
+        for view in archive_rules.variants(text):
+            folded = view.casefold()
+            require(all(word.casefold() not in folded for word in deny), "RULES")
+    except (Stop, archive_rules.Block, UnicodeError):
+        raise Stop("RULES") from None
+
+
 class Plan:
     def __init__(self, manifest, source, rows, answers):
         self.manifest = manifest
@@ -135,7 +147,10 @@ class Plan:
         self.proposed = edits.prepare(source, self.policy)
         proposed = native.view(self.proposed)
         native.topology(self.sel, proposed, answers["project replacement"])
+        edited = {(p["file"], p["line"], p["pointer"], p.get("decoded_pointer")) for p in permits}
         for field in fields(proposed):
+            if field[:4] in edited:
+                clean_edited(field[4], self.deny, (field[3] or field[2]).rsplit("/", 1)[-1])
             for n, offset in enumerate(locations(field[4], term)):
                 self.add(field, "TERM", offset, term, term, n)
         check_term_sites(proposed, term, self.groups.values())

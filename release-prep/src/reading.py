@@ -17,13 +17,14 @@ nav a,a{color:#075c50;text-underline-offset:4px}a:focus-visible,summary:focus-vi
 .meta,small{font-size:13px;color:#47595d}strong,b,.label{color:#075c50}
 .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 article{margin:14px 0;padding:18px 22px;background:#fffefa;border:1px solid #deded4;border-radius:6px}
-article:target,details:target{border-left:5px solid #c46631;background:#fff9e8}
+article:target,details:target,section:target{border-left:5px solid #c46631;background:#fff9e8}
+section:target{padding:12px 18px;border-radius:6px}section:target h2{margin-top:0}
 article p{font:18px/1.68 Georgia,"Microsoft YaHei",serif;margin:10px 0;white-space:pre-wrap}
 aside{background:#e4eee7;border-left:4px solid #20705d;padding:16px 21px;margin:16px 0}
 summary{cursor:pointer;color:#135a53;font-size:14px}
 details{margin:10px 0}pre{margin:8px 0;font:13px/1.62 ui-monospace,monospace;white-space:pre-wrap}
 p,pre,summary,li,article,small{overflow-wrap:anywhere}
-.record{background:#f1f4ef;padding:10px}hr{border:0;border-top:1px solid #b6c6bc;margin:24px 0}
+.record{background:#f1f4ef;padding:10px}.numbered{padding-left:calc(10px + 4ch);text-indent:-4ch}hr{border:0;border-top:1px solid #b6c6bc;margin:24px 0}
 @media(max-width:520px){main{padding-top:16px}article{padding:12px}article p{font-size:17px}}
 @media print{article{break-inside:avoid}nav{display:none}}
 """
@@ -80,19 +81,21 @@ replacements already applied.</p>
                          f'{escape(line)}</pre></details></article>')
         parts.append(f'<details><summary>All {len(lines)} records in this session, including mirrors</summary>')
         for i,line in enumerate(lines,1):
-            parts.append(f'<pre class="record">{i}  {escape(line)}</pre>')
+            parts.append(f'<pre class="record numbered">{i:2d}  {escape(line)}</pre>')
         parts.append('</details>')
     require(next(anchors, None) is None,"READER")
     parts.append('''<aside><b>Reading guide · English gloss</b><br>
 The last child defines f(0) = 0 and f(x) = exp(−1/x²) elsewhere. Every derivative
 at zero vanishes, so the Taylor series is zero while the function is positive away from zero.
 This is an editorial summary of the Chinese answer.</aside>
-<h2 id="scope">What does the record establish?</h2>
+<section id="scope"><h2>What does the record establish?</h2>
 <p>The parent withdrew its inference before either child session began.
 This selection has no later parent message confirming receipt or adoption.
-A separate missing discussion is reported by the fictional researcher.</p>''')
-    parts.extend(['<details><summary>Selected session index</summary><pre>',escape(logs[INDEX].decode()),
-                  '</pre></details><details><summary>Log review note</summary><pre>',escape(note.decode()),
+A separate missing discussion is reported by the fictional researcher.</p></section>''')
+    parts.append('<details><summary>Selected session index</summary>')
+    for i,line in enumerate(logs[INDEX].decode("utf-8").splitlines(),1):
+        parts.append(f'<pre class="record numbered">{i:2d}  {escape(line)}</pre>')
+    parts.extend(['</details><details><summary>Log review note</summary><pre>',escape(note.decode()),
                   '</pre></details><hr><p>For local review only. This fixed example has no production privacy assessment. '
                   'The reader shows original mathematical notation as text. Recorded commands are data.</p>',
                   '<details><summary>License for this example</summary><pre>',escape(license_text),

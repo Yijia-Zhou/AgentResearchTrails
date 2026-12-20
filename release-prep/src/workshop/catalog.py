@@ -37,7 +37,7 @@ def utc(value):
 
 def first(path):
     # Buffered readline can read the rest of a short file. Request one byte at a time.
-    require(ordinary(path) and path.stat().st_nlink == 1, "UNSAFE_PATH")
+    require(ordinary(path) and path.lstat().st_nlink == 1, "UNSAFE_PATH")
     stamp = identity(path)
     line = bytearray()
     with path.open("rb", buffering=0) as stream:
@@ -64,7 +64,7 @@ def names(folder, prefix="", depth=0):
         if ordinary(path, True):
             entries.extend(names(path, name + "/", depth + 1))
         else:
-            require(ordinary(path) and path.stat().st_nlink == 1, "UNSAFE_PATH")
+            require(ordinary(path) and path.lstat().st_nlink == 1, "UNSAFE_PATH")
             entries.append(name)
         require(len(entries) <= 64, "LIMIT")
     require(entries and stamp == identity(folder), "CHANGED")
