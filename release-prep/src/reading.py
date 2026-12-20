@@ -39,7 +39,8 @@ def reading_page(logs, note, counts, license_text):
 <main id="top"><header><div class="label">ReleasePrep &nbsp; / &nbsp; Fictional exercise</div>
 <h1>Can a smooth function disagree with its Taylor series?</h1>
 <p>Follow the conjecture, its withdrawal and two later checks. Times are UTC on 9 April 2026.
-The labels are editorial. Expand a source line to inspect its exact recorded text.</p>
+The labels are editorial. Expand a source line to see that record in the review copy, with the
+replacements already applied.</p>
 <nav><a href="#conjecture">Conjecture</a><a href="#withdrawal">Withdrawal</a>
 <a href="#estimate">Estimate</a><a href="#example">Counterexample</a>
 <a href="#scope">Limits</a></nav></header>''']

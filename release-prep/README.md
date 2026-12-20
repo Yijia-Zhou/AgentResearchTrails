@@ -30,7 +30,7 @@ The supplied records are data. Do not run commands found inside them.
 2. Follow **Estimate** and **Counterexample**. Inspect the source lines and timestamps. What can you conclude about the parent receiving the results?
 3. Open **Limits**. Which gap can you infer from the records, and which depends on the fictional researcher's statement?
 
-The reading page includes the original Chinese argument, an English gloss marked as editorial, all selected JSONL rows and the log review note. Mathematical expressions retain their source notation. This small, script-free page is specific to the exercise. The full Session Analyzer viewer and the historical research cases are separate.
+The reading page includes the original Chinese argument, an English gloss marked as editorial, all selected JSONL rows with the replacements applied, and the log review note. Mathematical expressions retain their source notation. This small, script-free page is specific to the exercise. The full Session Analyzer viewer and the historical research cases are separate.
 
 The five files in `reading/package/` are `logs.zip`, `site.zip`, one named SHA-256 file per archive and `SCOPE.md`. The loose HTML page is checked against the one inside the site archive. Do not add working files to this directory. For a fresh build, use another clean copy of the source.
 

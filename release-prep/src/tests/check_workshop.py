@@ -237,6 +237,16 @@ def output_faults(t, values):
          "SCOPE_CHANGED")
     changed = t.target/"logs"/root
     changed.write_bytes(changed.read_bytes()+b"\n")
+    # A copy that cannot be moved stays in place and keeps the original reason.
+    from workshop import delivery
+    from release_prep.checks import Stop
+    with patch.object(Path,"rename",side_effect=PermissionError):
+        try:
+            delivery.deliver(t.home,"check")
+        except Stop as exc:
+            check("FIDELITY" in exc.reasons and t.target.exists())
+        else:
+            check(False)
     t.run("check","FIDELITY")
     check(not t.target.exists() and len(list(t.desk.glob("withdrawn-*"))) == 1)
     passed("changed_after_verification")

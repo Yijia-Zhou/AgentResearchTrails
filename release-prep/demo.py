@@ -70,9 +70,13 @@ def replay(base):
         n:dict(sha256=digest(b), bytes=len(b)) for n,b in logs.items()}, "REFERENCE")
     require(counts["edits"] == oracle["physical_edits"] and counts["terms"] ==
             oracle["remaining_mathematical_Taylor_occurrences"], "COUNTS")
-    # Change a mathematical sign in the disposable copy and require rejection.
+    # Change a sign in the recorded proof of the disposable copy and require rejection.
+    # The question in this session contains the exponent too, so select the answer.
     key, = [n for n,b in logs.items() if b"e^{-t}" in b]
-    (t.target / "logs" / key).write_bytes(logs[key].replace(b"e^{-t}", b"e^{+t}", 1))
+    lines = logs[key].splitlines(keepends=True)
+    proof, = [i for i,b in enumerate(lines) if json.loads(b)["payload"].get("role") == "assistant"]
+    lines[proof] = lines[proof].replace(b"e^{-t}", b"e^{+t}", 1)
+    (t.target / "logs" / key).write_bytes(b"".join(lines))
     failure = t.run("check", "FIDELITY")
     require(failure["status"] == "FAIL" and not t.target.exists(), "NEGATIVE_CONTROL")
     return logs, note, counts, settings[:8:2]

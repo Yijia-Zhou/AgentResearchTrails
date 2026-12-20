@@ -127,7 +127,8 @@ def run():
                                     stdin=subprocess.DEVNULL,timeout=300)
             if result.returncode or result.stderr or sum(
                     line.startswith(b"PASS ") for line in result.stdout.splitlines()) != count:
-                print(suite+" failed. Run the individual suite in a disposable extraction.")
+                print(suite+" failed. Its output follows.")
+                print((result.stdout+result.stderr).decode("ascii","backslashreplace"), flush=True)
                 return 1
             print(f"{suite}: {count}/{count} passed", flush=True)
     tests = unittest.defaultTestLoader.loadTestsFromTestCase(DemoTests)

@@ -4,6 +4,7 @@ import subprocess
 import secrets
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 from release_prep import scope, edits, native, rescan, archive_rules
@@ -114,8 +115,10 @@ def deliver(home, action):
             return inspect(home, target, seal)[0]
         except Exception:
             # Preserve the failed copy and witness locally. Never replace an old result.
-            if ordinary(target, True):
-                target.rename(private / ("withdrawn-" + secrets.token_hex(10)))
+            # Windows cannot move a folder that is open elsewhere. Report the original reason anyway.
+            with suppress(OSError):
+                if ordinary(target, True):
+                    target.rename(private / ("withdrawn-" + secrets.token_hex(10)))
             raise
     require(not os.path.lexists(target) and not os.path.lexists(seal), "OUTPUT_EXISTS")
     plan,result = current(home)
