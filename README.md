@@ -1,10 +1,22 @@
 # AgentResearchTrails
 
-Complete, searchable AI research session trails across four AI-driven studies: **two proofs (PBE, PN4), one null-result audit (C356), and one inconclusive study (RNN)**—rendered as static interactive viewers and agent-readable Markdown indexes via [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer).
+Browse **77 redacted sessions** from four studies led by AI agents. PBE and PN4 produced proofs. In the C356 audit, switching to self-consistent calculations left the better-performing functional unchanged for each of 12 preselected reactions. The RNN study remains inconclusive.
 
-四项由 AI 代理主导完成的研究完整过程记录：**2 个证明（PBE、PN4）+ 1 个零结果审计（C356）+ 1 个未定论（RNN）**，由开源工具 [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) 静态导出为人类可浏览时间线与 AI Agent 可直接检索的纯文本档案。
+本站收录四项由 AI 代理主导的研究，共 **77 个已脱敏会话**。PBE 和 PN4 得到了证明。C356 审计中，改用自洽计算后，预选的 12 条反应中每一条仍由原先误差较小的泛函胜出。RNN 研究尚无定论。
 
-**Live Site / 在线访问**: https://agentresearchtrails.org
+[Browse the cases / 浏览案例](https://agentresearchtrails.org/#cases) · [Text index / 文本索引](https://agentresearchtrails.org/llms.txt) · [PN4 proof guide / 证明导读](verification/pn4/PROOF.md) · [ReleasePrep / 脱敏练习](release-prep/README.md)
+
+## What the records cover / 记录范围
+
+The archive contains 12 main sessions and 65 sub-sessions. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text.
+
+可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。
+
+## Try the review workflow / 体验脱敏与复核
+
+[ReleasePrep](release-prep/README.md) is an offline, MIT-licensed exercise with fictional data. Try redacting a surname while preserving “Taylor series”, then check the reading copy for unintended edits. The four research archives were prepared separately. The exercise accepts only its supplied example and cannot certify real logs for publication.
+
+[中文步骤](release-prep/README.zh-CN.md) · [人工复核练习](release-prep/docs/workshop.md) · [验证范围](release-prep/docs/checks.md)。这项离线练习只使用配套的虚构数据，演示如何替换人名、保留数学术语并复核导出结果。四项研究档案另行制作。练习通过不能证明真实日志可以安全公开。
 
 ## Repository Contents / 仓库内容
 
@@ -18,12 +30,16 @@ Complete, searchable AI research session trails across four AI-driven studies: *
 
 **Lean sources / Lean 源码** · [PBE derivative identities](https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pbe) · [PN4 entropy minimum and Windows replay](https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pn4)
 
-**PN4** · [English proof guide, Lean declarations and certificate replay / 英文证明、Lean 声明与证书复核](verification/pn4/README.md)
+**PN4** · [Proof and provenance / 证明与来源](verification/pn4/README.md) · [Reproduction instructions / 复核步骤](verification/pn4/REPRODUCE.md) · [Archive errata / 存档勘误](verification/pn4/ERRATA.md)
+
+The [PN4 provenance note](verification/pn4/README.md#provenance-and-scope) describes how this investigation used earlier results from the Open Quantum Problems project led by Jean-Philippe Bruneton. The two projects used separate certificates. We make no publication-priority claim. The note also describes the roles of GPT-6.2 Astra and Codex in PN4.
+
+PN4 的前期探索使用了 Jean-Philippe Bruneton 主导的 Open Quantum Problems 项目此前取得的结果。双方使用不同的证书。我们不主张发表优先权。上方来源说明也记录了 GPT-6.2 Astra 和 Codex 在 PN4 中的分工。
 
 | Case | Outcome | Sessions | Zenodo Concept DOI | Key Verification & Scope Boundary |
 |---|---|---|---|---|
 | **PBE** (`/pbe/`) | Proof / 证明 | 28 (3 main + 25 sub) | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | 192-bit Arb opposite-sign certification, 173,149-leaf interval certificate (`Q_s > 10⁻⁶`; Review B raised to `3/8000` outside these logs), clean-directory minimal replay, and Lean 4 identity formalization. EVI attribution is scoped to rebuilt H₂ only. |
-| **PN4** (`/pn4/`) | Proof / 证明 | 28 (7 main + 21 sub) | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | Refutation of 33 double-precision "counterexamples" via outward rounding, ≤3-component proof (1,283 leaves), cross-basis double-zero & single-zero hyperplanes, independent audit of the global certificate (`V₅`), and Lean 4 kernel check of the bound and 300 equality rays. Global certificate generation occurred in an out-of-log cloud session (`02-06`). The 4 December Windows build covered 6,584,630 leaves and 821 tree modules. The [PN4 provenance note](verification/pn4/README.md#provenance-and-scope) describes the early Open Quantum Problems results used here and the two subsequent proofs of the global minimum. |
+| **PN4** (`/pn4/`) | Proof / 证明 | 28 (7 main + 21 sub) | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | Refutation of 33 double-precision "counterexamples" via outward rounding, ≤3-component proof (1,283 leaves), cross-basis double-zero & single-zero hyperplanes, independent audit of the global certificate (`V₅`), and Lean 4 kernel check of the bound and 300 equality rays. Session `02-06` reads the certificate documentation after generation in a separate, unarchived cloud session. The 4 December Windows build covered 6,584,630 leaves and 821 tree modules. |
 | **C356** (`/c356/`) | Null-result audit / 零结果审计 | 4 (1 main + 3 sub) | [`10.5281/zenodo.25047871`](https://doi.org/10.5281/zenodo.25047871) | CPU audit confirming the C356/C2 validation-vs-test ranking flip across two non-covalent families, plus self-consistent T4/CUDA 12 trials across 12 preselected reactions: self-consistency changes none of the 12 winners relative to fixed density (strictly scoped to those 12 reactions). |
 | **RNN** (`/rnn/`) | Inconclusive / 未定论 | 17 (1 main + 16 sub) | [`10.5281/zenodo.25047984`](https://doi.org/10.5281/zenodo.25047984) | Three rounds (`N = 64/128`, extended to `T = 8,192`) finding no robust positive Lyapunov exponent near `g ≤ 1.15`, tracing seed 4's positive verdict to its initial segment, and deferring `N = 2048`. Includes blind readability review and a CRLF line-ending hash correction. |
 
