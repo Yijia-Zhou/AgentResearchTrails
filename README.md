@@ -8,9 +8,26 @@ Browse **77 redacted sessions** from four studies led by AI agents. PBE and PN4 
 
 ## What the records cover / 记录范围
 
-The archive contains 12 main sessions and 65 sub-sessions. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text. Specifically, topic selection, high-level planning, and multi-round prompt drafting were produced in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before the prompts were sent to local Codex; those cloud conversations could not be exported in full and are not archived here. No human domain experts edited prompts, proofs, or results outside the recorded workflow.
+The archive contains 12 main sessions and 65 sub-sessions. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text. According to the publisher, topic selection, high-level planning, and multi-round prompt drafting were produced in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before the prompts were sent to local Codex; those cloud conversations could not be exported in full and are not archived here, and no human domain experts edited prompts, proofs, or results outside the recorded workflow.
 
-可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。具体而言，选题、高层规划与多轮提示词系在向本地 Codex 发送指令前的几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成；因云端对话无法完整导出而未一并收录。整个过程不存在日志外的人工领域专家修改。
+可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。据发布者说明，选题、高层规划与多轮提示词系在向本地 Codex 发送指令前的几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成；因云端对话无法完整导出而未一并收录，且整个过程不存在日志外的人工领域专家修改。
+
+### Recorded Local Execution Profile / 本地录制执行配置
+
+Extracted from the 77 archived `v1.0.0` rollout logs / 提取自 77 份已归档 `v1.0.0` rollout 日志：
+
+| Field / 项目 | Recorded value / 记录值 |
+|---|---|
+| Local model / provider · 本地模型 | `gpt-6.2-astra` (`openai`), recorded on `273/273` `turn_context` entries across all 77 sessions |
+| `reasoning_effort` · 推理强度 | `ultra` (272 turns), `xhigh` (1 turn: PN4 `[02-06]`) |
+| Codex CLI | `0.171.0-alpha.13.2` (69 sessions), `0.172.0` (8 sessions: all 4 C356 + 4 PN4 incl. `[02-05]`) |
+| PBE UTC span (28 sessions) | `2026-12-01 02:34 .. 15:53 UTC` |
+| PN4 UTC span (28 sessions) | `2026-12-01 08:59 .. 2026-12-04 13:28 UTC` |
+| C356 UTC span (4 sessions) | `2026-12-01 16:18 .. 2026-12-02 07:25 UTC` |
+| RNN UTC span (17 sessions) | `2026-12-01 09:47 .. 15:35 UTC` |
+
+*Note:* Each UTC span is the calendar interval from the earliest to latest recorded event and does **not** equal active compute time or token cost. Off-log steps are excluded from these spans (cloud GPT-6.2 Astra / Gemini (Neon) prompt chats, PBE Review B, PN4 global-certificate cloud session, and the 4 December Windows Lean build).  
+*说明：* 上述 UTC 时间跨度仅为首尾记录事件的日历区间，不代表实际活跃计算时长或 Token 消耗；云端 GPT-6.2 Astra / Gemini（Neon）提示词对话、PBE 审查 B、PN4 全局证书云端生成会话及 12 月 4 日 Windows Lean 构建等日志外步骤未计入。
 
 ## Try the review workflow / 体验脱敏与复核
 
