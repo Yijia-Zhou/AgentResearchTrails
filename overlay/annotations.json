@@ -106,8 +106,8 @@
         "en": "Lean proves the fixed-s second-derivative expression identical to both checkers"
       },
       "note": {
-        "zh": "Lean 证明：对每个 r>0、s≥0（r 即 r_s），从未截断 PBE 规格沿固定 s 路径得到的径向表达式 r∂²F_c+2∂F_c（对 r 求导），同时等于审查 B 包中两个检查器（C++ 的 verify.cpp 与 C 的 check.c）的实数返回式。两个定理只依赖 Lean 的三条标准公理（propext、Classical.choice、Quot.sound）。Lean 只证明这一恒等式；闭矩形上的数值下界仍由前两轮区间证书承担（首轮 10⁻⁶，审查 B 提高到 3/8000，见 P6）。",
-        "en": "Lean proves that for every r>0, s≥0 (r is r_s), the radial expression r∂²F_c+2∂F_c (derivatives in r), obtained along the fixed-s path from the untruncated PBE specification, equals the real-number return expressions of both checkers in the review B package (verify.cpp in C++ and check.c in C). Both theorems depend only on Lean's three standard axioms (propext, Classical.choice, Quot.sound). Lean proves only this identity; the numerical lower bound on the closed rectangle still rests on the interval certificates of the first two rounds (10⁻⁶ in round 1, raised to 3/8000 by review B; see P6)."
+        "zh": "Lean 证明：对每个 r>0、s≥0（r 即 r_s），从未截断 PBE 规格沿固定 s 路径得到的径向表达式 r∂²F_c+2∂F_c（对 r 求导），同时等于审查 B 包中两个检查器（C++ 的 verify.cpp 与 C 的 check.c）的实数返回式。两个定理只依赖 Lean 的三条标准公理（propext、Classical.choice、Quot.sound）。Lean 只证明这一恒等式；闭矩形上的数值下界仍由前两轮区间证书承担（首轮 10⁻⁶，审查 B 提高到 3/8000，见节点 #06）。",
+        "en": "Lean proves that for every r>0, s≥0 (r is r_s), the radial expression r∂²F_c+2∂F_c (derivatives in r), obtained along the fixed-s path from the untruncated PBE specification, equals the real-number return expressions of both checkers in the review B package (verify.cpp in C++ and check.c in C). Both theorems depend only on Lean's three standard axioms (propext, Classical.choice, Quot.sound). Lean proves only this identity; the numerical lower bound on the closed rectangle still rests on the interval certificates of the first two rounds (10⁻⁶ in round 1, raised to 3/8000 by review B; see node #06)."
       },
       "author": "Claude (claude-opus-5-5)",
       "date": "2026-12-09",
@@ -250,8 +250,8 @@
         "en": "Round 5 leaves the problem open: the remaining range shrinks"
       },
       "note": {
-        "zh": "记 q 为 30 个测量概率中的最小值。第五轮把严格反例或额外等号的必要范围缩到 1/22000<q<821/50000，显式分区仍余约 49.79% 的外接矩形坐标体积，并留下偏移 2529339 的困难盒供续算。报告明言全体纯态的下界和全局等号分类仍未闭合。全局证书随后在一次云端会话中完成，该会话不在日志中，见 N10。",
-        "en": "Let q be the smallest of the 30 measurement probabilities. Round 5 narrowed the range required for a strict counterexample or extra equality to 1/22000<q<821/50000; about 49.79% of the bounding-rectangle coordinate volume remained in the explicit partition, and a hard box at offset 2529339 was left for continuation. The report says the lower bound over all pure states and the global equality classification are still not settled. The global certificate was then completed in a cloud session that is not in the logs; see N10."
+        "zh": "记 q 为 30 个测量概率中的最小值。第五轮把严格反例或额外等号的必要范围缩到 1/22000<q<821/50000，显式分区仍余约 49.79% 的外接矩形坐标体积，并留下偏移 2529339 的困难盒供续算。报告明言全体纯态的下界和全局等号分类仍未闭合。全局证书随后在一次云端会话中完成，该会话不在日志中，见节点 #08。",
+        "en": "Let q be the smallest of the 30 measurement probabilities. Round 5 narrowed the range required for a strict counterexample or extra equality to 1/22000<q<821/50000; about 49.79% of the bounding-rectangle coordinate volume remained in the explicit partition, and a hard box at offset 2529339 was left for continuation. The report says the lower bound over all pure states and the global equality classification are still not settled. The global certificate was then completed in a cloud session that is not in the logs; see node #08."
       },
       "author": "Claude (claude-opus-5-5)",
       "date": "2026-12-09",
@@ -266,8 +266,8 @@
         "en": "The global certificate proves the minimum is V₅: its README first appears in the logs"
       },
       "note": {
-        "zh": "据发布方说明，全局证书在一次云端会话中完成，该会话不在日志中。02-06 审计开始时读取了证书包自带的说明 README_ZH.md，这是日志里第一次出现全局结论：对五维标准六组互无偏基，所有密度矩阵满足 S≥V₅=6+5h₂((5+√5)/10)≈10.2524 bit，等号恰为 300 条纯态射线，秩至少为二的态严格更高。说明记录了两条路线：从第五轮原树的 1,052,495 个未决叶续算，得到 6,885,919 个已决叶；另写程序从完整八维闭根重建，得到 6,584,630 个终端盒，最大深度 45，未决为零。关键是一个对总熵的二阶下界：先把 30 项的一阶变化合成一个总梯度，保留各项之间的抵消，再对整盒扣除一次曲率项。说明也写明两路共享曲率引理与等号射线的局部证明，第三方审计和 Lean 形式化尚待进行（见 N8、N9）。这是读取文件的命令输出，不是智能体的陈述。",
-        "en": "According to the publisher, the global certificate was completed in a cloud session that is not in the logs. At the start of the 02-06 audit the agent read the README_ZH.md shipped in the certificate package, and this is where the global result first appears in the logs: for the six standard mutually unbiased bases in dimension five, every density matrix satisfies S≥V₅=6+5h₂((5+√5)/10)≈10.2524 bits, with equality exactly on 300 pure-state rays and every state of rank at least two strictly higher. The README records two routes: continuing from the 1,052,495 undecided leaves of the round-5 tree gave 6,885,919 decided leaves; a separately written program rebuilt the partition from the full eight-dimensional closed root and obtained 6,584,630 terminal boxes, maximum depth 45, with none undecided. The key is a second-order lower bound on the total entropy: the first-order changes of the 30 terms are first combined into one total gradient, so cancellations between terms are kept, and a single curvature term is then deducted over the whole box. The README also states that both routes share the curvature lemma and the local proof near the equality rays, and that a third-party audit and Lean formalization were still to come (see N8, N9). This is the output of a file-reading command, not a statement by the agent."
+        "zh": "据发布方说明，全局证书在一次云端会话中完成，该会话不在日志中。02-06 审计开始时读取了证书包自带的说明 README_ZH.md，这是日志里第一次出现全局结论：对五维标准六组互无偏基，所有密度矩阵满足 S≥V₅=6+5h₂((5+√5)/10)≈10.2524 bit，等号恰为 300 条纯态射线，秩至少为二的态严格更高。说明记录了两条路线：从第五轮原树的 1,052,495 个未决叶续算，得到 6,885,919 个已决叶；另写程序从完整八维闭根重建，得到 6,584,630 个终端盒，最大深度 45，未决为零。关键是一个对总熵的二阶下界：先把 30 项的一阶变化合成一个总梯度，保留各项之间的抵消，再对整盒扣除一次曲率项。说明也写明两路共享曲率引理与等号射线的局部证明，第三方审计和 Lean 形式化尚待进行（见节点 #09、#10）。这是读取文件的命令输出，不是智能体的陈述。",
+        "en": "According to the publisher, the global certificate was completed in a cloud session that is not in the logs. At the start of the 02-06 audit the agent read the README_ZH.md shipped in the certificate package, and this is where the global result first appears in the logs: for the six standard mutually unbiased bases in dimension five, every density matrix satisfies S≥V₅=6+5h₂((5+√5)/10)≈10.2524 bits, with equality exactly on 300 pure-state rays and every state of rank at least two strictly higher. The README records two routes: continuing from the 1,052,495 undecided leaves of the round-5 tree gave 6,885,919 decided leaves; a separately written program rebuilt the partition from the full eight-dimensional closed root and obtained 6,584,630 terminal boxes, maximum depth 45, with none undecided. The key is a second-order lower bound on the total entropy: the first-order changes of the 30 terms are first combined into one total gradient, so cancellations between terms are kept, and a single curvature term is then deducted over the whole box. The README also states that both routes share the curvature lemma and the local proof near the equality rays, and that a third-party audit and Lean formalization were still to come (see nodes #09 and #10). This is the output of a file-reading command, not a statement by the agent."
       },
       "author": "Claude (claude-opus-5-5)",
       "date": "2026-12-09",
@@ -282,8 +282,8 @@
         "en": "A separate session audits the global certificate: pass"
       },
       "note": {
-        "zh": "02-06 的审计对原树全部 6,584,630 个叶盒逐盒独立判定，全部通过、未决 0；N7 留下的困难盒（偏移 2529339）细分后熵差下界为 0.0041554478 bit。审计把证据等级定为“解析证明加可重放的有限整数证书”，当时尚未经 Lean 形式化（见 N9）。",
-        "en": "The 02-06 audit judged all 6,584,630 leaf boxes of the original tree independently, box by box: all passed, with 0 undecided; the hard box left by N7 (offset 2529339), once subdivided, has an entropy-gap lower bound of 0.0041554478 bits. The audit rates the evidence as an analytic proof plus a replayable finite integer certificate, not yet formalized in Lean at that point (see N9)."
+        "zh": "02-06 的审计对原树全部 6,584,630 个叶盒逐盒独立判定，全部通过、未决 0；节点 #07 留下的困难盒（偏移 2529339）细分后熵差下界为 0.0041554478 bit。审计把证据等级定为“解析证明加可重放的有限整数证书”，当时尚未经 Lean 形式化（见节点 #10）。",
+        "en": "The 02-06 audit judged all 6,584,630 leaf boxes of the original tree independently, box by box: all passed, with 0 undecided; the hard box left by node #07 (offset 2529339), once subdivided, has an entropy-gap lower bound of 0.0041554478 bits. The audit rates the evidence as an analytic proof plus a replayable finite integer certificate, not yet formalized in Lean at that point (see node #10)."
       },
       "author": "Claude (claude-opus-5-5)",
       "date": "2026-12-09",
@@ -426,8 +426,8 @@
         "en": "On a zero orbit the finite-time estimate has the opposite sign to the known value"
       },
       "note": {
-        "zh": "零轨道上的 Lyapunov 指数可由谱半径精确算出，因而能校验有限时估计。一张网络的精确值为 +0.000846，有限时 QR 估计却为 −0.000200，符号相反。智能体决定把零轨道对照延长到全部网络，并保留预先冻结的主实验判据。后来按判据回算，这一估计被标为“未决”，并没有被判成错误符号（R3）。",
-        "en": "On the zero orbit the Lyapunov exponent can be computed exactly from the spectral radius, which makes it a check on finite-time estimates. For one network the exact value is +0.000846, while the finite-time QR estimate was −0.000200, the opposite sign. The agent decided to extend the zero-orbit controls to all networks while keeping the frozen decision rule of the main experiment. Recomputing later under that rule showed the estimate had been labeled \"undecided\", not assigned the wrong sign (R3)."
+        "zh": "零轨道上的 Lyapunov 指数可由谱半径精确算出，因而能校验有限时估计。一张网络的精确值为 +0.000846，有限时 QR 估计却为 −0.000200，符号相反。智能体决定把零轨道对照延长到全部网络，并保留预先冻结的主实验判据。后来按判据回算，这一估计被标为“未决”，并没有被判成错误符号（见节点 #03）。",
+        "en": "On the zero orbit the Lyapunov exponent can be computed exactly from the spectral radius, which makes it a check on finite-time estimates. For one network the exact value is +0.000846, while the finite-time QR estimate was −0.000200, the opposite sign. The agent decided to extend the zero-orbit controls to all networks while keeping the frozen decision rule of the main experiment. Recomputing later under that rule showed the estimate had been labeled \"undecided\", not assigned the wrong sign (see node #03)."
       },
       "author": "Claude (claude-opus-5-5)",
       "date": "2026-12-09",

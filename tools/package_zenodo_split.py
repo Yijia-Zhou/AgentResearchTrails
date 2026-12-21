@@ -67,6 +67,20 @@ SUMS_NAME = "SHA256SUMS.txt"
 LOGS_DATE_TIME = (2026, 12, 6, 0, 0, 0)
 MATERIALS_DATE_TIME = (2026, 12, 9, 0, 0, 0)
 
+DEFAULT_V1_OVERLAY_DIR = Path(__file__).resolve().parent.parent / "overlay" / "v1.0.0"
+
+V1_OVERLAY_SHA256S: dict[str, str] = {
+    "annotations.json": "7719f95cfa08752c0224a60eb4816ef0f88e925a8eaa259a770662be84f932ca",
+    "translations.json": "514f40cbd7d94c8cc3a3492fbe221a10b377202225028452c69c119150e64fba",
+}
+
+PUBLISHED_V1_LOGS_SHA256S: dict[str, str] = {
+    "pbe": "6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8",
+    "pn4": "f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f",
+    "c356": "4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243",
+    "rnn": "e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269",
+}
+
 # Frozen v1.0.0 user-message translations (38 entries covering 57 occurrences).
 # Filtering overlay/translations.json to this set (alongside excluding overlay/sessions.json)
 # keeps v1.0.0 Zenodo session-log ZIPs byte-for-byte reproducible even after post-v1.0.0
@@ -246,7 +260,60 @@ def filter_hash_csv(raw_csv_bytes: bytes, case_dir_name: str) -> tuple[bytes, in
     return ("\ufeff" + out_buf.getvalue()).encode("utf-8"), len(kept)
 
 
-def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict:
+def filter_v1_annotations(v1_ann_doc: dict, index_ids: set[str]) -> bytes:
+    kept = [
+        entry for entry in v1_ann_doc.get("annotations", [])
+        if entry.get("sessionId") in index_ids
+    ]
+    out_ann = {"schemaVersion": v1_ann_doc["schemaVersion"], "annotations": kept}
+    return (json.dumps(out_ann, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def filter_v1_translations(v1_tr_doc: dict, index_ids: set[str]) -> bytes:
+    kept = []
+    for entry in v1_tr_doc.get("translations", []):
+        if entry.get("sourceSha256") not in V1_TRANSLATION_SHA256S:
+            continue
+        matched_occs = [
+            occ for occ in entry.get("occurrences", [])
+            if occ.get("sessionId") in index_ids
+        ]
+        if not matched_occs:
+            continue
+        cloned = dict(entry)
+        cloned["occurrences"] = matched_occs
+        kept.append(cloned)
+    out_tr = {"schemaVersion": v1_tr_doc["schemaVersion"], "translations": kept}
+    return (json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def load_frozen_v1_overlay(v1_overlay_dir: Path | None = None) -> tuple[dict, dict]:
+    target_dir = DEFAULT_V1_OVERLAY_DIR if v1_overlay_dir is None else Path(v1_overlay_dir)
+    if not target_dir.is_dir():
+        raise FileNotFoundError(f"Missing frozen v1.0.0 overlay directory: {target_dir}")
+    docs: dict[str, dict] = {}
+    for name, expected_sha in V1_OVERLAY_SHA256S.items():
+        file_path = target_dir / name
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Missing frozen v1.0.0 snapshot file: {file_path}")
+        raw = file_path.read_bytes()
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        if actual_sha != expected_sha:
+            raise ValueError(
+                f"Frozen v1.0.0 snapshot digest mismatch for {file_path}: "
+                f"expected {expected_sha}, got {actual_sha}"
+            )
+        docs[name] = json.loads(raw.decode("utf-8"))
+    return docs["annotations.json"], docs["translations.json"]
+
+
+def build_split_logs_package(
+    split_root: Path,
+    case: str,
+    out_dir: Path,
+    v1_overlay_dir: Path | None = None,
+    verify_published_sha256: bool = True,
+) -> dict:
     case_dir = split_root / case
     codex_home = case_dir / "codex-home"
     index_path = codex_home / "session_index.jsonl"
@@ -269,6 +336,8 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
             f"got index={len(index_ids)} rollouts={len(rollouts)}"
         )
 
+    v1_ann_doc, v1_tr_doc = load_frozen_v1_overlay(v1_overlay_dir)
+
     pkg_name = f"agentresearchtrails-{case}-logs-2026-12-06"
     zip_path = out_dir / f"{pkg_name}.zip"
     tmp_zip = out_dir / f".{pkg_name}.zip.tmp"
@@ -278,36 +347,50 @@ def build_split_logs_package(split_root: Path, case: str, out_dir: Path) -> dict
         if not path.is_file():
             continue
         rel = path.relative_to(case_dir).as_posix()
-        # Exclude overlay/sessions.json and post-v1.0.0 assistant-message translations (added after
-        # the frozen v1.0.0 Zenodo release for static viewer UX) so reproducing the v1.0.0 session-log
+        # Exclude overlay/sessions.json and post-v1.0.0 overlay updates (added after the frozen
+        # v1.0.0 Zenodo release for static viewer UX) so reproducing the v1.0.0 session-log
         # ZIPs preserves their published SHA-256 digests.
         if rel in (SUMS_NAME, "overlay/sessions.json"):
             continue
         files_to_pack.append((rel, path))
     files_to_pack.sort(key=lambda item: item[0])
 
-    sums_lines: list[str] = []
-    with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as zo:
-        for rel, src_path in files_to_pack:
-            if rel == "overlay/translations.json":
-                tr_doc = json.loads(src_path.read_text(encoding="utf-8"))
-                kept = [
-                    entry for entry in tr_doc.get("translations", [])
-                    if entry.get("sourceSha256") in V1_TRANSLATION_SHA256S
-                ]
-                out_tr = {"schemaVersion": tr_doc["schemaVersion"], "translations": kept}
-                data = (json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-            else:
-                data = src_path.read_bytes()
-            sums_lines.append(f"{hashlib.sha256(data).hexdigest()}  {rel}\n")
-            info = make_zip_info(f"{pkg_name}/{rel}", LOGS_DATE_TIME, zipfile.ZIP_DEFLATED)
-            zo.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-        sums_bytes = "".join(sorted(sums_lines, key=lambda ln: ln.split("  ", 1)[1])).encode("utf-8")
-        sums_info = make_zip_info(f"{pkg_name}/{SUMS_NAME}", LOGS_DATE_TIME, zipfile.ZIP_DEFLATED)
-        zo.writestr(sums_info, sums_bytes, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    packed_rels = {rel for rel, _ in files_to_pack}
+    for required_rel in ("overlay/annotations.json", "overlay/translations.json"):
+        if required_rel not in packed_rels:
+            raise FileNotFoundError(f"[{case}] missing required overlay file in {case_dir}: {required_rel}")
 
-    os.replace(tmp_zip, zip_path)
-    sha256_hex, md5_hex, zip_bytes = digest_file(zip_path)
+    sums_lines: list[str] = []
+    try:
+        with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as zo:
+            for rel, src_path in files_to_pack:
+                if rel == "overlay/annotations.json":
+                    data = filter_v1_annotations(v1_ann_doc, index_ids)
+                elif rel == "overlay/translations.json":
+                    data = filter_v1_translations(v1_tr_doc, index_ids)
+                else:
+                    data = src_path.read_bytes()
+                sums_lines.append(f"{hashlib.sha256(data).hexdigest()}  {rel}\n")
+                info = make_zip_info(f"{pkg_name}/{rel}", LOGS_DATE_TIME, zipfile.ZIP_DEFLATED)
+                zo.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            sums_bytes = "".join(sorted(sums_lines, key=lambda ln: ln.split("  ", 1)[1])).encode("utf-8")
+            sums_info = make_zip_info(f"{pkg_name}/{SUMS_NAME}", LOGS_DATE_TIME, zipfile.ZIP_DEFLATED)
+            zo.writestr(sums_info, sums_bytes, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+
+        sha256_hex, md5_hex, zip_bytes = digest_file(tmp_zip)
+        if verify_published_sha256:
+            expected_zip_sha = PUBLISHED_V1_LOGS_SHA256S[case]
+            if sha256_hex != expected_zip_sha:
+                raise ValueError(
+                    f"[{case}] generated v1.0.0 session-log ZIP digest mismatch: "
+                    f"expected {expected_zip_sha}, got {sha256_hex}"
+                )
+        os.replace(tmp_zip, zip_path)
+    except Exception:
+        if tmp_zip.exists():
+            tmp_zip.unlink()
+        raise
+
     sidecar = write_sha256_sidecar(zip_path, sha256_hex)
     return {
         "kind": "logs",
@@ -599,6 +682,17 @@ def parse_args() -> argparse.Namespace:
         help="Comma-separated case subset to build (default: pbe,pn4,c356,rnn).",
     )
     parser.add_argument(
+        "--v1-overlay",
+        type=Path,
+        default=None,
+        help="Path to frozen v1.0.0 overlay directory (defaults to <repo>/overlay/v1.0.0; required and SHA-256 checked).",
+    )
+    parser.add_argument(
+        "--no-verify-v1-sha256",
+        action="store_true",
+        help="Skip verifying generated session-log ZIPs against published v1.0.0 SHA-256 digests (for synthetic/non-v1 testing).",
+    )
+    parser.add_argument(
         "--manifest-out",
         type=Path,
         help="Optional path to write a JSON summary of generated archives and digests.",
@@ -618,8 +712,15 @@ def main() -> int:
 
     if args.split_logs_root:
         split_root = args.split_logs_root.resolve()
+        v1_overlay_dir = args.v1_overlay.resolve() if args.v1_overlay is not None else DEFAULT_V1_OVERLAY_DIR
         for case in selected_cases:
-            res = build_split_logs_package(split_root, case, out_dir)
+            res = build_split_logs_package(
+                split_root,
+                case,
+                out_dir,
+                v1_overlay_dir=v1_overlay_dir,
+                verify_published_sha256=not args.no_verify_v1_sha256,
+            )
             results.append(res)
             print(
                 f"[logs:{case}] {Path(res['zip_path']).name} | "

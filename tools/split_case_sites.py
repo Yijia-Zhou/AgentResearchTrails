@@ -275,22 +275,22 @@ def main() -> int:
             shutil.copyfile(src_file, dst_file)
             assert sha256_file(src_file) == sha256_file(dst_file), f"Hash mismatch copying {rel}"
 
-        # Overlay JSONs
+        # Pin generated JSON to LF so the split inputs and v1.0.0 ZIPs remain portable.
         out_ann = {"schemaVersion": ann_doc["schemaVersion"], "annotations": case_annotations[cname]}
         out_tr = {"schemaVersion": tr_doc["schemaVersion"], "translations": case_translations[cname]}
         (c_overlay / "annotations.json").write_text(
-            json.dumps(out_ann, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            json.dumps(out_ann, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
         (c_overlay / "translations.json").write_text(
-            json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            json.dumps(out_tr, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
         if sessions_doc is not None:
             out_titles = {"schemaVersion": sessions_doc["schemaVersion"], "sessions": case_session_titles[cname]}
             (c_overlay / "sessions.json").write_text(
-                json.dumps(out_titles, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+                json.dumps(out_titles, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
             )
         (c_dir / "cases.json").write_text(
-            json.dumps(case_groups[cname], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            json.dumps(case_groups[cname], indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
 
         # Cross-verify written files belong strictly to this case

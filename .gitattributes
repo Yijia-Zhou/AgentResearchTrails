@@ -1,0 +1,2 @@
+# Keep frozen Zenodo input bytes identical across Git checkout settings.
+overlay/v1.0.0/*.json text eol=lf
