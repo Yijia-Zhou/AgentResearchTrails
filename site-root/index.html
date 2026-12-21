@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentResearchTrails — 完整 AI 研究会话轨迹档案 / Full AI Research Session Trails</title>
-  <meta name="description" content="Four AI-driven research trails (two proofs: PBE, PN4; one null-result audit: C356; one inconclusive study: RNN) published with complete, readable session logs via session-analyzer.">
+  <title>AgentResearchTrails — AI 研究会话档案 / AI Research Session Archive</title>
+  <meta name="description" content="Explore 77 redacted sessions from four AI-led studies. Follow failed attempts, corrections and checks, and see which steps took place outside the archive.">
   <link rel="canonical" href="https://agentresearchtrails.org/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -585,17 +585,6 @@
       text-decoration: none;
     }
 
-    .pending-tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 0.44rem 0.72rem;
-    }
-
     /* Case right column: curated milestones */
     .case-right {
       border-left: 1px solid var(--line);
@@ -1029,6 +1018,48 @@
         padding: 1.1rem 1.05rem;
       }
     }
+
+    .panel-span {
+      grid-column: 1 / -1;
+    }
+
+    .profile-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.4rem;
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .profile-table th,
+    .profile-table td {
+      text-align: left;
+      padding: 0.48rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .profile-table th {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .profile-table tr:last-child th,
+    .profile-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .profile-note {
+      margin: 0.65rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -1046,8 +1077,8 @@
             <h1 class="brand-title">AgentResearchTrails</h1>
           </div>
           <p class="brand-sub bi-stack">
-            <span data-lang="zh-CN">四项 AI 代理研究完整过程记录与可检索档案（2 证明 · 1 零结果审计 · 1 未定论）</span>
-            <span data-lang="en">Complete, searchable session trails of four AI-driven studies (2 proofs · 1 null-result audit · 1 inconclusive)</span>
+            <span data-lang="zh-CN">四项 AI 代理研究 · 77 个可检索的脱敏会话</span>
+            <span data-lang="en">Four AI-led studies · 77 searchable, redacted sessions</span>
           </p>
         </div>
       </div>
@@ -1055,8 +1086,8 @@
       <div class="topbar-actions">
         <nav class="nav-links" aria-label="Page sections">
           <a href="#why-full-trails" class="bi-inline">
-            <span data-lang="zh-CN">缘起</span>
-            <span data-lang="en">Motivation</span>
+            <span data-lang="zh-CN">档案范围</span>
+            <span data-lang="en">Scope</span>
           </a>
           <a href="#cases" class="bi-inline">
             <span data-lang="zh-CN">四个案例</span>
@@ -1082,55 +1113,57 @@
   </header>
 
   <main class="container">
-    <!-- Section 1: Opening Motivation / Why Full Trails? -->
+    <!-- Archive scope. Keep the existing section link. -->
     <section id="why-full-trails" class="opening-card" aria-labelledby="opening-heading">
       <div class="section-kicker bi-inline">
-        <span data-lang="zh-CN">缘起与目的</span>
-        <span data-lang="en">Why Full Trails?</span>
+        <span data-lang="zh-CN">关于档案</span>
+        <span data-lang="en">About the archive</span>
       </div>
       <h2 id="opening-heading" class="opening-title bi-stack">
-        <span data-lang="zh-CN">不仅公开最终证明与材料，更公开 AI 走向结论的完整过程</span>
-        <span data-lang="en">Publishing not only final proofs and artifacts, but the full reasoning trails behind them</span>
+        <span data-lang="zh-CN">从最初的尝试到后来的修正</span>
+        <span data-lang="en">Follow the attempts, setbacks and corrections</span>
       </h2>
 
       <div class="opening-prose">
         <div data-lang="zh-CN">
-          <p>随着 AI 解决数学与科学问题的能力迅速提升，学术界在关注结果的同时，也面临一个现实透明度缺口：绝大多数基于 AI 的成果在发布时只公布最终证明、代码或证书，却隐去了模型实际走过的探索路线与试错过程；而面对 AI 产出的成果，同行也难以像与人类研究者那样通过邮件往来或学术会议现场追问思路细节。</p>
-          <p>本站点收录的四项研究均由 AI 代理主导完成，发布者本人并非相关细分领域专家，无法独立完成这些推导。因此，我们决定将全部过程记录作为一次公开实验，借助开源会话浏览与导出工具 <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> 呈现高可读性的完整过程档案——包括 <strong>2 个证明（PBE、PN4）、1 个零结果审计（C356）与 1 个未定论（RNN）</strong>——检验过程透明化能否成为回应上述挑战的可行路径。</p>
+          <p><a href="#case-pn4">PN4 的熵下界猜想</a>一度出现了 33 个疑似反例。用向外舍入的区间运算重新核算后，33 个都被排除了。沿着会话记录，你可以看到这次误判如何发生，后续检验又如何纠正它。</p>
+          <p>四项研究均由 AI 代理主导，发布者并非这些细分领域的专家。本站收录 12 个主会话和 65 个子会话，均已脱敏。<strong>两处重要缺口</strong>值得留意。档案未收录 PBE 的独立审查 B 和 PN4 生成全局证书的云端会话，但记录了后续会话如何使用这些材料。</p>
+          <p><a href="https://github.com/Yijia-Zhou/AgentResearchTrails" target="_blank" rel="noopener">项目仓库</a> · <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/PROOF.md" target="_blank" rel="noopener">PN4 证明导读</a> · <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/release-prep/README.zh-CN.md" target="_blank" rel="noopener">ReleasePrep 脱敏练习（虚构示例）</a></p>
         </div>
 
         <div data-lang="en">
-          <p>As AI systems solve increasingly intricate mathematical and scientific problems, public releases still face a transparency gap: most share only final proofs, code, or certificates while omitting the routes explored and mistakes made along the way. Unlike with human authors, readers cannot simply email an AI system or question its reasoning in person at a conference.</p>
-          <p>The four studies collected here were carried out primarily by AI agents rather than derived by hand by the publisher. To test whether transparent process records can help close this gap, we publish their complete logs rendered through <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a>—covering <strong>two proofs (PBE, PN4), one null-result audit (C356), and one inconclusive study (RNN)</strong>—as an open working example.</p>
+          <p>Double-precision calculations turned up 33 apparent counterexamples to the <a href="#case-pn4">PN4 entropy bound</a>. All 33 disappeared when the agents repeated the checks with outward rounding. Follow the session records to see what went wrong and how they caught it.</p>
+          <p>AI agents led all four studies. The publisher is not a specialist in these fields. The archive contains 12 main sessions and 65 sub-sessions, redacted for privacy. <strong>Two important gaps</strong> are PBE Review B and the cloud session that generated the PN4 global certificate. Later sessions read the resulting documents.</p>
+          <p><a href="https://github.com/Yijia-Zhou/AgentResearchTrails" target="_blank" rel="noopener">Project repository</a> · <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/PROOF.md" target="_blank" rel="noopener">PN4 proof guide</a> · <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/tree/main/release-prep" target="_blank" rel="noopener">Try ReleasePrep on fictional records</a></p>
         </div>
       </div>
 
       <div class="pillars-grid">
         <article class="pillar-card">
-          <div class="pillar-num">01 / COMPLETE TRAILS</div>
+          <div class="pillar-num">01 / RECORDS</div>
           <h3 class="pillar-title bi-stack">
-            <span data-lang="zh-CN">完整轨迹还原探索路径与试错过程</span>
-            <span data-lang="en">Complete trails of exploration and trial-and-error</span>
+            <span data-lang="zh-CN">记录能说明什么</span>
+            <span data-lang="en">What the records show</span>
           </h3>
           <p class="pillar-body" data-lang="zh-CN">
-            保留主会话与全部关联子会话中的全部消息（messages）、工具调用（tool calls）与思维链摘要（reasoning summaries），并如实保留推翻假设的死胡同、撤回更正、交付包盲审及跨会话独立审计，不作美化节选。
+            消息与工具调用记录了尝试、撤回和复核。标为 <code>reasoning</code> 的事件可能只有元数据，有正文时才能引用摘要。<code>user</code> 表示提交消息的角色，单凭这一标签无法判断文本由谁起草。据发布者说明，选题、规划与多轮提示词系在指令发给本地 Codex 前几分钟至几小时内，由云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成（因无法完整导出而未收录），不存在日志外人工专家修改。
           </p>
           <p class="pillar-body" data-lang="en">
-            Every main session and sub-session retains its messages, tool calls, and reasoning summaries in original sequence—including discarded hypotheses, dead ends, retractions, blind readability checks, and independent cross-session audits, without selective highlight editing.
+            Messages and tool calls document attempts, retractions and checks. A <code>reasoning</code> event may contain only metadata. Quote a summary only when text is present. A <code>user</code> label alone cannot tell you who drafted a prompt. According to the publisher, topic selection, planning and multi-round prompts were drafted in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before being sent to local Codex (omitted because those cloud chats could not be exported in full), with no off-log edits by human domain experts.
           </p>
         </article>
 
         <article class="pillar-card">
           <div class="pillar-num">02 / READER-AGENT Q&amp;A</div>
           <h3 class="pillar-title bi-stack">
-            <span data-lang="zh-CN">提供检索工具，支持读者用自己的 Agent 按需答疑</span>
-            <span data-lang="en">Search and agent-readable logs for on-demand scholarly Q&amp;A</span>
+            <span data-lang="zh-CN">如何核对一次关键转折</span>
+            <span data-lang="en">How to check a turning point</span>
           </h3>
           <p class="pillar-body" data-lang="zh-CN">
-            每个子站同时提供人类查看器（关键词检索、人工转折点索引、时间线/Protocol/Raw 三层切换与 <code>#ref=…</code> 永久链接）和面向 AI 的纯文本分块接口（<code>llms.txt</code> 与 <code>agents/</code>）。任何读者都能让自己的 Agent 顺着索引快速定位某一步推理或疑问并核查原始证据，近似达成“针对思路提问与学术交流”的目的。
+            从案例导览节点进入会话，用 Main、Protocol 和 Raw 对照消息与工具记录。复制 <code>#ref=…</code> 链接即可引用事件。也可以让自己的 AI 助手从 <code>llms.txt</code> 开始查阅 Markdown 文本块。
           </p>
           <p class="pillar-body" data-lang="en">
-            Each case sub-site pairs a human viewer (search, curated turning-point index, Main/Protocol/Raw layers, and <code>#ref=…</code> permalinks) with machine-readable Markdown blocks (<code>llms.txt</code> and <code>agents/</code>). Any reader can point their own AI agent at a specific question to trace exact lines of evidence and approximate interactive technical Q&amp;A.
+            Open a trail node and compare the Main, Protocol and Raw views. Copy the <code>#ref=…</code> link to cite the event. To read the Markdown blocks with an AI assistant, start with <code>llms.txt</code>.
           </p>
         </article>
       </div>
@@ -1218,10 +1251,10 @@
               </a>
               <a class="btn-secondary" href="./pbe/llms.txt"><code>pbe/llms.txt</code></a>
               <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25047151" target="_blank" rel="noopener">Zenodo DOI</a>
-              <span class="pending-tag">
-                <span data-lang="zh-CN">预印本待补充</span>
-                <span data-lang="en">Preprint pending</span>
-              </span>
+              <a class="btn-secondary bi-inline" href="https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pbe" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">Lean 恒等式</span>
+                <span data-lang="en">Lean identities</span>
+              </a>
             </div>
           </div>
 
@@ -1409,8 +1442,8 @@
             </details>
             <div class="milestones-foot">
               <a class="milestones-viewer-link bi-inline" href="./pbe/">
-                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
-                <span data-lang="en">Browse guided nodes in full viewer →</span>
+                <span data-lang="zh-CN">在查看器中按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in the viewer →</span>
               </a>
             </div>
           </div>
@@ -1437,17 +1470,17 @@
               <span class="tech-tag">Lean 4</span>
             </div>
             <p class="case-summary" data-lang="zh-CN">
-              由双精度假“反例”纠偏起步，先完成至多三分量子族闭域证明（1,283 叶、未决 0）并经独立会话复核；随后依次攻克跨基双零子空间与单零超平面，将问题收束至八实维全正区域；第五轮缩小剩余范围后，最终全局证书在独立审计后，由 Lean 4 内核核验全局最小值 V₅ 与 300 条等号射线的分类。
+              对题目指定的六组五维互无偏基，六个测量分布的香农熵之和的最小值约为 10.2524481255 比特。恰有 300 条纯态射线达到该值。GPT-6.2 Astra 和 Codex 承担了主要的数学推导、计算和 Lean 形式化工作。
             </p>
             <p class="case-summary" data-lang="en">
-              Starting by refuting 33 double-precision "counterexamples" with outward rounding, the trail proves the ≤3-component subfamily (1,283 leaves, 0 undecided) with separate-session verification, settles cross-basis double-zero and single-zero hyperplanes, narrows the all-positive region, and culminates in an independently audited global certificate whose minimum V₅ and 300 equality rays are checked by the Lean 4 kernel.
+              For the six specified mutually unbiased bases in dimension five, the minimum sum of Shannon entropies is approximately 10.2524481255 bits. Exactly 300 pure-state rays attain it. GPT-6.2 Astra and Codex led the mathematical reasoning, computation and Lean development.
             </p>
             <div class="case-boundary">
               <div data-lang="zh-CN">
-                <strong>结论边界与记录说明：</strong>全局证书压缩包在一次不在本日志中的云端会话完成（会话 02-06 开头读取其自带说明以接续叙事）；独立审计与 Lean 内核核验过程均完整记录在日志内。同期独立研究说明：2026-12-07 题面站点（<a href="https://openquantumproblems.com/np/PN4" target="_blank" rel="noopener">openquantumproblems.com/np/PN4</a>）另发布了一份未形式化的 915,358,860 盒整数分支定界注记；本存档研究始于 2026-12-01，并于 2026-12-04 独立完成基于 6,584,630 盒与 821 个模块的 Lean 4 内核形式化证明。
+                <strong>记录范围与来源：</strong>会话 02-06 读取了全局证书的说明。档案收录了后续审计与 Lean 内核核验，缺少生成证书的云端会话。前期探索使用了 Open Quantum Problems 研究笔记（2026 年 11 月 27 日版）中的五维结果。该研究由 Jean-Philippe Bruneton 主导。最终 Lean 证明未将这些结果作为前提。双方使用不同的证书。我们不主张发表优先权。<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/README.md#provenance-and-scope" target="_blank" rel="noopener">查看来源与时间线</a>
               </div>
               <div data-lang="en">
-                <strong>Scope &amp; log boundary:</strong> The global certificate archive was built in an out-of-log cloud session (its README explaining continuation and full-tree reconstruction is read at the start of 02-06); the subsequent audit and Lean kernel check are fully in-log. Concurrent independent work: on 2026-12-07, the problem site (<a href="https://openquantumproblems.com/np/PN4" target="_blank" rel="noopener">openquantumproblems.com/np/PN4</a>) posted an unformalized 915,358,860-box integer branch-and-bound note; this archived study started on 2026-12-01 and independently completed its 6,584,630-box, 821-module Lean 4 kernel formalization on 2026-12-04.
+                <strong>Coverage and credit:</strong> Session 02-06 reads the certificate README. The archive includes the later audit and Lean kernel checks. The cloud session that generated the certificate is missing. Early work drew on the dimension-five results in the 27 November 2026 Open Quantum Problems note from the project led by Jean-Philippe Bruneton. The final Lean proof does not assume those results. The two investigations used separate certificates. We make no publication-priority claim. <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/README.md#provenance-and-scope" target="_blank" rel="noopener">Sources and dates</a>
               </div>
             </div>
             <div class="case-actions">
@@ -1458,10 +1491,26 @@
               </a>
               <a class="btn-secondary" href="./pn4/llms.txt"><code>pn4/llms.txt</code></a>
               <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25047013" target="_blank" rel="noopener">Zenodo DOI</a>
-              <span class="pending-tag">
-                <span data-lang="zh-CN">预印本待补充</span>
-                <span data-lang="en">Preprint pending</span>
-              </span>
+              <a class="btn-secondary bi-inline" href="https://openquantumproblems.com/np/PN4" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">原题</span>
+                <span data-lang="en">Problem</span>
+              </a>
+              <a class="btn-secondary bi-inline" href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/PROOF.md" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">证明导读</span>
+                <span data-lang="en">Proof guide</span>
+              </a>
+              <a class="btn-secondary bi-inline" href="https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pn4" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">Lean 源码</span>
+                <span data-lang="en">Lean source</span>
+              </a>
+              <a class="btn-secondary bi-inline" href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/REPRODUCE.md" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">复核步骤</span>
+                <span data-lang="en">Reproduce</span>
+              </a>
+              <a class="btn-secondary bi-inline" href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/ERRATA.md" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">存档勘误</span>
+                <span data-lang="en">Errata</span>
+              </a>
             </div>
           </div>
 
@@ -1663,8 +1712,8 @@
             </details>
             <div class="milestones-foot">
               <a class="milestones-viewer-link bi-inline" href="./pn4/">
-                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
-                <span data-lang="en">Browse guided nodes in full viewer →</span>
+                <span data-lang="zh-CN">在查看器中按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in the viewer →</span>
               </a>
             </div>
           </div>
@@ -1712,10 +1761,6 @@
               </a>
               <a class="btn-secondary" href="./c356/llms.txt"><code>c356/llms.txt</code></a>
               <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25047871" target="_blank" rel="noopener">Zenodo DOI</a>
-              <span class="pending-tag">
-                <span data-lang="zh-CN">预印本待补充</span>
-                <span data-lang="en">Preprint pending</span>
-              </span>
             </div>
           </div>
 
@@ -1875,8 +1920,8 @@
             </details>
             <div class="milestones-foot">
               <a class="milestones-viewer-link bi-inline" href="./c356/">
-                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
-                <span data-lang="en">Browse guided nodes in full viewer →</span>
+                <span data-lang="zh-CN">在查看器中按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in the viewer →</span>
               </a>
             </div>
           </div>
@@ -1924,10 +1969,6 @@
               </a>
               <a class="btn-secondary" href="./rnn/llms.txt"><code>rnn/llms.txt</code></a>
               <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25047984" target="_blank" rel="noopener">Zenodo DOI</a>
-              <span class="pending-tag">
-                <span data-lang="zh-CN">预印本待补充</span>
-                <span data-lang="en">Preprint pending</span>
-              </span>
             </div>
           </div>
 
@@ -2101,8 +2142,8 @@
             </details>
             <div class="milestones-foot">
               <a class="milestones-viewer-link bi-inline" href="./rnn/">
-                <span data-lang="zh-CN">在完整浏览站按节点导览 →</span>
-                <span data-lang="en">Browse guided nodes in full viewer →</span>
+                <span data-lang="zh-CN">在查看器中按节点导览 →</span>
+                <span data-lang="en">Browse guided nodes in the viewer →</span>
               </a>
             </div>
           </div>
@@ -2132,16 +2173,16 @@
             <span data-lang="en">For Human Readers: Layered Views, Search &amp; Curated Notes</span>
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
-            <li><strong>主时间线 / Protocol / Raw 三层对照：</strong>在主时间线浏览对话与工具调用；切换到 Protocol 或 Raw 可直接核对未裁剪的底层通信与原始记录（共 61,572 条）。</li>
-            <li><strong>34 条人工审阅注释、77 条英文标题与 469 条消息译文（520 处）：</strong>可在“轨迹节点”标签页按“转折点 / 验证 / 无效尝试 / 撤回”筛选并逐步导览关键事件；英文界面提供 77 个英文会话标题。展开中文用户消息或 AI 回复后，英文译文默认显示在原文上方，可单独折叠。在收起的事件卡片底部也可直接打开译文。译文标有机器翻译来源，工具输出保留原文。内容以原始记录为准。</li>
+            <li><strong>三层视图：</strong>用 Main 浏览消息与工具调用，切换到 Protocol 或 Raw 查看对应的公开记录。四个案例合计 61,572 条底层记录，均来自脱敏后的档案。</li>
+            <li><strong>34 条人工审阅注释、77 条英文标题与 469 条消息译文（520 处）：</strong>可在“轨迹节点”标签页按“转折点 / 验证 / 无效尝试 / 撤回”筛选并逐步导览关键事件；英文界面提供 77 个英文会话标题。展开中文用户消息或 AI 回复后，英文译文默认显示在原文上方，可单独折叠。在收起的事件卡片底部也可直接打开译文。译文标有机器翻译来源，工具输出沿用脱敏版文本。请以公开日志为准。</li>
             <li><strong>可引用永久链接：</strong>任一条消息或工具事件均可生成 <code>https://agentresearchtrails.org/&lt;案例&gt;/#ref=…</code> 永久链接，供预印本或讨论直接引用。</li>
-            <li><strong>单站检索范围说明：</strong>四个子站相互独立，全项目搜索仅在当前所选案例内生效；跨案例检索请使用下方的根目录 <code>llms.txt</code> 入口或下载完整日志包。</li>
+            <li><strong>单站检索范围说明：</strong>四个子站相互独立，全项目搜索仅在当前所选案例内生效；跨案例检索请使用下方的根目录 <code>llms.txt</code> 入口或下载公开日志总包。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
-            <li><strong>Main / Protocol / Raw layers:</strong> Browse readable turns and tool calls on the main timeline, or switch to Protocol and Raw layers to inspect all 61,572 underlying records verbatim.</li>
-            <li><strong>34 curated annotations, 77 English titles &amp; 469 translations (520 occurrences):</strong> Use the Trail nodes tab and guided stepper to filter curated nodes by kind (turning point, verification, dead end, retraction). All 77 sessions have English titles. In English mode, expand a Chinese user message or assistant reply to see its translation above the original. You can collapse the translation separately or open it at the bottom of a collapsed event. Each translation identifies its source. Tool output is unchanged. The original record is authoritative.</li>
+            <li><strong>Main / Protocol / Raw:</strong> Browse messages and tool calls in Main. Open Protocol or Raw to inspect the corresponding records. The four viewers draw on 61,572 records from the redacted archive.</li>
+            <li><strong>34 curated annotations, 77 English titles &amp; 469 translations (520 occurrences):</strong> Use the Trail nodes tab and guided stepper to filter curated nodes by kind (turning point, verification, dead end, retraction). All 77 sessions have English titles. In English mode, expand a Chinese user message or assistant reply to see its translation above the original. You can collapse the translation separately or open it at the bottom of a collapsed event. Each translation identifies its source. Compare translations with the redacted source records. Tool output is shown as archived.</li>
             <li><strong>Stable permalinks:</strong> Any event supports <code>https://agentresearchtrails.org/&lt;case&gt;/#ref=…</code> deep links for direct citation in preprints and reviews.</li>
-            <li><strong>Per-case search scope:</strong> Each sub-site is exported independently, so project-wide search operates within that single case; use the root <code>llms.txt</code> or full archive for cross-case queries.</li>
+            <li><strong>Per-case search scope:</strong> Each sub-site is exported independently, so project-wide search operates within that single case; use the root <code>llms.txt</code> or the public log bundle for cross-case queries.</li>
           </ul>
         </article>
 
@@ -2152,11 +2193,11 @@
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
             <li><strong>总索引入口：</strong><a href="./llms.txt"><code>/llms.txt</code></a> 汇总四站入口；每个子站的 <code>/&lt;case&gt;/llms.txt</code> 附有转折点索引、静态锚点与 <code>agents/index.json</code> 分块地图。</li>
-            <li><strong>分块 Markdown 与原文保真：</strong>全部会话拆为约 200 KB 的静态 <code>.md</code> 块，无须执行 JavaScript 即可逐块读取全部 message、工具调用与思维链摘要，并附带英文会话标题、人工注释与用户/AI 消息译文小节。</li>
+            <li><strong>Markdown 文本块：</strong>约 200 KB 的 <code>.md</code> 文件可直接阅读。子站索引只列转折点。核对验证、无效尝试与撤回时，请同时查阅查看器中的导览节点。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
             <li><strong>Root &amp; case indexes:</strong> <a href="./llms.txt"><code>/llms.txt</code></a> links to each case's <code>/&lt;case&gt;/llms.txt</code>, turning-point table, and <code>agents/index.json</code> block manifest.</li>
-            <li><strong>Static Markdown blocks:</strong> Sessions are chunked into ~200 KB plain-text <code>.md</code> files so any agent can read messages, tool calls, reasoning summaries, English session titles, annotations, and user/assistant translations without running JavaScript.</li>
+            <li><strong>Markdown blocks:</strong> Read the roughly 200 KB <code>.md</code> files without JavaScript. The case index lists turning points. Use the viewer to find verification, dead-end and retraction notes as well.</li>
           </ul>
 
           <div class="prompt-box">
@@ -2170,8 +2211,8 @@
                 <span data-lang="en">Copy</span>
               </button>
             </div>
-            <pre class="prompt-pre" id="samplePromptPre" data-lang="zh-CN">请先读取 https://agentresearchtrails.org/llms.txt 与 https://agentresearchtrails.org/pn4/llms.txt，找到涉及“三分量子族”和“33 个双精度反例”的会话块，核对它在日志里是如何被推翻的，并给出对应的 #ref= 永久链接。</pre>
-            <pre class="prompt-pre" id="samplePromptPreEn" data-lang="en">Read https://agentresearchtrails.org/llms.txt and https://agentresearchtrails.org/pn4/llms.txt, locate the session blocks covering the 3-component subfamily and the 33 double-precision counterexamples, verify how outward rounding resolved them, and cite the matching #ref= permalinks.</pre>
+            <pre class="prompt-pre" id="samplePromptPre" data-lang="zh-CN">请读取 https://agentresearchtrails.org/pn4/llms.txt，在“转折点”中找到“至多三个非零分量”的条目，打开对应的 Markdown 事件。该证明涵盖哪些纯态？能否仅凭这一步推出全局下界？请区分发布方注释与会话正文，附上该条目的查看器 #ref= 链接。如果无法读取事件，请说明限制。</pre>
+            <pre class="prompt-pre" id="samplePromptPreEn" data-lang="en">Read https://agentresearchtrails.org/pn4/llms.txt and find “States with at most three non-zero components” under Turning points. Open the linked Markdown event. Which pure states does this proof cover? Does this step alone establish the global bound? Distinguish the publisher’s note from the session text and cite the Viewer #ref= link. Say if you cannot access the event.</pre>
           </div>
         </article>
       </div>
@@ -2186,7 +2227,7 @@
             <span data-lang="en">Archives, Checksums &amp; Transparency Notes</span>
           </div>
           <h2 id="archives-heading" class="section-title bi-inline">
-            <span data-lang="zh-CN">完整离线包与脱敏范围说明</span>
+            <span data-lang="zh-CN">离线包与脱敏范围说明</span>
             <span data-lang="en">Offline Bundles, Digests &amp; Sanitization Scope</span>
           </h2>
         </div>
@@ -2195,7 +2236,7 @@
       <div class="two-col-grid">
         <article class="panel-card">
           <h3 class="panel-title bi-stack">
-            <span data-lang="zh-CN">完整存档包（Zenodo 社区与分案 DOI 已发布 · GitHub Release v1.0.0 镜像）</span>
+            <span data-lang="zh-CN">公开存档包（Zenodo 社区与分案 DOI 已发布 · GitHub Release v1.0.0 镜像）</span>
             <span data-lang="en">Archival Packages (Zenodo Community &amp; Per-Case DOIs Live · GitHub Release v1.0.0 Mirror)</span>
           </h3>
 
@@ -2272,10 +2313,6 @@
                 <span data-lang="zh-CN">Zenodo 社区分案 DOI</span>
                 <span data-lang="en">Zenodo Community DOIs</span>
               </a>
-              <span class="pending-tag">
-                <span data-lang="zh-CN">四篇案例预印本：待填入</span>
-                <span data-lang="en">4 Case Preprints: Pending</span>
-              </span>
             </div>
           </div>
         </article>
@@ -2286,17 +2323,48 @@
             <span data-lang="en">Sanitization, Out-of-Log Steps &amp; Licensing</span>
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
-            <li><strong>脱敏原则：</strong>在保留研究推导、命令错误、文件变更与结果截图的前提下，替换账户凭据、非公开链接、本机路径与全局配置；所有替换均附有位置、规则与原文 SHA-256 报告。</li>
-            <li><strong>日志外环节不隐瞒：</strong>如 PBE 独立审查 B（3/8000 下界）、PN4 全局证书在云端会话的生成过程等未落入本地日志的环节，均在案例节点中明确标注说明。</li>
+            <li><strong>脱敏范围：</strong>公开版以占位符替换了账户凭据、非公开链接、本机路径及个人配置。可在材料包中查看脱敏说明与哈希对照。</li>
+            <li><strong>脱敏练习：</strong><a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/release-prep/README.zh-CN.md" target="_blank" rel="noopener">ReleasePrep</a> 仅使用配套虚构样例。四项历史档案另行制作。通过练习不能证明真实日志可安全发布。</li>
+            <li><strong>如何核对记录缺口：</strong>可在 PBE 的 01-03 和 PN4 的 02-06 中查看引用相关材料的上下文。</li>
             <li><strong>浏览工具与文本面：</strong>本站点由 <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> 静态导出生成，不依赖后端服务；注释、用户与 AI 消息译文及英文会话标题作为发布方附加层与原始记录明确分离。</li>
             <li><strong>开放许可署名：</strong>公开记录中包含的 <code>openquantumproblems.com</code> 题目页、研究笔记与 PDF 片段（<em>Open Problems in Quantum Mechanics for AI Agents</em>, J.-P. Bruneton and contributors, <a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>）按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
-            <li><strong>Sanitization policy:</strong> Credentials, private URLs, local paths, and personal host configurations are replaced with explicit placeholders while keeping reasoning, command failures, edits, and research plots intact, accompanied by a per-edit SHA-256 report.</li>
-            <li><strong>Out-of-log transparency:</strong> Steps completed outside local session logs—such as PBE Review B (3/8000) and the cloud generation of the PN4 global certificate—are explicitly documented in the case boundaries and annotations.</li>
+            <li><strong>Redactions:</strong> The public archive uses placeholders for credentials, private links, local paths and personal settings. The materials package includes redaction notes and a hash mapping.</li>
+            <li><strong>Try the workflow:</strong> <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/tree/main/release-prep" target="_blank" rel="noopener">ReleasePrep</a> uses only its fictional example. The four archives were prepared separately. Passing the exercise cannot establish that real logs are safe to share.</li>
+            <li><strong>Evidence after a gap:</strong> See PBE 01-03 for the Review B note and PN4 02-06 for the global certificate README.</li>
             <li><strong>Viewer &amp; agent surface:</strong> Exported statically with <a href="https://github.com/Yijia-Zhou/session-analyzer" target="_blank" rel="noopener">session-analyzer</a> (no server runtime required); publisher annotations, user/assistant message translations, and English session titles are strictly separated from raw records.</li>
             <li><strong>Open-content attribution:</strong> Problem statements, notes, and PDF excerpts from <em>Open Problems in Quantum Mechanics for AI Agents</em> by J.-P. Bruneton and contributors (<a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>) are included under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
           </ul>
+        </article>
+
+        <article class="panel-card panel-span">
+          <h3 class="panel-title bi-stack">
+            <span data-lang="zh-CN">本地录制执行配置（提取自 77 份 v1.0.0 日志）</span>
+            <span data-lang="en">Recorded Local Execution Profile (77 v1.0.0 Logs)</span>
+          </h3>
+          <div class="profile-table-wrap">
+            <table class="profile-table" data-lang="zh-CN">
+              <tbody>
+                <tr><th>本地研究模型</th><td><code>gpt-6.2-astra</code>（<code>openai</code>）</td></tr>
+                <tr><th>模型记录覆盖</th><td>全部 77 个会话共 <code>273/273</code> 个 <code>turn_context</code></td></tr>
+                <tr><th>推理强度</th><td><code>ultra</code> 272 次，<code>xhigh</code> 1 次（PN4 <code>[02-06]</code>）</td></tr>
+                <tr><th>Codex CLI</th><td><code>0.171.0-alpha.13.2</code>（69 会话），<code>0.172.0</code>（8 会话：全部 4 个 C356 + 4 个 PN4 含 <code>[02-05]</code>）</td></tr>
+                <tr><th>各案例 UTC 时间跨度</th><td>PBE（28）<code>2026-12-01 02:34 .. 15:53 UTC</code> · PN4（28）<code>2026-12-01 08:59 .. 2026-12-04 13:28 UTC</code> · C356（4）<code>2026-12-01 16:18 .. 2026-12-02 07:25 UTC</code> · RNN（17）<code>2026-12-01 09:47 .. 15:35 UTC</code></td></tr>
+              </tbody>
+            </table>
+            <table class="profile-table" data-lang="en">
+              <tbody>
+                <tr><th>Local model</th><td><code>gpt-6.2-astra</code> (<code>openai</code>)</td></tr>
+                <tr><th>Model records</th><td><code>273/273</code> <code>turn_context</code> entries across all 77 sessions</td></tr>
+                <tr><th>Reasoning effort</th><td><code>ultra</code> (272 turns), <code>xhigh</code> (1 turn: PN4 <code>[02-06]</code>)</td></tr>
+                <tr><th>Codex CLI</th><td><code>0.171.0-alpha.13.2</code> (69 sessions), <code>0.172.0</code> (8 sessions: all 4 C356 + 4 PN4 incl. <code>[02-05]</code>)</td></tr>
+                <tr><th>UTC calendar spans</th><td>PBE (28) <code>2026-12-01 02:34 .. 15:53 UTC</code> · PN4 (28) <code>2026-12-01 08:59 .. 2026-12-04 13:28 UTC</code> · C356 (4) <code>2026-12-01 16:18 .. 2026-12-02 07:25 UTC</code> · RNN (17) <code>2026-12-01 09:47 .. 15:35 UTC</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="profile-note" data-lang="zh-CN">注：UTC 时间跨度仅为首尾录制事件的日历区间，不等同于实际活跃算力时长或成本；云端 GPT-6.2 Astra / Gemini（Neon）提示词对话、PBE 审查 B、PN4 全局证书云端生成会话及 12 月 4 日 Windows Lean 构建等日志外步骤未计入。</p>
+          <p class="profile-note" data-lang="en">Note: UTC spans measure the calendar interval from the earliest to latest recorded event, not active compute duration or cost. Off-log steps (cloud GPT-6.2 Astra / Gemini (Neon) prompt chats, PBE Review B, PN4 global-certificate cloud session, and the 4 December Windows Lean build) are excluded.</p>
         </article>
       </div>
     </section>
@@ -2319,9 +2387,9 @@
   <script>
     (function () {
       var KEY = 'sessionAnalyzer.locale';
-      var TITLE_ZH = 'AgentResearchTrails — 完整 AI 研究会话轨迹档案';
-      var TITLE_EN = 'AgentResearchTrails — Full AI Research Session Trails';
-      var TITLE_BOTH = 'AgentResearchTrails — 完整 AI 研究会话轨迹档案 / Full AI Research Session Trails';
+      var TITLE_ZH = 'AgentResearchTrails — AI 研究会话档案';
+      var TITLE_EN = 'AgentResearchTrails — AI Research Session Archive';
+      var TITLE_BOTH = 'AgentResearchTrails — AI 研究会话档案 / AI Research Session Archive';
 
       function applyMode(mode, persist) {
         var root = document.documentElement;
