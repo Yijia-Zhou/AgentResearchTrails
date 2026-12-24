@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+title: "AgentResearchTrails: Redacted AI Research Session Archive"
+message: "If you use or cite this archive, website, or verification tools, please cite this repository and/or the corresponding Zenodo dataset DOI below."
+type: dataset
+authors:
+  - family-names: Zhou
+    given-names: Yijia
+repository-code: "https://github.com/Yijia-Zhou/AgentResearchTrails"
+url: "https://agentresearchtrails.org/"
+abstract: >-
+  Searchable, privacy-redacted records of 77 sessions (12 main sessions and 65
+  sub-sessions) across four AI-led studies: PBE exchange-correlation local
+  condition (proof), PN4 five-dimensional MUB Shannon entropy minimum (proof),
+  C356 vs. C2 neural-network density functional audit (null-result audit), and
+  finite-size Lyapunov spectrum near onset of chaos in random neural networks
+  (inconclusive study).
+keywords:
+  - AI research agents
+  - research session logs
+  - process transparency
+  - reproducibility
+  - Lean 4
+  - density functional theory
+  - mutually unbiased bases
+  - Lyapunov spectrum
+license: CC-BY-4.0
+version: "v1.0.0"
+date-released: "2026-12-10"
+references:
+  - type: dataset
+    title: "PBE Exchange-Correlation Local Condition (Proof): Archived AI Research Session Logs and Verification Materials (AgentResearchTrails)"
+    authors:
+      - family-names: Zhou
+        given-names: Yijia
+    doi: "10.5281/zenodo.25047151"
+    url: "https://doi.org/10.5281/zenodo.25047151"
+    year: 2026
+  - type: dataset
+    title: "PN4 Five-Dimensional MUB Shannon Entropy Minimum (Proof): Archived AI Research Session Logs and Lean 4 Proof Materials (AgentResearchTrails)"
+    authors:
+      - family-names: Zhou
+        given-names: Yijia
+    doi: "10.5281/zenodo.25047013"
+    url: "https://doi.org/10.5281/zenodo.25047013"
+    year: 2026
+  - type: dataset
+    title: "C356 vs. C2 Neural-Network Density Functional Audit (Null-Result Audit): Archived AI Research Session Logs and Self-Consistent GPU Trial Materials (AgentResearchTrails)"
+    authors:
+      - family-names: Zhou
+        given-names: Yijia
+    doi: "10.5281/zenodo.25047871"
+    url: "https://doi.org/10.5281/zenodo.25047871"
+    year: 2026
+  - type: dataset
+    title: "Finite-Size Lyapunov Spectrum Near Onset of Chaos in Random Neural Networks (Inconclusive Study): Archived AI Research Session Logs and Replayed Trajectory Materials (AgentResearchTrails)"
+    authors:
+      - family-names: Zhou
+        given-names: Yijia
+    doi: "10.5281/zenodo.25047984"
+    url: "https://doi.org/10.5281/zenodo.25047984"
+    year: 2026
