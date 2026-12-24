@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://agentresearchtrails.org/</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/pbe/</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/pbe/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/pn4/</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/pn4/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/c356/</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/c356/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/rnn/</loc>
+  </url>
+  <url>
+    <loc>https://agentresearchtrails.org/rnn/llms.txt</loc>
+  </url>
+</urlset>

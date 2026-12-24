@@ -6,6 +6,14 @@
   <title>AgentResearchTrails — AI 研究会话档案 / AI Research Session Archive</title>
   <meta name="description" content="Explore 77 redacted sessions from four AI-led studies. Follow failed attempts, corrections and checks, and see which steps took place outside the archive.">
   <link rel="canonical" href="https://agentresearchtrails.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentResearchTrails">
+  <meta property="og:title" content="AgentResearchTrails — AI Research Session Archive">
+  <meta property="og:description" content="Browse 77 redacted sessions across four AI-led studies: PBE &amp; PN4 proofs, C356 null-result audit, and RNN inconclusive study.">
+  <meta property="og:url" content="https://agentresearchtrails.org/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AgentResearchTrails — AI Research Session Archive">
+  <meta name="twitter:description" content="Browse 77 redacted sessions across four AI-led studies: PBE &amp; PN4 proofs, C356 null-result audit, and RNN inconclusive study.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script>
@@ -879,6 +887,13 @@
       color: var(--muted);
     }
 
+    .copy-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
     .copy-btn {
       appearance: none;
       background: var(--panel);
@@ -888,6 +903,7 @@
       font: inherit;
       font-size: 0.76rem;
       padding: 0.18rem 0.55rem;
+      white-space: nowrap;
       cursor: pointer;
     }
 
@@ -967,6 +983,16 @@
       gap: 0.75rem 1.5rem;
     }
 
+    html[data-active-lang="both"] .topbar-inner {
+      padding: 0.65rem 1.25rem;
+      gap: 0.55rem 0.9rem;
+    }
+
+    html[data-active-lang="both"] .nav-links {
+      gap: 0.65rem;
+      font-size: 0.82rem;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 860px) {
       .case-card {
@@ -990,12 +1016,30 @@
     .clean-list code { overflow-wrap: anywhere; white-space: normal; }
 
     @media (max-width: 600px) {
+      .topbar {
+        position: static;
+      }
+
       .topbar-inner {
         padding: 0.75rem 1rem;
+        gap: 0.6rem;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
       }
 
       .nav-links {
-        display: none;
+        width: 100%;
+        order: 2;
+        gap: 0.75rem;
+        font-size: 0.82rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-top: 0.35rem;
+        border-top: 1px solid var(--line);
       }
 
       .container {
@@ -1230,17 +1274,17 @@
               <span class="tech-tag">Lean 4</span>
             </div>
             <p class="case-summary" data-lang="zh-CN">
-              在同一 PBE 点上用 192 位 Arb 认证两条求导路径符号相反（固定 <em>s</em> 为正、固定 <em>σ</em> 为负），随后以 173,149 个区间盒证明锁定公式在闭域上满足 Q_s &gt; 10⁻⁶，并将重建 H₂ 分子的 EVI 差值归因于求导路径。第二轮交付干净目录最小重放包，第三轮用 Lean 4 证明 <em>r</em> &gt; 0、<em>s</em> ≥ 0 半平面恒等式，并完成盲读与引用核查。
+              围绕未极化 PBE 关联泛函（Perdew–Burke–Ernzerhof 1996）的绝热连接局部单调条件 <em>Q</em> = <em>r<sub>s</sub></em><em>F<sub>c</sub></em>″ + 2<em>F<sub>c</sub></em>′ ≥ 0（Pederson–Burke 2023；Khanna 等 2025 记作条件 C6，并定义按电子密度加权的违反指标 EVI）展开。在同一 PBE 点上用 192 位 Arb 认证两条求导路径符号相反（固定约化梯度 <em>s</em> 为正、固定 <em>σ</em> = |∇<em>ρ</em>|² 为负），随后以 173,149 个区间盒证明锁定公式在闭域上满足 Q_s &gt; 10⁻⁶，并将重建 H₂ 分子的 EVI 差值归因于求导路径。第二轮交付干净目录最小重放包，第三轮用 Lean 4 证明 <em>r</em> &gt; 0、<em>s</em> ≥ 0 半平面恒等式，并完成盲读与引用核查。
             </p>
             <p class="case-summary" data-lang="en">
-              At the same PBE point, 192-bit Arb certifies opposite signs for the two differentiation paths (positive at fixed <em>s</em>, negative at fixed <em>σ</em>). A 173,149-box interval certificate establishes Q_s &gt; 10⁻⁶ over the closed domain and attributes the EVI difference on rebuilt H₂ to the differentiation path. Round 2 delivers a clean-directory minimal replay package; Round 3 formalizes the identity on <em>r</em> &gt; 0, <em>s</em> ≥ 0 in Lean 4 and undergoes blind readability and citation checks.
+              Resolves the sign disagreement on the unpolarized PBE correlation functional's (Perdew–Burke–Ernzerhof 1996) local adiabatic-connection monotonicity condition <em>Q</em> = <em>r<sub>s</sub></em><em>F<sub>c</sub></em>″ + 2<em>F<sub>c</sub></em>′ ≥ 0 (Pederson &amp; Burke 2023; labeled condition C6 with density-weighted violation index EVI by Khanna et al. 2025). At the same PBE point, 192-bit Arb certifies opposite signs for the two differentiation paths (positive at fixed reduced gradient <em>s</em>, negative at fixed <em>σ</em> = |∇<em>ρ</em>|²). A 173,149-box interval certificate establishes Q_s &gt; 10⁻⁶ over the closed domain and attributes the EVI difference on rebuilt H₂ to the differentiation path. Round 2 delivers a clean-directory minimal replay package; Round 3 formalizes the identity on <em>r</em> &gt; 0, <em>s</em> ≥ 0 in Lean 4 and undergoes blind readability and citation checks.
             </p>
             <div class="case-boundary">
               <div data-lang="zh-CN">
-                <strong>结论边界与记录说明：</strong>EVI 差值归因仅针对重建 H₂，不外推到图 3 全部分子。将下界提高到 3/8000 的独立审查 B 会话不在本日志中（会话 01-03 读取其推导说明）。
+                <strong>结论边界与记录说明：</strong>EVI 差值归因仅针对重建 H₂，不外推到 Khanna 等图 3 的全部分子。将下界提高到 3/8000 的独立审查 B 会话不在本日志中（会话 01-03 读取其推导说明）。
               </div>
               <div data-lang="en">
-                <strong>Scope &amp; log boundary:</strong> The EVI attribution applies only to rebuilt H₂ (no extrapolation to all Fig. 3 molecules). Review B, which raised the lower bound to 3/8000, took place outside these logs (its derivation note is read in session 01-03).
+                <strong>Scope &amp; log boundary:</strong> The EVI attribution applies only to rebuilt H₂ (no extrapolation to all molecules in Fig. 3 of Khanna et al.). Review B, which raised the lower bound to 3/8000, took place outside these logs (its derivation note is read in session 01-03).
               </div>
             </div>
             <div class="case-actions">
@@ -1255,6 +1299,9 @@
                 <span data-lang="zh-CN">Lean 恒等式</span>
                 <span data-lang="en">Lean identities</span>
               </a>
+              <a class="btn-secondary" href="https://doi.org/10.1103/PhysRevLett.77.3865" target="_blank" rel="noopener">PBE (1996)</a>
+              <a class="btn-secondary" href="https://doi.org/10.1063/5.0172058" target="_blank" rel="noopener">Pederson–Burke (2023)</a>
+              <a class="btn-secondary" href="https://doi.org/10.1002/jcc.70005" target="_blank" rel="noopener">Khanna et al. (2025)</a>
             </div>
           </div>
 
@@ -1740,10 +1787,10 @@
               <span class="tech-tag">12 reactions</span>
             </div>
             <p class="case-summary" data-lang="zh-CN">
-              首轮 CPU 审计核实了论文报告的 C356/C2 验证集与测试集排名翻转，并将测试退步定位到两个非共价家族。随后在 Colab 多次创建 L4/A100 失败后改用 T4/CUDA 12 完成自洽试算：单分子 H₂ 对照通过，第二轮 12 条预选反应与固定密度相比无一改变胜负，形成限域内的零结果。
+              审计 Chandrasekhar 与 Barati Farimani（<code>arXiv:2611.13329</code>）提出的交换关联泛函 C356 与 C2（以同文 O159 作对照）。首轮 CPU 审计核实了论文报告的 C356/C2 验证集与测试集排名翻转，并将测试退步定位到两个非共价家族。随后在 Colab 多次创建 L4/A100 失败后改用 T4/CUDA 12 完成自洽试算：单分子 H₂ 对照通过，第二轮 12 条预选反应与固定密度相比无一改变胜负，形成限域内的零结果。
             </p>
             <p class="case-summary" data-lang="en">
-              The CPU audit confirms the reported C356/C2 validation-vs-test ranking flip and traces test regression to two non-covalent families. After repeated L4/A100 instance failures on Colab, self-consistent trials on T4/CUDA 12 pass the H₂ control and test 12 preselected reactions: self-consistency alters the winner on none of them relative to fixed density.
+              Audits the exchange–correlation functionals C356 and C2 (with archived functional O159 as control) from Chandrasekhar &amp; Barati Farimani (<code>arXiv:2611.13329</code>). The CPU audit confirms the reported C356/C2 validation-vs-test ranking flip and traces test regression to two non-covalent families. After repeated L4/A100 instance failures on Colab, self-consistent trials on T4/CUDA 12 pass the H₂ control and test 12 preselected reactions: self-consistency alters the winner on none of them relative to fixed density.
             </p>
             <div class="case-boundary">
               <div data-lang="zh-CN">
@@ -1761,6 +1808,14 @@
               </a>
               <a class="btn-secondary" href="./c356/llms.txt"><code>c356/llms.txt</code></a>
               <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25047871" target="_blank" rel="noopener">Zenodo DOI</a>
+              <a class="btn-secondary bi-inline" href="https://arxiv.org/abs/2611.13329" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">原论文 (arXiv:2611.13329)</span>
+                <span data-lang="en">Paper (arXiv:2611.13329)</span>
+              </a>
+              <a class="btn-secondary bi-inline" href="https://github.com/BaratiLab/DFT_functional_agentic_searcher" target="_blank" rel="noopener">
+                <span data-lang="zh-CN">上游代码库</span>
+                <span data-lang="en">Upstream repo</span>
+              </a>
             </div>
           </div>
 
@@ -1770,6 +1825,19 @@
               <span data-lang="en">Representative Trail Nodes</span>
             </h4>
             <ul class="milestones-list">
+              <li class="milestone-item">
+                <a class="milestone-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzA2XQ">
+                  <div class="milestone-head">
+                    <span class="milestone-kind kind-deadend">
+                      <span data-lang="zh-CN">无效尝试</span>
+                      <span data-lang="en">Dead end</span>
+                    </span>
+                    <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
+                  </div>
+                  <p class="milestone-text" data-lang="zh-CN">Colab 上 L4/A100 实例 7 次创建请求均返回前置条件失败，每次回查均为 0 个实例，此时尚未产出新分子能量。</p>
+                  <p class="milestone-text" data-lang="en">Seven Colab L4/A100 allocation requests return precondition failures with 0 active instances and no molecular energies produced yet.</p>
+                </a>
+              </li>
               <li class="milestone-item">
                 <a class="milestone-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzM3XQ">
                   <div class="milestone-head">
@@ -1781,19 +1849,6 @@
                   </div>
                   <p class="milestone-text" data-lang="zh-CN">CPU 审计核实排名翻转，并将测试集退步集中定位到两个非共价家族。</p>
                   <p class="milestone-text" data-lang="en">CPU audit confirms the ranking flip and isolates test-set regression to two non-covalent families.</p>
-                </a>
-              </li>
-              <li class="milestone-item">
-                <a class="milestone-link" href="./c356/#ref=sf1.WyI3YjQzN2YyZi1lZTFlLTQ2MjAtYWY1Yy0zMGU1MzFiMmY0YTQiLCJtYWluIiwiMjAyNi8xMi8wMS9yb2xsb3V0LTIwMjYtMTItMDFUMTYtMTctMjgtN2I0MzdmMmYtZWUxZS00NjIwLWFmNWMtMzBlNTMxYjJmNGE0Lmpzb25sIiwxMzA2XQ">
-                  <div class="milestone-head">
-                    <span class="milestone-kind kind-deadend">
-                      <span data-lang="zh-CN">无效尝试</span>
-                      <span data-lang="en">Dead end</span>
-                    </span>
-                    <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
-                  </div>
-                  <p class="milestone-text" data-lang="zh-CN">Colab 上 L4/A100 实例 7 次创建失败，按允许改用 T4/CUDA 12 后，H₂ 的 O159 对照及首条配对反应排序均通过。</p>
-                  <p class="milestone-text" data-lang="en">Seven failed L4/A100 allocations on Colab prompt fallback to T4/CUDA 12, passing the H₂ O159 control and first paired reaction check.</p>
                 </a>
               </li>
               <li class="milestone-item">
@@ -1948,10 +2003,10 @@
               <span class="tech-tag">Blind review</span>
             </div>
             <p class="case-summary" data-lang="zh-CN">
-              首轮在 N=64/128、1,024 时间单位下，<em>g</em> ≤ 1.15 未分辨出稳健正 Lyapunov 指数，已知真值的零轨道还暴露了有限时估计符号相反的问题。第二轮延长至 8,192 时间单位，24 个未决方向无一转正，seed 4 的正判定来自首段轨迹；第三轮厘清贴零方向来源并暂缓 N=2048，结论停留在有限分辨率下的“未定论”。
+              围绕随机 <em>tanh</em> 循环神经网络在耦合强度混沌起点（<em>g</em> ≈ 1，Sompolinsky–Crisanti–Sommers 模型及 Clark、Wang–Dai、Suetani 等研究）附近的有限尺度 Lyapunov 谱分辨率展开。首轮在 <em>N</em>=64/128、1,024 时间单位下，<em>g</em> ≤ 1.15 未分辨出稳健正 Lyapunov 指数，已知真值的零轨道还暴露了有限时估计符号相反的问题。第二轮延长至 8,192 时间单位，24 个未决方向无一转正，seed 4 的正判定来自首段轨迹；第三轮厘清贴零方向来源并暂缓 <em>N</em>=2048，结论停留在有限分辨率下的“未定论”。
             </p>
             <p class="case-summary" data-lang="en">
-              Across N=64/128 up to 1,024 time units, no robust positive Lyapunov exponent is resolved for <em>g</em> ≤ 1.15, while a known-value zero orbit exposes a sign mismatch in finite-time estimation. Extending to 8,192 time units leaves all 24 undecided directions non-positive and traces seed 4's positive verdict to its initial segment; Round 3 sorts near-zero sources and defers N=2048, leaving the case inconclusive at finite resolution.
+              Tests finite-size Lyapunov spectrum resolution near the coupling onset of chaos (<em>g</em> ≈ 1) in random <em>tanh</em> recurrent networks (building on Sompolinsky–Crisanti–Sommers 1988, Clark 2026, Wang–Dai 2026, and Suetani 2026). Across <em>N</em>=64/128 up to 1,024 time units, no robust positive Lyapunov exponent is resolved for <em>g</em> ≤ 1.15, while a known-value zero orbit exposes a sign mismatch in finite-time estimation. Extending to 8,192 time units leaves all 24 undecided directions non-positive and traces seed 4's positive verdict to its initial segment; Round 3 sorts near-zero sources and defers <em>N</em>=2048, leaving the case inconclusive at finite resolution.
             </p>
             <div class="case-boundary">
               <div data-lang="zh-CN">
@@ -1969,6 +2024,9 @@
               </a>
               <a class="btn-secondary" href="./rnn/llms.txt"><code>rnn/llms.txt</code></a>
               <a class="btn-secondary" href="https://doi.org/10.5281/zenodo.25047984" target="_blank" rel="noopener">Zenodo DOI</a>
+              <a class="btn-secondary" href="https://arxiv.org/abs/2610.12426" target="_blank" rel="noopener">Clark (arXiv:2610.12426)</a>
+              <a class="btn-secondary" href="https://arxiv.org/abs/2610.14922" target="_blank" rel="noopener">Wang–Dai (arXiv:2610.14922)</a>
+              <a class="btn-secondary" href="https://doi.org/10.1063/5.0341330" target="_blank" rel="noopener">Suetani (2026)</a>
             </div>
           </div>
 
@@ -2206,10 +2264,10 @@
                 <span data-lang="zh-CN">给你的 Agent 的提问示例</span>
                 <span data-lang="en">Sample prompt for your own agent</span>
               </span>
-              <button class="copy-btn" type="button" id="copyPromptBtn">
-                <span data-lang="zh-CN">复制示例</span>
-                <span data-lang="en">Copy</span>
-              </button>
+              <div class="copy-btn-group">
+                <button class="copy-btn" type="button" data-copy-target="samplePromptPre" data-copy-idle="复制中文示例" data-copy-done="已复制" data-lang="zh-CN">复制中文示例</button>
+                <button class="copy-btn" type="button" data-copy-target="samplePromptPreEn" data-copy-idle="Copy English" data-copy-done="Copied" data-lang="en">Copy English</button>
+              </div>
             </div>
             <pre class="prompt-pre" id="samplePromptPre" data-lang="zh-CN">请读取 https://agentresearchtrails.org/pn4/llms.txt，分别找到“转折点”中的“至多三个非零分量”和“其他导览节点”中的“33 个双精度”条目。打开两条 Markdown 事件。为什么这 33 个疑似反例被排除？三分量子族的证明能否单独推出全局下界？请区分发布方注释与会话正文，附上两条查看器 #ref= 链接。无法读取事件时请说明限制。</pre>
             <pre class="prompt-pre" id="samplePromptPreEn" data-lang="en">Read https://agentresearchtrails.org/pn4/llms.txt and find “States with at most three non-zero components” under Turning points and “33 double-precision” under Other trail nodes. Open both linked Markdown events. Why were the 33 apparent counterexamples ruled out? Does the three-component proof alone establish the global bound? Distinguish publisher notes from session text and cite both Viewer #ref= links. Say if you cannot access an event.</pre>
@@ -2323,17 +2381,17 @@
             <span data-lang="en">Sanitization, Out-of-Log Steps &amp; Licensing</span>
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
-            <li><strong>脱敏范围：</strong>公开版以占位符替换了账户凭据、非公开链接、本机路径及个人配置。可在材料包中查看脱敏说明与哈希对照。</li>
+            <li><strong>脱敏与记录过滤范围：</strong>公开版以占位符替换账户凭据、非公开链接、本机路径及个人配置；此外，61,572 条公开原始记录保留自 62,255 条核对源记录，按 GitHub <code>v1.0.0</code> 统一日志包（<code>research-session-logs-public-2026-12-06.zip</code>）内 <code>INDEX.json</code> 与 <code>README_ZH.md</code> 明示规则（四个 Zenodo 分案日志包不含这两个索引文件）过滤了 683 条记录（四案例合计 664 条重复空轮询：PBE 34、PN4 422、C356 200、RNN 8；以及 C356 中可单独识别的 19 条 Codex 审批记录；四项主线外的独立环境安装/审批辅助会话未收录，混合记录默认保留）。可在统一日志包与材料包中查看完整脱敏说明与哈希对照。</li>
             <li><strong>脱敏练习：</strong><a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/release-prep/README.zh-CN.md" target="_blank" rel="noopener">ReleasePrep</a> 仅使用配套虚构样例。四项历史档案另行制作。通过练习不能证明真实日志可安全发布。</li>
             <li><strong>如何核对记录缺口：</strong>可在 PBE 的 01-03 和 PN4 的 02-06 中查看引用相关材料的上下文。</li>
-            <li><strong>浏览工具与文本面：</strong>本站由 <a href="https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b" target="_blank" rel="noopener">session-analyzer 9274bf0</a> 静态导出。发布方另附注释、会话标题和消息译文。参见<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/e650927c7c568c01319bbcab9acab9a64c7ff5e5/docs/translation-revisions.md" target="_blank" rel="noopener">译文修订记录</a>与<a href="./viewer-notices.txt">查看器许可说明</a>。</li>
+            <li><strong>浏览工具与文本面：</strong>本站由 <a href="https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b" target="_blank" rel="noopener">session-analyzer 9274bf0</a> 静态导出。发布方另附注释、会话标题和消息译文。参见<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/docs/translation-revisions.md" target="_blank" rel="noopener">译文修订记录</a>、<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/LICENSE.md" target="_blank" rel="noopener">仓库许可</a>与<a href="./viewer-notices.txt">查看器许可说明</a>。</li>
             <li><strong>开放许可署名：</strong>公开记录中包含的 <code>openquantumproblems.com</code> 题目页、研究笔记与 PDF 片段（<em>Open Problems in Quantum Mechanics for AI Agents</em>, J.-P. Bruneton and contributors, <a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>）按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
-            <li><strong>Redactions:</strong> The public archive uses placeholders for credentials, private links, local paths and personal settings. The materials package includes redaction notes and a hash mapping.</li>
+            <li><strong>Redactions &amp; record filtering:</strong> The public archive replaces credentials, private links, local paths and personal settings with placeholders. In addition, the 61,572 published raw records are retained from 62,255 inspected source records; 683 records were filtered under explicit rules documented in <code>INDEX.json</code> and <code>README_ZH.md</code> inside the unified GitHub <code>v1.0.0</code> logs archive (<code>research-session-logs-public-2026-12-06.zip</code>; not bundled in the four per-case Zenodo split log ZIPs): 664 repeated empty polls — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356; separate setup/approval utility sessions outside the four trails are excluded, and mixed records are kept by default. See the unified logs archive and materials package for full redaction notes and hash mappings.</li>
             <li><strong>Try the workflow:</strong> <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/tree/main/release-prep" target="_blank" rel="noopener">ReleasePrep</a> uses only its fictional example. The four archives were prepared separately. Passing the exercise cannot establish that real logs are safe to share.</li>
             <li><strong>Evidence after a gap:</strong> See PBE 01-03 for the Review B note and PN4 02-06 for the global certificate README.</li>
-            <li><strong>Viewer &amp; agent surface:</strong> This static site uses <a href="https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b" target="_blank" rel="noopener">session-analyzer 9274bf0</a>. Publisher notes, titles and translations are separate from the records. See the <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/e650927c7c568c01319bbcab9acab9a64c7ff5e5/docs/translation-revisions.md" target="_blank" rel="noopener">translation revision log</a> and <a href="./viewer-notices.txt">viewer licenses</a>.</li>
+            <li><strong>Viewer &amp; agent surface:</strong> This static site uses <a href="https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b" target="_blank" rel="noopener">session-analyzer 9274bf0</a>. Publisher notes, titles and translations are separate from the records. See the <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/docs/translation-revisions.md" target="_blank" rel="noopener">translation revision log</a>, <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/LICENSE.md" target="_blank" rel="noopener">repository license</a> and <a href="./viewer-notices.txt">viewer licenses</a>.</li>
             <li><strong>Open-content attribution:</strong> Problem statements, notes, and PDF excerpts from <em>Open Problems in Quantum Mechanics for AI Agents</em> by J.-P. Bruneton and contributors (<a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>) are included under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
           </ul>
         </article>
@@ -2363,8 +2421,8 @@
               </tbody>
             </table>
           </div>
-          <p class="profile-note" data-lang="zh-CN">注：UTC 时间跨度仅为首尾录制事件的日历区间，不等同于实际活跃算力时长或成本；云端 GPT-6.2 Astra / Gemini（Neon）提示词对话、PBE 审查 B、PN4 全局证书云端生成会话及 12 月 4 日 Windows Lean 构建等日志外步骤未计入。</p>
-          <p class="profile-note" data-lang="en">Note: UTC spans measure the calendar interval from the earliest to latest recorded event, not active compute duration or cost. Off-log steps (cloud GPT-6.2 Astra / Gemini (Neon) prompt chats, PBE Review B, PN4 global-certificate cloud session, and the 4 December Windows Lean build) are excluded.</p>
+          <p class="profile-note" data-lang="zh-CN">注：UTC 时间跨度仅为首尾录制事件的日历区间，不等同于实际活跃算力时长或成本；云端 GPT-6.2 Astra / Gemini（Neon）提示词对话、PBE 审查 B 及 PN4 全局证书云端生成会话等日志外步骤未计入。已归档会话（<code>02-07</code>）包含 12 月 4 日原生 Windows 原始 Lean 构建与内核核验；12 月 14 日基于公开归档包的独立 Windows 重放另见<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/receipts/windows-replay-2026-12-14/REPLAY.md" target="_blank" rel="noopener">重放报告</a>。</p>
+          <p class="profile-note" data-lang="en">Note: UTC spans measure the calendar interval from the earliest to latest recorded event, not active compute duration or cost. Off-log steps (cloud GPT-6.2 Astra / Gemini (Neon) prompt chats, PBE Review B, and the PN4 global-certificate cloud session) are excluded. The archived sessions (<code>02-07</code>) include the original 4 December Windows Lean build and kernel verification; the separate <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/receipts/windows-replay-2026-12-14/REPLAY.md" target="_blank" rel="noopener">14 December Windows replay of the public archive</a> is documented independently.</p>
         </article>
       </div>
     </section>
@@ -2428,22 +2486,22 @@
         });
       }
 
-      var copyBtn = document.getElementById('copyPromptBtn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var mode = document.documentElement.dataset.activeLang || 'zh-CN';
-          var sourceId = mode === 'en' ? 'samplePromptPreEn' : 'samplePromptPre';
-          var source = document.getElementById(sourceId);
+      var copyButtons = document.querySelectorAll('[data-copy-target]');
+      for (var j = 0; j < copyButtons.length; j += 1) {
+        copyButtons[j].addEventListener('click', function () {
+          var btn = this;
+          var targetId = btn.getAttribute('data-copy-target');
+          var source = targetId ? document.getElementById(targetId) : null;
           var text = source ? source.textContent.trim() : '';
           if (!text || !navigator.clipboard) return;
           navigator.clipboard.writeText(text).then(function () {
-            var zhSpan = copyBtn.querySelector('[data-lang="zh-CN"]');
-            var enSpan = copyBtn.querySelector('[data-lang="en"]');
-            if (zhSpan) zhSpan.textContent = '已复制';
-            if (enSpan) enSpan.textContent = 'Copied';
-            setTimeout(function () {
-              if (zhSpan) zhSpan.textContent = '复制示例';
-              if (enSpan) enSpan.textContent = 'Copy';
+            if (btn._copyTimer) clearTimeout(btn._copyTimer);
+            var idleText = btn.getAttribute('data-copy-idle') || btn.textContent;
+            var doneText = btn.getAttribute('data-copy-done') || 'Copied';
+            btn.textContent = doneText;
+            btn._copyTimer = setTimeout(function () {
+              btn.textContent = idleText;
+              btn._copyTimer = null;
             }, 1600);
           }).catch(function () {});
         });
