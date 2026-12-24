@@ -26,8 +26,8 @@ Extracted from the 77 archived `v1.0.0` rollout logs / 提取自 77 份已归档
 | C356 UTC span (4 sessions) | `2026-12-01 16:18 .. 2026-12-02 07:25 UTC` |
 | RNN UTC span (17 sessions) | `2026-12-01 09:47 .. 15:35 UTC` |
 
-*Note:* Each UTC span is the calendar interval from the earliest to latest recorded event and does **not** equal active compute time or token cost. Off-log steps are excluded from these spans (cloud GPT-6.2 Astra / Gemini (Neon) prompt chats, PBE Review B, PN4 global-certificate cloud session, and the 4 December Windows Lean build).  
-*说明：* 上述 UTC 时间跨度仅为首尾记录事件的日历区间，不代表实际活跃计算时长或 Token 消耗；云端 GPT-6.2 Astra / Gemini（Neon）提示词对话、PBE 审查 B、PN4 全局证书云端生成会话及 12 月 4 日 Windows Lean 构建等日志外步骤未计入。
+*Note:* Each UTC span is the calendar interval from the earliest to latest recorded event and does **not** equal active compute time or token cost. Off-log steps are excluded from these spans (cloud GPT-6.2 Astra / Gemini (Neon) prompt chats, PBE Review B, and the PN4 global-certificate cloud session). The archived sessions (`02-07`) include the original 4 December Windows Lean build and kernel verification; the separate [14 December Windows replay of the public archive](verification/pn4/receipts/windows-replay-2026-12-14/REPLAY.md) is documented independently.  
+*说明：* 上述 UTC 时间跨度仅为首尾记录事件的日历区间，不代表实际活跃计算时长或 Token 消耗；云端 GPT-6.2 Astra / Gemini（Neon）提示词对话、PBE 审查 B 及 PN4 全局证书云端生成会话等日志外步骤未计入。已归档会话（`02-07`）包含 12 月 4 日原生 Windows 原始 Lean 构建与内核核验；另行于 [12 月 14 日基于公开归档包执行的独立 Windows 重放](verification/pn4/receipts/windows-replay-2026-12-14/REPLAY.md)见独立重放报告。
 
 ## Try the review workflow / 体验脱敏与复核
 
