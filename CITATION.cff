@@ -44,7 +44,7 @@ references:
     url: "https://doi.org/10.5281/zenodo.25047013"
     year: 2026
   - type: data
-    title: "C356 vs. C2 Neural-Network Density Functional Audit (Null-Result Audit): Archived AI Research Session Logs and Self-Consistent GPU Trial Materials (AgentResearchTrails v1.0.0)"
+    title: "C356 vs. C2 Exchange-Correlation Functional Audit (Null-Result Audit): Archived AI Research Session Logs and Self-Consistent GPU Trial Materials (AgentResearchTrails v1.0.0)"
     authors:
       - family-names: Zhou
         given-names: Yijia
