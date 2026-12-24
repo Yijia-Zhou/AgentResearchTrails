@@ -1787,7 +1787,7 @@
               <span class="tech-tag">12 reactions</span>
             </div>
             <p class="case-summary" data-lang="zh-CN">
-              审计 Chandrasekhar 与 Barati Farimani（<code>arXiv:2611.13329</code>）提出的神经/符号交换关联泛函 C356 与 C2（以同文 O159 作对照）。首轮 CPU 审计核实了论文报告的 C356/C2 验证集与测试集排名翻转，并将测试退步定位到两个非共价家族。随后在 Colab 多次创建 L4/A100 失败后改用 T4/CUDA 12 完成自洽试算：单分子 H₂ 对照通过，第二轮 12 条预选反应与固定密度相比无一改变胜负，形成限域内的零结果。
+              审计 Chandrasekhar 与 Barati Farimani（<code>arXiv:2611.13329</code>）提出的交换关联泛函 C356 与 C2（以同文 O159 作对照）。首轮 CPU 审计核实了论文报告的 C356/C2 验证集与测试集排名翻转，并将测试退步定位到两个非共价家族。随后在 Colab 多次创建 L4/A100 失败后改用 T4/CUDA 12 完成自洽试算：单分子 H₂ 对照通过，第二轮 12 条预选反应与固定密度相比无一改变胜负，形成限域内的零结果。
             </p>
             <p class="case-summary" data-lang="en">
               Audits the exchange–correlation functionals C356 and C2 (with archived functional O159 as control) from Chandrasekhar &amp; Barati Farimani (<code>arXiv:2611.13329</code>). The CPU audit confirms the reported C356/C2 validation-vs-test ranking flip and traces test regression to two non-covalent families. After repeated L4/A100 instance failures on Colab, self-consistent trials on T4/CUDA 12 pass the H₂ control and test 12 preselected reactions: self-consistency alters the winner on none of them relative to fixed density.
@@ -1834,8 +1834,8 @@
                     </span>
                     <span class="milestone-jump" aria-hidden="true">#01 ↗</span>
                   </div>
-                  <p class="milestone-text" data-lang="zh-CN">Colab 上 L4/A100 实例 7 次创建失败，按允许改用 T4/CUDA 12 后，H₂ 的 O159 对照及首条配对反应排序均通过。</p>
-                  <p class="milestone-text" data-lang="en">Seven failed L4/A100 allocations on Colab prompt fallback to T4/CUDA 12, passing the H₂ O159 control and first paired reaction check.</p>
+                  <p class="milestone-text" data-lang="zh-CN">Colab 上 L4/A100 实例 7 次创建请求均返回前置条件失败，每次回查均为 0 个实例，此时尚未产出新分子能量。</p>
+                  <p class="milestone-text" data-lang="en">Seven Colab L4/A100 allocation requests return precondition failures with 0 active instances and no molecular energies produced yet.</p>
                 </a>
               </li>
               <li class="milestone-item">
@@ -2381,14 +2381,14 @@
             <span data-lang="en">Sanitization, Out-of-Log Steps &amp; Licensing</span>
           </h3>
           <ul class="clean-list" data-lang="zh-CN">
-            <li><strong>脱敏与记录过滤范围：</strong>公开版以占位符替换账户凭据、非公开链接、本机路径及个人配置；此外，61,572 条公开原始记录保留自 62,255 条核对源记录，按日志包内 <code>INDEX.json</code> 明示规则过滤了 683 条记录（四案例合计 664 条重复空轮询：PBE 34、PN4 422、C356 200、RNN 8；以及 C356 中可单独识别的 19 条 Codex 审批记录；四项主线外的独立环境安装/审批辅助会话未收录，混合记录默认保留）。可在日志与材料包中查看完整脱敏说明与哈希对照。</li>
+            <li><strong>脱敏与记录过滤范围：</strong>公开版以占位符替换账户凭据、非公开链接、本机路径及个人配置；此外，61,572 条公开原始记录保留自 62,255 条核对源记录，按 GitHub <code>v1.0.0</code> 统一日志包（<code>research-session-logs-public-2026-12-06.zip</code>）内 <code>INDEX.json</code> 与 <code>README_ZH.md</code> 明示规则（四个 Zenodo 分案日志包不含这两个索引文件）过滤了 683 条记录（四案例合计 664 条重复空轮询：PBE 34、PN4 422、C356 200、RNN 8；以及 C356 中可单独识别的 19 条 Codex 审批记录；四项主线外的独立环境安装/审批辅助会话未收录，混合记录默认保留）。可在统一日志包与材料包中查看完整脱敏说明与哈希对照。</li>
             <li><strong>脱敏练习：</strong><a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/release-prep/README.zh-CN.md" target="_blank" rel="noopener">ReleasePrep</a> 仅使用配套虚构样例。四项历史档案另行制作。通过练习不能证明真实日志可安全发布。</li>
             <li><strong>如何核对记录缺口：</strong>可在 PBE 的 01-03 和 PN4 的 02-06 中查看引用相关材料的上下文。</li>
             <li><strong>浏览工具与文本面：</strong>本站由 <a href="https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b" target="_blank" rel="noopener">session-analyzer 9274bf0</a> 静态导出。发布方另附注释、会话标题和消息译文。参见<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/docs/translation-revisions.md" target="_blank" rel="noopener">译文修订记录</a>、<a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/LICENSE.md" target="_blank" rel="noopener">仓库许可</a>与<a href="./viewer-notices.txt">查看器许可说明</a>。</li>
             <li><strong>开放许可署名：</strong>公开记录中包含的 <code>openquantumproblems.com</code> 题目页、研究笔记与 PDF 片段（<em>Open Problems in Quantum Mechanics for AI Agents</em>, J.-P. Bruneton and contributors, <a href="https://openquantumproblems.com/" target="_blank" rel="noopener">openquantumproblems.com</a>）按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 使用。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
-            <li><strong>Redactions &amp; record filtering:</strong> The public archive replaces credentials, private links, local paths and personal settings with placeholders. In addition, the 61,572 published raw records are retained from 62,255 inspected source records; 683 records were filtered under explicit rules documented in <code>INDEX.json</code> (664 repeated empty polls — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356; separate setup/approval utility sessions outside the four trails are excluded, and mixed records are kept by default). See the bundled redaction notes and hash mapping for details.</li>
+            <li><strong>Redactions &amp; record filtering:</strong> The public archive replaces credentials, private links, local paths and personal settings with placeholders. In addition, the 61,572 published raw records are retained from 62,255 inspected source records; 683 records were filtered under explicit rules documented in <code>INDEX.json</code> and <code>README_ZH.md</code> inside the unified GitHub <code>v1.0.0</code> logs archive (<code>research-session-logs-public-2026-12-06.zip</code>; not bundled in the four per-case Zenodo split log ZIPs): 664 repeated empty polls — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356; separate setup/approval utility sessions outside the four trails are excluded, and mixed records are kept by default. See the unified logs archive and materials package for full redaction notes and hash mappings.</li>
             <li><strong>Try the workflow:</strong> <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/tree/main/release-prep" target="_blank" rel="noopener">ReleasePrep</a> uses only its fictional example. The four archives were prepared separately. Passing the exercise cannot establish that real logs are safe to share.</li>
             <li><strong>Evidence after a gap:</strong> See PBE 01-03 for the Review B note and PN4 02-06 for the global certificate README.</li>
             <li><strong>Viewer &amp; agent surface:</strong> This static site uses <a href="https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b" target="_blank" rel="noopener">session-analyzer 9274bf0</a>. Publisher notes, titles and translations are separate from the records. See the <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/docs/translation-revisions.md" target="_blank" rel="noopener">translation revision log</a>, <a href="https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/LICENSE.md" target="_blank" rel="noopener">repository license</a> and <a href="./viewer-notices.txt">viewer licenses</a>.</li>
