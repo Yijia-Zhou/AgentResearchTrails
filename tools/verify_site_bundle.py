@@ -88,6 +88,10 @@ def check_live():
                 ray = error.headers.get('CF-Ray', 'unavailable')
                 raise OSError(f'{url} returned HTTP {error.code} (CF-Ray {ray})') from error
             with response:
+                status = getattr(response, 'status', None)
+                if status != 200:
+                    ray = getattr(response, 'headers', {}).get('CF-Ray', 'unavailable')
+                    raise ValueError(f'{url} returned HTTP {status}, expected 200 (CF-Ray {ray})')
                 expected = (ROOT / name).read_bytes()
                 actual = response.read()
                 if actual != expected:

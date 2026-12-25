@@ -94,17 +94,36 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 
 ## Reproducing the Static Site Build / 静态导出复现
 
-1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/codex-home`).
+1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/research-session-logs-public-2026-12-06/codex-home`).
 2. Split into `{pbe,pn4,c356,rnn}` using this repository's updated `./overlay` (do not reuse the older `overlay/` inside the `v1.0.0` log ZIP, which predates `sessions.json`):
    ```bash
    python3 tools/split_case_sites.py \
-     --codex-home ./logs/codex-home \
+     --codex-home ./logs/research-session-logs-public-2026-12-06/codex-home \
      --overlay ./overlay \
      --cases ./overlay/cases.json \
      --out ./build/case-sites
    ```
    *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and the frozen `v1.0.0` `annotations.json` / `translations.json` snapshots under `overlay/v1.0.0/` are filtered per case so the generated ZIPs preserve their published SHA-256 digests.)*
-3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`a9e2eaa`](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8)) after `npm ci` and `npm run build` in the exporter checkout (Node 22.23.5, npm 12.0.2). Use `--repo /research-session-logs`, `--project-path-semantics posix`, `--agent-text`, `--overlay`, `--agent-cases`, `--title "<Case> — AgentResearchTrails"`, `--description "<case summary>"`, `--canonical-url "https://agentresearchtrails.org/<case>/"`, `--home-url "../"`, `--home-label "AgentResearchTrails"`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
+3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`a9e2eaa`](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8)) after `npm ci` and `npm run build` in the exporter checkout (Node 22.23.5, npm 12.0.2). Exact per-case `--title`, `--description`, `--canonical-url`, `--package-url`, `--package-sha256`, and expected `dataVersion` digests are pinned in [`tools/site-export-config.json`](tools/site-export-config.json) (all flags participate in `dataVersion`, so use the exact values from that file to reproduce the release digests):
+   ```bash
+   # Repeat for each case in {pbe, pn4, c356, rnn} using the exact values from tools/site-export-config.json
+   node /path/to/session-analyzer/server.js export-static \
+     --source codex \
+     --codex-home ./build/case-sites/<case>/codex-home \
+     --repo /research-session-logs \
+     --project-path-semantics posix \
+     --agent-text \
+     --overlay ./build/case-sites/<case>/overlay \
+     --agent-cases ./build/case-sites/<case>/cases.json \
+     --title "<cases.<case>.title>" \
+     --description "<cases.<case>.description>" \
+     --canonical-url "<cases.<case>.canonicalUrl>" \
+     --home-url "../" \
+     --home-label "AgentResearchTrails" \
+     --package-url "<cases.<case>.packageUrl>" \
+     --package-sha256 "<cases.<case>.packageSha256>" \
+     --out ./dist/<case>
+   ```
 4. Copy `site-root/index.html`, `site-root/llms.txt`, `site-root/404.html`, `site-root/robots.txt`, `site-root/sitemap.xml`, `site-root/_headers`, `site-root/favicon.svg`, `site-root/favicon.ico`, and `site-root/viewer-notices.txt` to `dist/`. The latter combines the pinned viewer’s LICENSE and THIRD_PARTY_NOTICES.md. Check that the four case indexes link all 34 notes to the corresponding Markdown anchors and viewer events.
 
 ## Licensing, Citation & Open Attribution / 许可、引用与开放署名
