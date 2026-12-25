@@ -12,9 +12,9 @@ The archive contains 12 main sessions and 65 sub-sessions (38,891 logical events
 
 可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话（38,891 个逻辑事件、61,572 条原始记录）。公开的 61,572 条原始记录保留自 62,255 条核对源记录；按 GitHub `v1.0.0` 统一日志包（`research-session-logs-public-2026-12-06.zip`）内 `INDEX.json` 及 `README_ZH.md` 明示规则（四个 Zenodo 分案日志包不含这两个索引文件）共过滤 683 条记录（四案例合计 664 条重复空轮询：PBE 34、PN4 422、C356 200、RNN 8；以及 C356 中可单独识别的 19 条 Codex 审批记录；四项研究主线之外的独立环境安装/审批辅助会话未收录，混合记录默认保留）。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。据发布者说明，选题、高层规划与多轮提示词系在向本地 Codex 发送指令前的几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成；因云端对话无法完整导出而未一并收录，且整个过程不存在日志外的人工领域专家修改。
 
-The **[historical sanitization audit](docs/sanitization-audit-v1.0.0.md)** documents five passages in retained PBE and RNN records where the original process cut off search result headings or mislabeled search output as PDF text. It shows where to find all 17 public URL occurrences traced in the review. The published archives and the count of 683 excluded records remain unchanged.
+The **[historical sanitization audit](docs/sanitization-audit-v1.0.0.md)** locates 39 result references missing from text copies, two local code outputs labelled as PDF text and 14 distinct passages that escaped shortening. Check the structured results before citing and the original terms before reusing third-party text. These findings concern retained records. The archives and the count of 683 excluded records are unchanged.
 
-**[历史脱敏复核](docs/sanitization-audit-v1.0.0.md)** 记录了 PBE 和 RNN 已保留记录中的五处问题。原脱敏流程截去了部分搜索结果标题，还将一段搜索输出误标为 PDF 文本。说明中列出了 17 处公开链接在结构化结果中的位置。已发布归档包保持原样，整条过滤的记录仍为 683 条。
+**[历史脱敏复核](docs/sanitization-audit-v1.0.0.md)** 列出文本副本中缺失的 39 处结果引用、被误标为 PDF 的两段本地代码输出，以及去重后 14 段漏截长文。引用前请核对结构化结果，转载第三方文字前请核对原始来源的条件。这些问题都发生在保留记录中，归档包及整条过滤的 683 条记录均未改变。
 
 ### Recorded Local Execution Profile / 本地录制执行配置
 
