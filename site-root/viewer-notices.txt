@@ -1,5 +1,5 @@
-Session Analyzer 9274bf0
-https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b
+Session Analyzer a9e2eaa
+https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8
 
 BSD 3-Clause License
 
