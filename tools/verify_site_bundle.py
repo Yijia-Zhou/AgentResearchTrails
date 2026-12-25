@@ -12,6 +12,12 @@ import zipfile
 
 CASES = ('pbe', 'pn4', 'c356', 'rnn')
 ROOT = Path('dist')
+ROOT_FILES = (
+    'index.html', '404.html', 'favicon.ico', 'favicon.svg', 'llms.txt',
+    'robots.txt', 'sitemap.xml', '_headers', 'viewer-notices.txt',
+)
+MAX_FILE_BYTES = 25 * 1024**2
+MAX_TOTAL_BYTES = 4 * 1024**3
 
 
 def extract(path, digest):
@@ -31,13 +37,10 @@ def extract(path, digest):
             if (parts[0] != 'dist' or len(parts) < 2 or '\\' in name
                     or any(x in ('', '.', '..') for x in parts)
                     or name in names or stat.S_ISLNK(item.external_attr >> 16)
-                    or item.file_size > 25 * 1024**2 or total > 4 * 1024**3):
+                    or item.file_size > MAX_FILE_BYTES or total > MAX_TOTAL_BYTES):
                 raise ValueError(f'Invalid asset or size: {name!r}')
             names.add(name)
-        required = {'dist/' + f for f in (
-            'index.html', '404.html', 'favicon.ico', 'favicon.svg', 'llms.txt',
-            'robots.txt', 'sitemap.xml', '_headers', 'viewer-notices.txt',
-        )}
+        required = {'dist/' + f for f in ROOT_FILES}
         for case in CASES:
             required.update(f'dist/{case}/{f}' for f in (
                 'index.html', 'static-config.json', 'llms.txt', 'agents/index.json', 'export-report.json'))
