@@ -40,6 +40,7 @@ Extracted from the 77 archived `v1.0.0` rollout logs / 提取自 77 份已归档
 - [`site-root/`](site-root/) — Bilingual root landing page (`index.html`), top-level agent index (`llms.txt`) linking `/pbe/`, `/pn4/`, `/c356/`, and `/rnn/`, custom bilingual `404.html`, `robots.txt`, `sitemap.xml`, UTF-8 response headers (`_headers`), viewer notices (`viewer-notices.txt`), and site favicons (`favicon.svg`, `favicon.ico`).
 - [`overlay/`](overlay/) — Finalized bilingual annotations (`annotations.json`, 34 reviewed entries), message translations (`translations.json`, 469 unique entries across 520 occurrences: 38 user / 57 occurrences + 431 Chinese assistant replies / 463 occurrences; see [translation revision log](docs/translation-revisions.md)), session titles (`sessions.json`, 77 English and 62 Chinese), and case groupings (`cases.json`).
 - [`tools/split_case_sites.py`](tools/split_case_sites.py) — Deterministic splitter dividing the public `codex-home` logs, overlays, and `cases.json` into the four per-case static export inputs (`pbe`, `pn4`, `c356`, `rnn`).
+- [`tools/build_site.py`](tools/build_site.py) and [`tools/package_site_bundle.py`](tools/package_site_bundle.py) — Rebuild the website from the public logs or package a completed static export. Both use [`tools/site-export-config.json`](tools/site-export-config.json).
 - [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (excluding `overlay/sessions.json` and filtering `overlay/translations.json` to the frozen `v1.0.0` user-message subset so `v1.0.0` log ZIPs stay byte-for-byte reproducible, and rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
 - [`wrangler.jsonc`](wrangler.jsonc) — Pure static configuration for Cloudflare Workers Static Assets (`./dist`).
 - [`LICENSE.md`](LICENSE.md), [`LICENSE-MIT`](LICENSE-MIT), & [`CITATION.cff`](CITATION.cff) — Repository licensing split (CC BY 4.0 for docs/overlays, MIT for repository scripts/checkers/tests) and standard citation metadata.
@@ -94,6 +95,30 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 
 ## Reproducing the Static Site Build / 静态导出复现
 
+### Rebuild from the public ZIP / 从公开日志一键重建
+
+Run from the repository root with Python 3.11+, Git, Node 22.23.5 and npm 12.0.2. Download the [unified v1.0.0 log ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip) and provide a local clone of [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) containing the pinned commit.
+
+```bash
+python3 tools/build_site.py \
+  --logs ./research-session-logs-public-2026-12-06.zip \
+  --exporter ../session-analyzer --out ./build/release --check-pinned
+```
+
+### Package an existing export / 单独打包已有站点
+
+With a complete `dist/` tree, only Python 3.11+ and its standard library are required.
+
+```bash
+python3 tools/package_site_bundle.py --dist ./dist --out ./build/repack --check-pinned
+```
+
+Each command writes `AgentResearchTrails-dist.zip` and `AgentResearchTrails-dist.zip.sha256` to a **new** directory after verification. Use `--check-pinned` to match the deployment workflow's tag and ZIP digest. Omit it to build a local candidate for review. See [build requirements and checks](docs/reproducing-site.md) for storage, offline use and troubleshooting.
+
+两条命令共用打包与解包校验逻辑。第一条使用本仓库的最新注释、译文和会话标题，在临时目录构建查看器。第二条直接校验并打包已有的 `dist/`。输出目录须尚不存在。保留 `--check-pinned` 可核对部署配置中的标签和整包 SHA-256，去掉该参数可生成本地候选包。两者均不会改写部署配置、发布或部署。
+
+### Manual export steps / 手动导出步骤
+
 1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/research-session-logs-public-2026-12-06/codex-home`).
 2. Split into `{pbe,pn4,c356,rnn}` using this repository's updated `./overlay` (do not reuse the older `overlay/` inside the `v1.0.0` log ZIP, which predates `sessions.json`):
    ```bash
@@ -125,6 +150,7 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
      --out ./dist/<case>
    ```
 4. Copy `site-root/index.html`, `site-root/llms.txt`, `site-root/404.html`, `site-root/robots.txt`, `site-root/sitemap.xml`, `site-root/_headers`, `site-root/favicon.svg`, `site-root/favicon.ico`, and `site-root/viewer-notices.txt` to `dist/`. The latter combines the pinned viewer’s LICENSE and THIRD_PARTY_NOTICES.md. Check that the four case indexes link all 34 notes to the corresponding Markdown anchors and viewer events.
+5. Run the standalone packaging command above to verify and archive the completed tree.
 
 ## Licensing, Citation & Open Attribution / 许可、引用与开放署名
 

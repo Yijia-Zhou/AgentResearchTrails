@@ -1,2 +1,5 @@
 # Keep frozen Zenodo input bytes identical across Git checkout settings.
 overlay/v1.0.0/*.json text eol=lf
+# Root text is copied verbatim into the deterministic site archive.
+site-root/* text eol=lf
+site-root/favicon.ico binary
