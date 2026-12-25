@@ -34,7 +34,10 @@ def extract(path, digest):
                     or item.file_size > 25 * 1024**2 or total > 4 * 1024**3):
                 raise ValueError(f'Invalid asset or size: {name!r}')
             names.add(name)
-        required = {'dist/' + f for f in ('index.html', 'favicon.ico', 'favicon.svg', 'llms.txt', '_headers')}
+        required = {'dist/' + f for f in (
+            'index.html', '404.html', 'favicon.ico', 'favicon.svg', 'llms.txt',
+            'robots.txt', 'sitemap.xml', '_headers', 'viewer-notices.txt',
+        )}
         for case in CASES:
             required.update(f'dist/{case}/{f}' for f in (
                 'index.html', 'static-config.json', 'llms.txt', 'agents/index.json', 'export-report.json'))
@@ -63,27 +66,53 @@ def mismatch(url, expected, actual, response):
             f'first_offset={offset} {metadata} added_markers={markers}')
 
 
+NOT_FOUND_PROBE = '__verify_not_found_404__'
+
+
+def _request(url):
+    return Request(url, headers={
+        'User-Agent': 'AgentResearchTrails-DeployCheck/1.0 (+https://github.com/Yijia-Zhou/AgentResearchTrails)',
+    })
+
+
 def check_live():
-    files = ['index.html', 'favicon.ico', 'llms.txt']
+    files = ['index.html', 'favicon.ico', 'llms.txt', 'robots.txt', 'sitemap.xml']
     for case in CASES:
         files.extend([case + '/index.html', case + '/static-config.json'])
     for host in ('agentresearchtrails.org', 'www.agentresearchtrails.org'):
         for name in files:
             url = 'https://' + host + '/' + name.removesuffix('index.html')
-            request = Request(url, headers={
-                'User-Agent': 'AgentResearchTrails-DeployCheck/1.0 (+https://github.com/Yijia-Zhou/AgentResearchTrails)',
-            })
             try:
-                response = urlopen(request, timeout=15)
+                response = urlopen(_request(url), timeout=15)
             except HTTPError as error:
                 ray = error.headers.get('CF-Ray', 'unavailable')
                 raise OSError(f'{url} returned HTTP {error.code} (CF-Ray {ray})') from error
             with response:
+                status = getattr(response, 'status', None)
+                if status != 200:
+                    ray = getattr(response, 'headers', {}).get('CF-Ray', 'unavailable')
+                    raise ValueError(f'{url} returned HTTP {status}, expected 200 (CF-Ray {ray})')
                 expected = (ROOT / name).read_bytes()
                 actual = response.read()
                 if actual != expected:
                     raise ValueError(mismatch(url, expected, actual, response))
-        print(f'{host}: {len(files)} live files matched')
+        not_found_url = f'https://{host}/{NOT_FOUND_PROBE}'
+        try:
+            response = urlopen(_request(not_found_url), timeout=15)
+        except HTTPError as error:
+            if error.code != 404:
+                ray = error.headers.get('CF-Ray', 'unavailable')
+                raise OSError(f'{not_found_url} returned HTTP {error.code} (CF-Ray {ray}), expected 404') from error
+            with error:
+                expected = (ROOT / '404.html').read_bytes()
+                actual = error.read()
+                if actual != expected:
+                    raise ValueError(mismatch(not_found_url, expected, actual, error))
+        else:
+            with response:
+                status = getattr(response, 'status', 200)
+                raise ValueError(f'{not_found_url} returned HTTP {status}, expected 404')
+        print(f'{host}: {len(files)} live files + HTTP 404 page matched')
 
 
 if __name__ == '__main__':

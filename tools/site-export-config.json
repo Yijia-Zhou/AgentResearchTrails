@@ -1,0 +1,52 @@
+{
+  "siteTag": "site-v1.3.0",
+  "exporter": {
+    "repository": "Yijia-Zhou/session-analyzer",
+    "branch": "v0.3.0-development",
+    "commit": "a9e2eaa44afe77a91d0ed6a27af597eaab492fe8",
+    "nodeVersion": "22.23.5",
+    "npmVersion": "12.0.2"
+  },
+  "common": {
+    "source": "codex",
+    "repo": "/research-session-logs",
+    "projectPathSemantics": "posix",
+    "agentText": true,
+    "homeUrl": "../",
+    "homeLabel": "AgentResearchTrails"
+  },
+  "cases": {
+    "pbe": {
+      "title": "PBE — AgentResearchTrails",
+      "description": "28 redacted AI research sessions resolving the PBE local monotonicity sign split (condition C6) with 192-bit Arb, a 173,149-box interval certificate, and Lean 4 formalization.",
+      "canonicalUrl": "https://agentresearchtrails.org/pbe/",
+      "packageUrl": "https://zenodo.org/records/25047152/files/agentresearchtrails-pbe-logs-2026-12-06.zip?download=1",
+      "packageSha256": "6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8",
+      "dataVersion": "d2fb3a0a9a048efe16adcc51b05b1df2f77b170704d01163fac67036bb31f8fa"
+    },
+    "pn4": {
+      "title": "PN4 — AgentResearchTrails",
+      "description": "28 redacted AI research sessions investigating the 5D six-MUB Shannon entropy minimum (PN4, ~10.2524 bits, 300 equality rays) with outward rounding, independent audit, and Lean 4 kernel verification.",
+      "canonicalUrl": "https://agentresearchtrails.org/pn4/",
+      "packageUrl": "https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-logs-2026-12-06.zip?download=1",
+      "packageSha256": "f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f",
+      "dataVersion": "db73c851761063a89d8a6b7fb6ccdb92d8671de6b8a1891ab5627af455b0f081"
+    },
+    "c356": {
+      "title": "C356 — AgentResearchTrails",
+      "description": "4 redacted AI research sessions auditing exchange–correlation functionals C356 vs. C2 (arXiv:2611.13329) on MGCDB84 with CPU diagnostics and 12 self-consistent T4/CUDA 12 reaction trials (null result).",
+      "canonicalUrl": "https://agentresearchtrails.org/c356/",
+      "packageUrl": "https://zenodo.org/records/25047872/files/agentresearchtrails-c356-logs-2026-12-06.zip?download=1",
+      "packageSha256": "4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243",
+      "dataVersion": "8dc03f02ee8f075124099c0cb8998458fc7e8ae88a95d417642bac8bf2629b77"
+    },
+    "rnn": {
+      "title": "RNN — AgentResearchTrails",
+      "description": "17 redacted AI research sessions testing finite-size Lyapunov spectrum resolution near the onset of chaos (g ≈ 1) in random tanh recurrent neural networks (inconclusive within tested resolution).",
+      "canonicalUrl": "https://agentresearchtrails.org/rnn/",
+      "packageUrl": "https://zenodo.org/records/25047985/files/agentresearchtrails-rnn-logs-2026-12-06.zip?download=1",
+      "packageSha256": "e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269",
+      "dataVersion": "2fa8582279c3b503a4843f849e239aa35d3d2f316b9bd2d963328494285d793e"
+    }
+  }
+}

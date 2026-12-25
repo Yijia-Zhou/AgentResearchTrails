@@ -94,17 +94,36 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 
 ## Reproducing the Static Site Build / 静态导出复现
 
-1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/codex-home`).
+1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/research-session-logs-public-2026-12-06/codex-home`).
 2. Split into `{pbe,pn4,c356,rnn}` using this repository's updated `./overlay` (do not reuse the older `overlay/` inside the `v1.0.0` log ZIP, which predates `sessions.json`):
    ```bash
    python3 tools/split_case_sites.py \
-     --codex-home ./logs/codex-home \
+     --codex-home ./logs/research-session-logs-public-2026-12-06/codex-home \
      --overlay ./overlay \
      --cases ./overlay/cases.json \
      --out ./build/case-sites
    ```
    *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and the frozen `v1.0.0` `annotations.json` / `translations.json` snapshots under `overlay/v1.0.0/` are filtered per case so the generated ZIPs preserve their published SHA-256 digests.)*
-3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`9274bf0`](https://github.com/Yijia-Zhou/session-analyzer/commit/9274bf0c22e485348b28da62b4904c287ec3dc9b)) after `npm ci` and `npm run build` in the exporter checkout (Node 24.24.0, npm 12.0.2). Use `--repo /research-session-logs`, `--project-path-semantics posix`, `--agent-text`, `--overlay`, `--agent-cases`, `--title "<Case> — AgentResearchTrails"`, `--home-url "../"`, `--home-label "AgentResearchTrails"`, `--package-url` (pointing to each case's Zenodo `v1.0.0` log ZIP), and `--package-sha256` into `dist/<case>/`.
+3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`a9e2eaa`](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8)) after `npm ci` and `npm run build` in the exporter checkout (Node 22.23.5, npm 12.0.2). Exact per-case `--title`, `--description`, `--canonical-url`, `--package-url`, `--package-sha256`, and expected `dataVersion` digests are pinned in [`tools/site-export-config.json`](tools/site-export-config.json) (all flags participate in `dataVersion`, so use the exact values from that file to reproduce the release digests):
+   ```bash
+   # Repeat for each case in {pbe, pn4, c356, rnn} using the exact values from tools/site-export-config.json
+   node /path/to/session-analyzer/server.js export-static \
+     --source codex \
+     --codex-home ./build/case-sites/<case>/codex-home \
+     --repo /research-session-logs \
+     --project-path-semantics posix \
+     --agent-text \
+     --overlay ./build/case-sites/<case>/overlay \
+     --agent-cases ./build/case-sites/<case>/cases.json \
+     --title "<cases.<case>.title>" \
+     --description "<cases.<case>.description>" \
+     --canonical-url "<cases.<case>.canonicalUrl>" \
+     --home-url "../" \
+     --home-label "AgentResearchTrails" \
+     --package-url "<cases.<case>.packageUrl>" \
+     --package-sha256 "<cases.<case>.packageSha256>" \
+     --out ./dist/<case>
+   ```
 4. Copy `site-root/index.html`, `site-root/llms.txt`, `site-root/404.html`, `site-root/robots.txt`, `site-root/sitemap.xml`, `site-root/_headers`, `site-root/favicon.svg`, `site-root/favicon.ico`, and `site-root/viewer-notices.txt` to `dist/`. The latter combines the pinned viewer’s LICENSE and THIRD_PARTY_NOTICES.md. Check that the four case indexes link all 34 notes to the corresponding Markdown anchors and viewer events.
 
 ## Licensing, Citation & Open Attribution / 许可、引用与开放署名
@@ -116,7 +135,7 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 ## Manual Cloudflare deployment / 手动部署
 
 The **Deploy verified website** workflow runs only on manual dispatch from
-`main`. It uses the prebuilt `site-v1.2.0` release. No build, push or PR
+`main`. It uses the prebuilt `site-v1.3.0` release. No build, push or PR
 automatically deploys the site.
 
 1. In Settings → Environments → `production`, restrict deployment to the
@@ -129,19 +148,20 @@ automatically deploys the site.
    and `dry-run`. Check the release digest and Wrangler output. This offline
    simulation does not verify account permissions.
    To check an existing deployment, choose `verify-only` instead. This
-   downloads and verifies the same release, then compares 11 public
-   resources per domain byte for byte. It skips Wrangler and the production
-   job, requires no Cloudflare secrets and cannot publish changes.
+   downloads and verifies the same release, then compares 13 public
+   resources and the custom HTTP 404 page per domain byte for byte. It skips
+   Wrangler and the production job, requires no Cloudflare secrets and cannot
+   publish changes.
    After a successful upload followed by a failed live check, start a
    **new** verify-only run instead of rerunning the deployment job.
    HTTP errors include the URL, status and Cloudflare Ray ID if available.
 3. To publish, dispatch again with `production`. Approve the environment
    request if configured. Both jobs verify the pinned ZIP and sidecar.
-   The deployed homepage, favicon, llms.txt, four case pages and data
-   configurations are checked on both domains. A failed live check may
-   follow a successful upload. Inspect the Worker version and any HTML
-   transformations or stale cache before retrying. Rollback is manual
-   from the Worker's deployment history.
+   The deployed homepage, favicon, llms.txt, robots.txt, sitemap.xml, custom
+   404 page, four case pages and data configurations are checked on both
+   domains. A failed live check may follow a successful upload. Inspect the
+   Worker version and any HTML transformations or stale cache before retrying.
+   Rollback is manual from the Worker's deployment history.
 4. For a new release, retain both asset names. Update SITE_TAG, SITE_SHA256
    and the run name in the workflow via review, using the independently
    scanned ZIP digest. Keep the ZIP layout as files under dist/ without
@@ -151,4 +171,4 @@ automatically deploys the site.
 默认只做预检。生产部署前请在 GitHub 的 production 环境设置分支限制及审批规则。
 如果未设置审批，选择 production 后可能直接上线。线上检查失败不会自动回滚。
 
-如需单独验收线上版本，请新建一次 `verify-only` 运行。它会校验发布包并比对两个域名共 22 个资源，无需 Cloudflare 凭证。若上传成功但验收失败，请勿直接重跑生产部署任务。
+如需单独验收线上版本，请新建一次 `verify-only` 运行。它会校验发布包并比对两个域名共 26 个公开资源及自定义 HTTP 404 页面，无需 Cloudflare 凭证。若上传成功但验收失败，请勿直接重跑生产部署任务。
