@@ -41,7 +41,7 @@ Both commands default to `--out ./build/release`. Choose a new directory outside
 | `CANDIDATE` | Without `--check-pinned`, all input and round-trip checks still run. The ZIP digest is available for review. |
 | Failure | Check the first failing input, version, path or hash. The scripts leave any existing destination untouched and do not save a failed candidate. |
 
-For `site-v1.4.0`, the reference build on Linux with Python 3.12.16 and zlib 1.3 produced 1,996 files (2,195,997,194 uncompressed bytes) and a 231,687,270-byte ZIP. Different compressor versions can produce different bytes. If the case versions match but the whole ZIP differs, compare the input file hashes, root line endings, ZIP settings and the Python/zlib versions printed by the packager.
+For `site-v1.4.0`, the reference build on Linux with Python 3.12.16 and zlib 1.3 produced 1,996 files (2,195,998,303 uncompressed bytes) and a 231,687,636-byte ZIP. Different compressor versions can produce different bytes. If the case versions match but the whole ZIP differs, compare the input file hashes, root line endings, ZIP settings and the Python/zlib versions printed by the packager.
 
 ## Reviewing an intentional change
 
