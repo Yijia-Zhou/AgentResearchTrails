@@ -1,0 +1,111 @@
+{
+  "siteTag": "site-v1.4.0",
+  "archiveName": "AgentResearchTrails-dist.zip",
+  "archiveBytes": 231687270,
+  "archiveSha256": "474132f475d42608ba81d95a9c6226b25777d558dd0869752deda29574b5d07e",
+  "fileCount": 1996,
+  "uncompressedBytes": 2195997194,
+  "largestFile": {
+    "path": "dist/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/detail/6d1e1d6ad1dc3e987e15ea8815fa169e.json",
+    "bytes": 5242865
+  },
+  "exporterCommit": "a9e2eaa44afe77a91d0ed6a27af597eaab492fe8",
+  "cases": {
+    "pbe": {
+      "packageUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-logs-v1.0.1.zip?download=1",
+      "packageSha256": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49",
+      "dataVersion": "a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5",
+      "sessionCount": 28,
+      "eventCount": 19224,
+      "canonicalRawFiles": 29,
+      "rawRecordsExactParity": 12826,
+      "localizedRawSearchRecords": {
+        "en": 12826,
+        "zh-CN": 12826
+      },
+      "agentMarkdownFiles": 78,
+      "agentMarkdownBytes": 12661294,
+      "fileCount": 501,
+      "totalBytes": 433230156,
+      "overlay": {
+        "sessions": 28,
+        "annotations": 9,
+        "translations": 108,
+        "occurrences": 137
+      },
+      "warningCounts": {}
+    },
+    "pn4": {
+      "packageUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-logs-v1.0.1.zip?download=1",
+      "packageSha256": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654",
+      "dataVersion": "8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1",
+      "sessionCount": 28,
+      "eventCount": 55181,
+      "canonicalRawFiles": 39,
+      "rawRecordsExactParity": 32500,
+      "localizedRawSearchRecords": {
+        "en": 32500,
+        "zh-CN": 32500
+      },
+      "agentMarkdownFiles": 195,
+      "agentMarkdownBytes": 35265548,
+      "fileCount": 902,
+      "totalBytes": 1170462995,
+      "overlay": {
+        "sessions": 28,
+        "annotations": 10,
+        "translations": 196,
+        "occurrences": 205
+      },
+      "warningCounts": {}
+    },
+    "c356": {
+      "packageUrl": "https://zenodo.org/records/25647918/files/agentresearchtrails-c356-logs-v1.0.1.zip?download=1",
+      "packageSha256": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4",
+      "dataVersion": "2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268",
+      "sessionCount": 4,
+      "eventCount": 15043,
+      "canonicalRawFiles": 9,
+      "rawRecordsExactParity": 8765,
+      "localizedRawSearchRecords": {
+        "en": 8765,
+        "zh-CN": 8765
+      },
+      "agentMarkdownFiles": 57,
+      "agentMarkdownBytes": 10783619,
+      "fileCount": 258,
+      "totalBytes": 328079324,
+      "overlay": {
+        "sessions": 4,
+        "annotations": 7,
+        "translations": 100,
+        "occurrences": 102
+      },
+      "warningCounts": {}
+    },
+    "rnn": {
+      "packageUrl": "https://zenodo.org/records/25647924/files/agentresearchtrails-rnn-logs-v1.0.1.zip?download=1",
+      "packageSha256": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c",
+      "dataVersion": "95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3",
+      "sessionCount": 17,
+      "eventCount": 11015,
+      "canonicalRawFiles": 18,
+      "rawRecordsExactParity": 7481,
+      "localizedRawSearchRecords": {
+        "en": 7481,
+        "zh-CN": 7481
+      },
+      "agentMarkdownFiles": 48,
+      "agentMarkdownBytes": 7585119,
+      "fileCount": 326,
+      "totalBytes": 264055934,
+      "overlay": {
+        "sessions": 17,
+        "annotations": 8,
+        "translations": 65,
+        "occurrences": 76
+      },
+      "warningCounts": {}
+    }
+  }
+}

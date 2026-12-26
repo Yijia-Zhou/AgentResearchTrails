@@ -1,5 +1,5 @@
 {
-  "siteTag": "site-v1.3.0",
+  "siteTag": "site-v1.4.0",
   "exporter": {
     "repository": "Yijia-Zhou/session-analyzer",
     "branch": "v0.3.0-development",
@@ -20,45 +20,45 @@
       "title": "PBE — AgentResearchTrails",
       "description": "28 redacted AI research sessions resolving the PBE local monotonicity sign split (condition C6) with 192-bit Arb, a 173,149-box interval certificate, and Lean 4 formalization.",
       "canonicalUrl": "https://agentresearchtrails.org/pbe/",
-      "packageUrl": "https://zenodo.org/records/25047152/files/agentresearchtrails-pbe-logs-2026-12-06.zip?download=1",
-      "packageSha256": "6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8",
-      "dataVersion": "d2fb3a0a9a048efe16adcc51b05b1df2f77b170704d01163fac67036bb31f8fa"
+      "packageUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-logs-v1.0.1.zip?download=1",
+      "packageSha256": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49",
+      "dataVersion": "a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5"
     },
     "pn4": {
       "title": "PN4 — AgentResearchTrails",
       "description": "28 redacted AI research sessions investigating the 5D six-MUB Shannon entropy minimum (PN4, ~10.2524 bits, 300 equality rays) with outward rounding, independent audit, and Lean 4 kernel verification.",
       "canonicalUrl": "https://agentresearchtrails.org/pn4/",
-      "packageUrl": "https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-logs-2026-12-06.zip?download=1",
-      "packageSha256": "f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f",
-      "dataVersion": "db73c851761063a89d8a6b7fb6ccdb92d8671de6b8a1891ab5627af455b0f081"
+      "packageUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-logs-v1.0.1.zip?download=1",
+      "packageSha256": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654",
+      "dataVersion": "8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1"
     },
     "c356": {
       "title": "C356 — AgentResearchTrails",
       "description": "4 redacted AI research sessions auditing exchange–correlation functionals C356 vs. C2 (arXiv:2611.13329) on MGCDB84 with CPU diagnostics and 12 self-consistent T4/CUDA 12 reaction trials (null result).",
       "canonicalUrl": "https://agentresearchtrails.org/c356/",
-      "packageUrl": "https://zenodo.org/records/25047872/files/agentresearchtrails-c356-logs-2026-12-06.zip?download=1",
-      "packageSha256": "4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243",
-      "dataVersion": "8dc03f02ee8f075124099c0cb8998458fc7e8ae88a95d417642bac8bf2629b77"
+      "packageUrl": "https://zenodo.org/records/25647918/files/agentresearchtrails-c356-logs-v1.0.1.zip?download=1",
+      "packageSha256": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4",
+      "dataVersion": "2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268"
     },
     "rnn": {
       "title": "RNN — AgentResearchTrails",
       "description": "17 redacted AI research sessions testing finite-size Lyapunov spectrum resolution near the onset of chaos (g ≈ 1) in random tanh recurrent neural networks (inconclusive within tested resolution).",
       "canonicalUrl": "https://agentresearchtrails.org/rnn/",
-      "packageUrl": "https://zenodo.org/records/25047985/files/agentresearchtrails-rnn-logs-2026-12-06.zip?download=1",
-      "packageSha256": "e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269",
-      "dataVersion": "2fa8582279c3b503a4843f849e239aa35d3d2f316b9bd2d963328494285d793e"
+      "packageUrl": "https://zenodo.org/records/25647924/files/agentresearchtrails-rnn-logs-v1.0.1.zip?download=1",
+      "packageSha256": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c",
+      "dataVersion": "95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3"
     }
   },
   "sourceArchive": {
-    "root": "research-session-logs-public-2026-12-06",
-    "bytes": 20231740,
-    "sha256": "aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6"
+    "root": "research-session-logs-public-v1.0.1",
+    "bytes": 20161357,
+    "sha256": "45b8da539355e7cae9e5c9966b0ec87faf875e1828e5e2b9184bcf8d2b6e94b5"
   },
   "packaging": {
     "formatVersion": 1,
     "archiveName": "AgentResearchTrails-dist.zip",
     "rootPrefix": "dist/",
-    "timestamp": "2026-12-25T00:00:00",
+    "timestamp": "2026-12-26T00:00:00",
     "compression": "deflate",
     "compressionLevel": 6,
     "createSystem": 3,
