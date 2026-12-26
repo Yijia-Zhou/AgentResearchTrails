@@ -1,0 +1,142 @@
+{
+  "exporter": "a9e2eaa44afe77a91d0ed6a27af597eaab492fe8",
+  "locales": [
+    "en"
+  ],
+  "raw": false,
+  "cases": {
+    "pbe": {
+      "sessionTitles": 28,
+      "annotations": 9,
+      "translations": 108,
+      "draftWarnings": 0,
+      "translatedEvents": 137,
+      "commandAnnotations": 1,
+      "packageSha256": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49",
+      "sessionCount": 28,
+      "eventCount": 19224,
+      "fileCount": 323,
+      "totalBytes": 200978243,
+      "diagnosticCounts": {
+        "CODEX_CURRENT_ROLLOUT_UNAVAILABLE": 1,
+        "CODEX_HISTORY_HEAD_INFERRED": 28
+      },
+      "warningCounts": {}
+    },
+    "pn4": {
+      "sessionTitles": 28,
+      "annotations": 10,
+      "translations": 196,
+      "draftWarnings": 0,
+      "translatedEvents": 205,
+      "commandAnnotations": 1,
+      "packageSha256": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654",
+      "sessionCount": 28,
+      "eventCount": 55181,
+      "fileCount": 577,
+      "totalBytes": 553844051,
+      "diagnosticCounts": {
+        "CODEX_CURRENT_ROLLOUT_UNAVAILABLE": 1,
+        "CODEX_HISTORY_HEAD_INFERRED": 28
+      },
+      "warningCounts": {}
+    },
+    "c356": {
+      "sessionTitles": 4,
+      "annotations": 7,
+      "translations": 100,
+      "draftWarnings": 0,
+      "translatedEvents": 102,
+      "commandAnnotations": 0,
+      "packageSha256": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4",
+      "sessionCount": 4,
+      "eventCount": 15043,
+      "fileCount": 177,
+      "totalBytes": 155321739,
+      "diagnosticCounts": {
+        "CODEX_CURRENT_ROLLOUT_UNAVAILABLE": 1,
+        "CODEX_HISTORY_HEAD_INFERRED": 4
+      },
+      "warningCounts": {
+        "PATCH_PREVIEW_TRUNCATED": 1
+      }
+    },
+    "rnn": {
+      "sessionTitles": 17,
+      "annotations": 8,
+      "translations": 65,
+      "draftWarnings": 0,
+      "translatedEvents": 76,
+      "commandAnnotations": 0,
+      "packageSha256": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c",
+      "sessionCount": 17,
+      "eventCount": 11015,
+      "fileCount": 215,
+      "totalBytes": 119438927,
+      "diagnosticCounts": {
+        "CODEX_CURRENT_ROLLOUT_UNAVAILABLE": 1,
+        "CODEX_HISTORY_HEAD_INFERRED": 17
+      },
+      "warningCounts": {}
+    }
+  },
+  "result": "PASS",
+  "scope": "P2-B temporary English viewer and agent-text exports, no Raw routes or deployment ZIP. Package URLs use example.invalid with actual ZIP hashes. No final dataVersion.",
+  "tool": "tools/smoke_candidate.py",
+  "toolSha256": "3fe7199df7c60b87c9d4f4db0dcbfbd746f2fd495c496578cbb0f01865216bdf",
+  "exporterRepository": "Yijia-Zhou/session-analyzer",
+  "node": "22.23.5",
+  "npm": "12.0.2",
+  "reviewedOverlayCommit": "9891fe57f5a3567a3cda6a83027b395694df1a57",
+  "checks": [
+    "Pinned exporter and clean npm install from cache",
+    "Compare all packaged overlay rows to reviewed snapshot",
+    "Resolve JSONL event anchors, including two command completions, and recalculate sourceSha256 on every translation occurrence",
+    "Verify exported overlay text, IDs, Markdown presence and sf1 permalinks against actual source files and line numbers",
+    "Check page and agent metadata including package digest and block counts"
+  ],
+  "totals": {
+    "sessionCount": 77,
+    "sessionTitles": 77,
+    "annotations": 34,
+    "commandAnnotations": 2,
+    "translations": 469,
+    "translatedEvents": 520,
+    "draftWarnings": 0,
+    "fileCount": 1292,
+    "totalBytes": 1029582960
+  },
+  "additionalArchiveChecks": {
+    "unifiedSha256": "45b8da539355e7cae9e5c9966b0ec87faf875e1828e5e2b9184bcf8d2b6e94b5",
+    "splitSha256": {
+      "pbe": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49",
+      "pn4": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654",
+      "c356": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4",
+      "rnn": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c"
+    },
+    "identicalSplitRollouts": 77,
+    "identicalSessionIndexRows": 77,
+    "identicalEditEntries": 147,
+    "frozenOverlayFiles": 4,
+    "sessionsWithChanges": 30,
+    "comparisonToV100": {
+      "records": 61572,
+      "custom_tool_call_output": 103,
+      "function_call_output": 2,
+      "item_completed:CommandExecution": 3
+    }
+  },
+  "archiveDiagnostics": "No private rollout-pointer database is distributed. The exporter inferred unique file-based histories.",
+  "viewerWarnings": [
+    {
+      "case": "c356",
+      "session": "03-01-A02",
+      "lines": [
+        802
+      ],
+      "code": "PATCH_PREVIEW_TRUNCATED",
+      "omittedLines": 3406,
+      "unchangedAgainstV100": true
+    }
+  ]
+}

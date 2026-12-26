@@ -1,0 +1,576 @@
+{
+  "auditPhase": "P2-C closure (read-only Zenodo API metadata/MD5 + local PBE archive + release text verification)",
+  "auditedAtUtc": "2026-12-26T17:20:55Z",
+  "expectedPublicationDate": "2026-12-27",
+  "allDraftsUnpublished": true,
+  "anonymousDownloadVerification": "pending-P2-D",
+  "filesSummary": {
+    "totalDraftFiles": 16,
+    "zenodoServerMd5AndSizeMatched": 16,
+    "reusedFromV100Md5AndSizeMatched": 6,
+    "newlyUploadedInV101": 10,
+    "anonymousDownloadVerification": "pending-P2-D"
+  },
+  "companionReleaseTextAssets": {
+    "ARCHIVE-MANIFEST-v1.0.1.json": {
+      "bytes": 10472,
+      "sha256": "e8459522fbbc84e10ca9c40b79c87c734981746a994982820ad1bfda36002fd4",
+      "publicationDate": "2026-12-27",
+      "siteBundleSha256Bound": "ded54c5e10a295c65be8c6b625f50e3eb5ce4bd750a9fed037a311e9c0a97e26",
+      "matchedLiveZenodoDrafts": 4
+    },
+    "CHANGELOG-v1.0.1.md": {
+      "bytes": 7817,
+      "sha256": "a2c882240fd2b9e37a6692b873e5841e4ace22bca732274c8fe5b535c6686d54",
+      "releaseDateFound": "2026-12-27",
+      "siteBundleSha256Bound": "ded54c5e10a295c65be8c6b625f50e3eb5ce4bd750a9fed037a311e9c0a97e26"
+    }
+  },
+  "cases": {
+    "pbe": {
+      "conceptId": 25047151,
+      "conceptDoi": "10.5281/zenodo.25047151",
+      "previousV100RecordId": 25047152,
+      "draftRecordId": 25647934,
+      "reservedDoi": "10.5281/zenodo.25647934",
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "publicationDate": "2026-12-27",
+      "state": "unsubmitted",
+      "submitted": false,
+      "isDraft": true,
+      "isPublished": false,
+      "rdmValidationErrors": null,
+      "communities": [
+        "agentresearchtrails"
+      ],
+      "relatedIdentifiers": [
+        {
+          "identifier": "https://agentresearchtrails.org/pbe/",
+          "relation": "isDocumentedBy",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://agentresearchtrails.org",
+          "relation": "isPartOf",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0",
+          "relation": "isDerivedFrom",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1",
+          "relation": "isSupplementedBy",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/session-analyzer",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pbe",
+          "relation": "isSupplementedBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "10.1103/PhysRevLett.77.3865",
+          "relation": "cites",
+          "resource_type": "publication-article",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "10.1063/5.0172058",
+          "relation": "cites",
+          "resource_type": "publication-article",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "10.1002/jcc.70005",
+          "relation": "cites",
+          "resource_type": "publication-article",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "10.1109/SCW63240.2024.00027",
+          "relation": "cites",
+          "resource_type": "publication-conferencepaper",
+          "scheme": "doi"
+        }
+      ],
+      "references": [
+        "AgentResearchTrails PBE Interactive Viewer and Agent Index (https://agentresearchtrails.org/pbe/ and https://agentresearchtrails.org/pbe/llms.txt).",
+        "AgentResearchTrails Corpus Portal and Zenodo Community (https://agentresearchtrails.org and https://zenodo.org/communities/agentresearchtrails).",
+        "AgentResearchTrails Repository and Release v1.0.1 (unified revised logs and manifest: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1; historical v1.0.0 provenance: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0).",
+        "session-analyzer v0.3.0-development (v1.0.1 viewer/exporter commit a9e2eaa, https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8; historical v1.0.0 commit ed67dad)."
+      ],
+      "notes": "Part of the 4-study AgentResearchTrails corpus (2 proofs [PBE, PN4] + 1 null-result audit [C356] + 1 inconclusive study [RNN]) aggregated under the AgentResearchTrails Zenodo Community. Version 1.0.1 revises the v1.0.0 PBE session logs (59 tool-output records updated, 30 missing search references recovered, both local DFT_exconditions code searches restored, divergent mirror 01-02:172-173 sanitized) and updates the PBE public materials ZIP by replacing the 4 third-party reference PDFs with references.json metadata (all 20 proof and replay files remain byte-identical). Licensed under CC BY 4.0, with verification scripts and Lean 4 code also reusable under MIT. Closed-domain interval certificates (Q_s &gt; 1e-6 in Round 2; raised to Q_s &gt; 3/8000 by Review B over 173,149 boxes) cover fixed zeta = 0, 1e-4 &lt;= r_s &lt;= 5, 0 &lt;= s &lt;= 5, while Lean 4 proves the fixed-s second-derivative identity on r_s &gt; 0, s &gt;= 0 (fixed zeta = 0). Includes the v1.0.1 5-part Round-3 PBE archive (PBE_round3_Windows_full_audited.zip.001-.005; reassembled combined size 419,736,463 bytes, combined SHA-256 634a7db2f792c9dd0ab3f46e6e18db774a88aa20c1410ad5ac0a60d84754ea84; historical v1.0.0 was 436,152,135 bytes / 7f17f760...). Paired EVI difference attribution covers rebuilt W4-11 H2 in Round 1 and rebuilt frozen grids for H2, N2, and H2O in round2/README_ZH.md (not extrapolated to all 96 W4-11 molecules); Review B occurred outside local session logs and enters in session 01-03.",
+      "htmlAudit": {
+        "descriptionLengthChars": 26070,
+        "descriptionSha256": "722a0027551f3b60004ea3b2cfb65e36c224d54856564ed7879197a59a92ca12",
+        "uniqueSha256CountInHtmlAndNotes": 15,
+        "staleV100ArchiveHashesFound": [],
+        "missingV101ZipSha256InDescription": [],
+        "p1WordingContradictionsFound": []
+      },
+      "files": [
+        {
+          "filename": "agentresearchtrails-pbe-logs-v1.0.1.zip",
+          "zenodoServerBytes": 4271089,
+          "zenodoServerMd5": "79e533ca4c19ede4841cb58de1604ee7",
+          "expectedSha256FromLocalManifest": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-pbe-logs-v1.0.1.zip.sha256",
+          "zenodoServerBytes": 106,
+          "zenodoServerMd5": "53c6c6b2cc997c4c73d21ab54aa69165",
+          "expectedSha256FromLocalManifest": "33509044ec8e4c5e5893f345cf8e50bdcdf520238fe2db1c0bc63a189ad41687",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-pbe-materials-v1.0.1.zip",
+          "zenodoServerBytes": 424360122,
+          "zenodoServerMd5": "fd605f949a2e40ef633301b0e1f63417",
+          "expectedSha256FromLocalManifest": "8f8c0cd1c80350471e1377b1f4e4e41bf55ba1fb75967d8899cfc16046f8879e",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-pbe-materials-v1.0.1.zip.sha256",
+          "zenodoServerBytes": 111,
+          "zenodoServerMd5": "a82a579bd4462dd454f17a0529cbc43f",
+          "expectedSha256FromLocalManifest": "dc18aa97abd899ea07e80f93fd85fe942b3680dcdbd540c2e3276197e4ead1ac",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        }
+      ],
+      "localPbeMaterialsArchiveInspection": {
+        "filename": "agentresearchtrails-pbe-materials-v1.0.1.zip",
+        "localOuterBytes": 424360122,
+        "localOuterMd5MatchedZenodoServer": true,
+        "localOuterMd5": "fd605f949a2e40ef633301b0e1f63417",
+        "localOuterSha256": "8f8c0cd1c80350471e1377b1f4e4e41bf55ba1fb75967d8899cfc16046f8879e",
+        "outerMemberCount": 20,
+        "innerRound3PartCount": 5,
+        "innerRound3Parts": [
+          "PBE_round3_Windows_full_audited.zip.001",
+          "PBE_round3_Windows_full_audited.zip.002",
+          "PBE_round3_Windows_full_audited.zip.003",
+          "PBE_round3_Windows_full_audited.zip.004",
+          "PBE_round3_Windows_full_audited.zip.005"
+        ],
+        "innerReassembledBytes": 419736463,
+        "innerReassembledSha256": "634a7db2f792c9dd0ab3f46e6e18db774a88aa20c1410ad5ac0a60d84754ea84"
+      }
+    },
+    "pn4": {
+      "conceptId": 25047013,
+      "conceptDoi": "10.5281/zenodo.25047013",
+      "previousV100RecordId": 25047014,
+      "draftRecordId": 25647860,
+      "reservedDoi": "10.5281/zenodo.25647860",
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "publicationDate": "2026-12-27",
+      "state": "unsubmitted",
+      "submitted": false,
+      "isDraft": true,
+      "isPublished": false,
+      "rdmValidationErrors": null,
+      "communities": [
+        "agentresearchtrails"
+      ],
+      "relatedIdentifiers": [
+        {
+          "identifier": "https://agentresearchtrails.org/pn4/",
+          "relation": "isDocumentedBy",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://agentresearchtrails.org",
+          "relation": "isPartOf",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0",
+          "relation": "isDerivedFrom",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1",
+          "relation": "isSupplementedBy",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/session-analyzer",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://openquantumproblems.com/np/PN4",
+          "relation": "cites",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchProofs/tree/main/pn4",
+          "relation": "isSupplementedBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/PROOF.md",
+          "relation": "isDocumentedBy",
+          "resource_type": "publication-other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/verification/pn4/receipts/windows-replay-2026-12-14/REPLAY.md",
+          "relation": "isDocumentedBy",
+          "resource_type": "publication-other",
+          "scheme": "url"
+        }
+      ],
+      "references": [
+        "AgentResearchTrails PN4 Interactive Viewer and Agent Index (https://agentresearchtrails.org/pn4/ and https://agentresearchtrails.org/pn4/llms.txt).",
+        "AgentResearchTrails Corpus Portal and Zenodo Community (https://agentresearchtrails.org and https://zenodo.org/communities/agentresearchtrails).",
+        "AgentResearchTrails Repository and Release v1.0.1 (unified revised logs and manifest: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1; historical v1.0.0 provenance: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0).",
+        "session-analyzer v0.3.0-development (v1.0.1 viewer/exporter commit a9e2eaa, https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8; historical v1.0.0 commit ed67dad).",
+        "J.-P. Bruneton and contributors, 'PN4 — Minimum Shannon entropy sum for the six mutually unbiased bases in dimension five', Open Problems in Quantum Mechanics for AI Agents, https://openquantumproblems.com/np/PN4 (content licensed under CC BY 4.0; source repository github.com/jpbruneton/open_quantum_problems, commit 9c62ab0)."
+      ],
+      "notes": "Part of the 4-study AgentResearchTrails corpus (2 proofs [PBE, PN4] + 1 null-result audit [C356] + 1 inconclusive study [RNN]) aggregated under the AgentResearchTrails Zenodo Community. Version 1.0.1 revises the v1.0.0 PN4 session logs (5 tool-output records updated, overlays expanded to 28 session titles and 196 translations, INDEX.json/README_ZH.md/sanitize_report.json/ATTRIBUTION.md bundled) while carrying forward the byte-identical Zenodo v1.0.0 materials archive (agentresearchtrails-pn4-materials-2026-12-09.zip, derived from 2026-12-09 GitHub Release v1.0.0 with the 2026-12-10 replacement of 8 unshared Google Docs/Drive links across PN4_global_audit_ZH.md (1) and PN4_审查跟进.md (7) by verified in-package relative paths, all inner archives byte-for-byte unchanged). Licensed under CC BY 4.0, with verification scripts and Lean 4 code also reusable under MIT. Records an independent Lean 4 (v4.37.0-rc1) kernel-verified formal proof completed on 2026-12-04 over 6,584,630 boxes (821 modules, global_bound, equality_iff, equality_count = 300 pure-state rays, rank_two_strict, rechecked by leanchecker.exe), concurrent with J.-P. Bruneton's 2026-12-07 site note on openquantumproblems.com/np/PN4. Global certificate generation occurred in an out-of-log cloud session documented at the start of session 02-06.",
+      "htmlAudit": {
+        "descriptionLengthChars": 28049,
+        "descriptionSha256": "e87a677e4278d1a9017a50dfab4809b37338606a3adaf510afb28d88db4e3b04",
+        "uniqueSha256CountInHtmlAndNotes": 20,
+        "staleV100ArchiveHashesFound": [],
+        "missingV101ZipSha256InDescription": [],
+        "p1WordingContradictionsFound": []
+      },
+      "files": [
+        {
+          "filename": "agentresearchtrails-pn4-logs-v1.0.1.zip",
+          "zenodoServerBytes": 8229160,
+          "zenodoServerMd5": "60798248c7c2ffe27d087a40208583f7",
+          "expectedSha256FromLocalManifest": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-pn4-logs-v1.0.1.zip.sha256",
+          "zenodoServerBytes": 106,
+          "zenodoServerMd5": "d240095229078caec56629e19b9eefb9",
+          "expectedSha256FromLocalManifest": "5ffc08a6a829884f8dd0ebf0560e9afc1ee814d8f3b0629c80597fb281959504",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-pn4-materials-2026-12-09.zip",
+          "zenodoServerBytes": 91474024,
+          "zenodoServerMd5": "c52708048b8c26c9f3585cc7d0c064dd",
+          "expectedSha256FromLocalManifest": "7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5",
+          "reusedFromV100": true,
+          "md5AndSizeMatchedLiveV100": true,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-pn4-materials-2026-12-09.zip.sha256",
+          "zenodoServerBytes": 115,
+          "zenodoServerMd5": "95e9c9c3ac2cd75417379fd9f8318df6",
+          "expectedSha256FromLocalManifest": "c4de9dcb614bb3f8fcaa8d65e51405a0293213ecd66b6eb47193ed6796a8c220",
+          "reusedFromV100": true,
+          "md5AndSizeMatchedLiveV100": true,
+          "anonymousDownloadVerification": "pending-P2-D"
+        }
+      ]
+    },
+    "c356": {
+      "conceptId": 25047871,
+      "conceptDoi": "10.5281/zenodo.25047871",
+      "previousV100RecordId": 25047872,
+      "draftRecordId": 25647918,
+      "reservedDoi": "10.5281/zenodo.25647918",
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "publicationDate": "2026-12-27",
+      "state": "unsubmitted",
+      "submitted": false,
+      "isDraft": true,
+      "isPublished": false,
+      "rdmValidationErrors": null,
+      "communities": [
+        "agentresearchtrails"
+      ],
+      "relatedIdentifiers": [
+        {
+          "identifier": "https://agentresearchtrails.org/c356/",
+          "relation": "isDocumentedBy",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://agentresearchtrails.org",
+          "relation": "isPartOf",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0",
+          "relation": "isDerivedFrom",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1",
+          "relation": "isSupplementedBy",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/session-analyzer",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://arxiv.org/abs/2611.13329",
+          "relation": "cites",
+          "resource_type": "publication-preprint",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/BaratiLab/DFT_functional_agentic_searcher",
+          "relation": "cites",
+          "resource_type": "software",
+          "scheme": "url"
+        }
+      ],
+      "references": [
+        "AgentResearchTrails C356 Interactive Viewer and Agent Index (https://agentresearchtrails.org/c356/ and https://agentresearchtrails.org/c356/llms.txt).",
+        "AgentResearchTrails Corpus Portal and Zenodo Community (https://agentresearchtrails.org and https://zenodo.org/communities/agentresearchtrails).",
+        "AgentResearchTrails Repository and Release v1.0.1 (unified revised logs and manifest: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1; historical v1.0.0 provenance: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0).",
+        "session-analyzer v0.3.0-development (v1.0.1 viewer/exporter commit a9e2eaa, https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8; historical v1.0.0 commit ed67dad)."
+      ],
+      "notes": "Part of the 4-study AgentResearchTrails corpus (2 proofs [PBE, PN4] + 1 null-result audit [C356] + 1 inconclusive study [RNN]) aggregated under the AgentResearchTrails Zenodo Community. Version 1.0.1 revises the v1.0.0 C356 session logs (19 tool-output records updated, overlays expanded to 4 session titles and 100 translations, INDEX.json/README_ZH.md/sanitize_report.json/ATTRIBUTION.md bundled) while carrying forward the byte-identical Zenodo v1.0.0 materials archive (agentresearchtrails-c356-materials-2026-12-09.zip, unchanged from the 2026-12-09 unified GitHub Release v1.0.0). Licensed under CC BY 4.0, with verification scripts also reusable under MIT. Null result is strictly bounded to the 12 preselected reactions (0/12 winner changes under self-consistent density vs. fixed density; C356 wins 5, C2 wins 7); post-hoc sensitivity observation dropping Ionic43_2 is strictly separated from the pre-frozen verdict.",
+      "htmlAudit": {
+        "descriptionLengthChars": 18601,
+        "descriptionSha256": "af5bfab985bcf17621573340495184251decc76f959db4740acb5cb4e4979a23",
+        "uniqueSha256CountInHtmlAndNotes": 11,
+        "staleV100ArchiveHashesFound": [],
+        "missingV101ZipSha256InDescription": [],
+        "p1WordingContradictionsFound": []
+      },
+      "files": [
+        {
+          "filename": "agentresearchtrails-c356-logs-v1.0.1.zip",
+          "zenodoServerBytes": 2731030,
+          "zenodoServerMd5": "9aacb2e75dca35f5f93dbb36f871aee9",
+          "expectedSha256FromLocalManifest": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-c356-logs-v1.0.1.zip.sha256",
+          "zenodoServerBytes": 107,
+          "zenodoServerMd5": "27dfc41765d7df7435cbdd95f8e0fc36",
+          "expectedSha256FromLocalManifest": "fc8c4c16ef73cc26bd4fec94a7cd858d791eb2b23303707221069c546f6a69c4",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-c356-materials-2026-12-09.zip",
+          "zenodoServerBytes": 236048175,
+          "zenodoServerMd5": "26f24fc2f1d165d9dcdc2ce2bbd6ad3c",
+          "expectedSha256FromLocalManifest": "f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6",
+          "reusedFromV100": true,
+          "md5AndSizeMatchedLiveV100": true,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-c356-materials-2026-12-09.zip.sha256",
+          "zenodoServerBytes": 116,
+          "zenodoServerMd5": "a8b3514d7488fb39127319578e048f2b",
+          "expectedSha256FromLocalManifest": "b0532f1522c4317c13a5c8e467f4b3227c7a7aca4c01bcf895ed6f9fe61d7ab9",
+          "reusedFromV100": true,
+          "md5AndSizeMatchedLiveV100": true,
+          "anonymousDownloadVerification": "pending-P2-D"
+        }
+      ]
+    },
+    "rnn": {
+      "conceptId": 25047984,
+      "conceptDoi": "10.5281/zenodo.25047984",
+      "previousV100RecordId": 25047985,
+      "draftRecordId": 25647924,
+      "reservedDoi": "10.5281/zenodo.25647924",
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "publicationDate": "2026-12-27",
+      "state": "unsubmitted",
+      "submitted": false,
+      "isDraft": true,
+      "isPublished": false,
+      "rdmValidationErrors": null,
+      "communities": [
+        "agentresearchtrails"
+      ],
+      "relatedIdentifiers": [
+        {
+          "identifier": "https://agentresearchtrails.org/rnn/",
+          "relation": "isDocumentedBy",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://agentresearchtrails.org",
+          "relation": "isPartOf",
+          "resource_type": "other",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0",
+          "relation": "isDerivedFrom",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1",
+          "relation": "isSupplementedBy",
+          "resource_type": "dataset",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://github.com/Yijia-Zhou/session-analyzer",
+          "relation": "isCompiledBy",
+          "resource_type": "software",
+          "scheme": "url"
+        },
+        {
+          "identifier": "10.1103/PhysRevLett.61.259",
+          "relation": "cites",
+          "resource_type": "publication-article",
+          "scheme": "doi"
+        },
+        {
+          "identifier": "https://arxiv.org/abs/2610.12426",
+          "relation": "cites",
+          "resource_type": "publication-preprint",
+          "scheme": "url"
+        },
+        {
+          "identifier": "https://arxiv.org/abs/2610.14922",
+          "relation": "cites",
+          "resource_type": "publication-preprint",
+          "scheme": "url"
+        },
+        {
+          "identifier": "10.1063/5.0341330",
+          "relation": "cites",
+          "resource_type": "publication-article",
+          "scheme": "doi"
+        }
+      ],
+      "references": [
+        "AgentResearchTrails RNN Interactive Viewer and Agent Index (https://agentresearchtrails.org/rnn/ and https://agentresearchtrails.org/rnn/llms.txt).",
+        "AgentResearchTrails Corpus Portal and Zenodo Community (https://agentresearchtrails.org and https://zenodo.org/communities/agentresearchtrails).",
+        "AgentResearchTrails Repository and Release v1.0.1 (unified revised logs and manifest: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1; historical v1.0.0 provenance: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0).",
+        "session-analyzer v0.3.0-development (v1.0.1 viewer/exporter commit a9e2eaa, https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8; historical v1.0.0 commit ed67dad)."
+      ],
+      "notes": "Part of the 4-study AgentResearchTrails corpus (2 proofs [PBE, PN4] + 1 null-result audit [C356] + 1 inconclusive study [RNN]) aggregated under the AgentResearchTrails Zenodo Community. Version 1.0.1 revises the v1.0.0 RNN session logs (25 tool-output records updated, 9 missing search references recovered, overlays expanded to 17 session titles and 65 translations, INDEX.json/README_ZH.md/sanitize_report.json/ATTRIBUTION.md/Clark-MIT.txt bundled) while carrying forward the byte-identical Zenodo v1.0.0 materials archive (agentresearchtrails-rnn-materials-2026-12-09.zip, derived from 2026-12-09 GitHub Release v1.0.0 with the 2026-12-10 replacement of 1 unshared Google Drive link in 04_分轮结果摘要.md by 04-RNN-near-chaos-v2.md, both inner archives byte-for-byte unchanged). Licensed under CC BY 4.0, with verification/replay scripts also reusable under MIT. Strictly inconclusive within tested scale (N = 64, 128) and horizon (T = 1,024 extended to T = 8,192), with N = 2048 deferred. Includes updated Round-3 replay summary in 04_分轮结果摘要.md (N=128, g=1.05, seed 3 strictly negative tangential growth rate -0.00141604) and public correction of a CRLF line-ending hash mismatch.",
+      "htmlAudit": {
+        "descriptionLengthChars": 19460,
+        "descriptionSha256": "bcf8c1ae1d4424b0258e9c73699206572073acef4b9454ba8d804b23d42531cf",
+        "uniqueSha256CountInHtmlAndNotes": 8,
+        "staleV100ArchiveHashesFound": [],
+        "missingV101ZipSha256InDescription": [],
+        "p1WordingContradictionsFound": []
+      },
+      "files": [
+        {
+          "filename": "agentresearchtrails-rnn-logs-v1.0.1.zip",
+          "zenodoServerBytes": 4949098,
+          "zenodoServerMd5": "a9b207dd28f4971ca6be224c0bd435d9",
+          "expectedSha256FromLocalManifest": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-rnn-logs-v1.0.1.zip.sha256",
+          "zenodoServerBytes": 106,
+          "zenodoServerMd5": "2a1fa32eb224949d5fad2e31e09cd703",
+          "expectedSha256FromLocalManifest": "e9e525e11e774e4ed5d6cdd96072f4a6489ca351e76ed3273163bda52a714caf",
+          "reusedFromV100": false,
+          "md5AndSizeMatchedLiveV100": null,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-rnn-materials-2026-12-09.zip",
+          "zenodoServerBytes": 257062968,
+          "zenodoServerMd5": "7a14acac81e17216ed149f1de8d56780",
+          "expectedSha256FromLocalManifest": "cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea",
+          "reusedFromV100": true,
+          "md5AndSizeMatchedLiveV100": true,
+          "anonymousDownloadVerification": "pending-P2-D"
+        },
+        {
+          "filename": "agentresearchtrails-rnn-materials-2026-12-09.zip.sha256",
+          "zenodoServerBytes": 115,
+          "zenodoServerMd5": "e1832b76472345f1555bf423c8b14b19",
+          "expectedSha256FromLocalManifest": "d94accecc3494019c78271ae270ae2bee11148544c3f8a3a2662a287bc05c65d",
+          "reusedFromV100": true,
+          "md5AndSizeMatchedLiveV100": true,
+          "anonymousDownloadVerification": "pending-P2-D"
+        }
+      ]
+    }
+  }
+}

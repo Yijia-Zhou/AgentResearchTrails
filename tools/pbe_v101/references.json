@@ -1,0 +1,42 @@
+[
+  {
+    "path": "materials/molecule/khanna_author.pdf",
+    "work": "Khanna et al. (2025), Journal of Computational Chemistry 46, e70005",
+    "version": "Author-hosted article, khanna25examining.pdf",
+    "source": "https://www.ambujtewari.com/research/khanna25examining.pdf",
+    "articleDoi": "10.1002/jcc.70005",
+    "use": "Figure 3 and aggregate W4-11 results",
+    "bytes": 2664348,
+    "sha256": "ded5266967a7d55cd243d7efb5ecab4cbbdb7e561eda9169ca6b20e9dd040917"
+  },
+  {
+    "path": "materials/molecule/khanna_si.pdf",
+    "work": "Khanna et al. (2025), Supporting Information",
+    "version": "PMC11694564.1, JCC-46-0-s001.pdf",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11694564.1/JCC-46-0-s001.pdf",
+    "articleDoi": "10.1002/jcc.70005",
+    "use": "Tables SI and SII and supplementary figures",
+    "bytes": 14915471,
+    "sha256": "7596eaf033a7303b05039aa566c9a9a664cbb247649117784e1b54cf2f5d1984"
+  },
+  {
+    "path": "materials/sources/PB23s.pdf",
+    "work": "Pederson and Burke (2023), supplementary material",
+    "version": "UC Irvine copy, PB23s.pdf",
+    "source": "https://www.chem.uci.edu/~kieron/dft/pubs/PB23s.pdf",
+    "articleDoi": "10.1063/5.0172058",
+    "use": "Table S2 and local condition definitions",
+    "bytes": 483934,
+    "sha256": "fab71356732c364b4694d65b9d4bdf5c05006a79a7bf3574c12d2df6c179fc7a"
+  },
+  {
+    "path": "materials/sources/XCVerifier.pdf",
+    "work": "Helal et al. (2024), XCVerifier, Correctness 2024",
+    "version": "UC Davis manuscript, Correctness2024.pdf",
+    "source": "https://thakur.cs.ucdavis.edu/assets/pubs/Correctness2024.pdf",
+    "articleDoi": "10.1109/SCW63240.2024.00027",
+    "use": "Tables I and II and quantifiers in Eq. (11)",
+    "bytes": 432782,
+    "sha256": "e64929f892f9169131c76e36b41859a185bd71fd20615d0501f15ca4f2ddb47a"
+  }
+]
