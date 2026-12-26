@@ -25,7 +25,7 @@ keywords:
   - Lyapunov spectrum
 license: CC-BY-4.0
 version: "v1.0.1"
-date-released: "2026-12-26"
+date-released: "2026-12-27"
 references:
   - type: data
     title: "PBE Exchange-Correlation Local Condition (Proof): Archived AI Research Session Logs, Interval Certificates, and Lean 4 Formalization (AgentResearchTrails v1.0.1)"
