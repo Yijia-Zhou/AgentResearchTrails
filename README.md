@@ -130,6 +130,10 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 
 ## Reproducing the Static Site Build / 静态导出复现
 
+> To reproduce a published site bundle, first check out the matching Git tag (for example, `git switch --detach site-v1.4.0`) and follow the build instructions at that revision. The `main` branch may contain unpublished changes.
+>
+> 复现已发布的站点包时，请先检出对应的 Git 标签（例如 `git switch --detach site-v1.4.0`），再按该版本的说明构建。`main` 分支可能包含尚未发布的改动。
+
 ### Rebuild from the public ZIP / 从公开日志一键重建
 
 Run from the repository root with Python 3.11+, Git, Node 22.23.5 and npm 12.0.2. Download the [unified v1.0.1 log ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/research-session-logs-public-v1.0.1.zip) and provide a local clone of [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) containing the pinned commit.
@@ -150,7 +154,7 @@ python3 tools/package_site_bundle.py --dist ./dist --out ./build/repack --check-
 
 Each command writes `AgentResearchTrails-dist.zip` and `AgentResearchTrails-dist.zip.sha256` to a **new** directory after verification. Use `--check-pinned` to match the deployment workflow's tag and ZIP digest. Omit it to build a local candidate for review. See [build requirements and checks](docs/reproducing-site.md) for storage, offline use and troubleshooting.
 
-两条命令共用打包与解包校验逻辑。第一条使用本仓库的最新注释、译文和会话标题，在临时目录构建查看器。第二条直接校验并打包已有的 `dist/`。输出目录须尚不存在。保留 `--check-pinned` 可核对部署配置中的标签和整包 SHA-256，去掉该参数可生成本地候选包。两者均不会改写部署配置、发布或部署。
+两条命令共用打包与解包校验逻辑。第一条使用所检出版本的注释、译文和会话标题，在临时目录构建查看器。第二条直接校验并打包已有的 `dist/`。输出目录须尚不存在。保留 `--check-pinned` 可核对部署配置中的标签和整包 SHA-256，去掉该参数可生成本地候选包。两者均不会改写部署配置、发布或部署。
 
 ### Manual export steps / 手动导出步骤
 
