@@ -24,11 +24,11 @@ keywords:
   - mutually unbiased bases
   - Lyapunov spectrum
 license: CC-BY-4.0
-version: "v1.0.0"
-date-released: "2026-12-10"
+version: "v1.0.1"
+date-released: "2026-12-27"
 references:
   - type: data
-    title: "PBE Exchange-Correlation Local Condition (Proof): Archived AI Research Session Logs, Interval Certificates, and Lean 4 Formalization (AgentResearchTrails v1.0.0)"
+    title: "PBE Exchange-Correlation Local Condition (Proof): Archived AI Research Session Logs, Interval Certificates, and Lean 4 Formalization (AgentResearchTrails v1.0.1)"
     authors:
       - family-names: Zhou
         given-names: Yijia
@@ -36,7 +36,7 @@ references:
     url: "https://doi.org/10.5281/zenodo.25047151"
     year: 2026
   - type: data
-    title: "PN4 Five-Dimensional MUB Shannon Entropy Minimum (Proof): Archived AI Research Session Logs, Box Certificates, and Lean 4 Kernel Verification (AgentResearchTrails v1.0.0)"
+    title: "PN4 Five-Dimensional MUB Shannon Entropy Minimum (Proof): Archived AI Research Session Logs, Box Certificates, and Lean 4 Kernel Verification (AgentResearchTrails v1.0.1)"
     authors:
       - family-names: Zhou
         given-names: Yijia
@@ -44,7 +44,7 @@ references:
     url: "https://doi.org/10.5281/zenodo.25047013"
     year: 2026
   - type: data
-    title: "C356 vs. C2 Exchange-Correlation Functional Audit (Null-Result Audit): Archived AI Research Session Logs and Self-Consistent GPU Trial Materials (AgentResearchTrails v1.0.0)"
+    title: "C356 vs. C2 Exchange-Correlation Functional Audit (Null-Result Audit): Archived AI Research Session Logs and Self-Consistent GPU Trial Materials (AgentResearchTrails v1.0.1)"
     authors:
       - family-names: Zhou
         given-names: Yijia
@@ -52,7 +52,7 @@ references:
     url: "https://doi.org/10.5281/zenodo.25047871"
     year: 2026
   - type: data
-    title: "Finite-Size Lyapunov Spectrum Near Onset of Chaos in Random Neural Networks (Inconclusive Study): Archived AI Research Session Logs and Replayed Trajectory Materials (AgentResearchTrails v1.0.0)"
+    title: "Finite-Size Lyapunov Spectrum Near Onset of Chaos in Random Neural Networks (Inconclusive Study): Archived AI Research Session Logs and Replayed Trajectory Materials (AgentResearchTrails v1.0.1)"
     authors:
       - family-names: Zhou
         given-names: Yijia

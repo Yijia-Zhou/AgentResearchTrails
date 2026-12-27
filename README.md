@@ -8,17 +8,17 @@ Browse **77 redacted sessions** from four studies led by AI agents. PBE and PN4 
 
 ## What the records cover / 记录范围
 
-The archive contains 12 main sessions and 65 sub-sessions (38,891 logical events and 61,572 raw records). The 61,572 published raw records are retained from 62,255 inspected source records; 683 records were excluded under explicit rules documented in `INDEX.json` and `README_ZH.md` inside the unified GitHub `v1.0.0` logs archive (`research-session-logs-public-2026-12-06.zip`; the four per-case Zenodo split log ZIPs do not bundle those index files): 664 repeated empty polls across all four cases — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356; separate setup/approval utility sessions outside the four research trails are excluded, and mixed records are kept by default. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text. According to the publisher, topic selection, high-level planning, and multi-round prompt drafting were produced in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before the prompts were sent to local Codex; those cloud conversations could not be exported in full and are not archived here, and no human domain experts edited prompts, proofs, or results outside the recorded workflow.
+The archive contains 12 main sessions and 65 sub-sessions (38,891 logical events and 61,572 raw records). The 61,572 published raw records are retained from 62,255 inspected source records, with 683 records excluded (664 repeated empty polls across all four cases — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356). Per-session source counts, exported counts, and exclusion reasons and counts are recorded in the bundled `INDEX.json` (present in `research-session-logs-public-v1.0.1.zip` and in all four per-case Zenodo `v1.0.1` split log ZIPs); `README_ZH.md` describes the archive layout, integrity checks, and revision scope; `sanitize_report.json` records changes relative to `v1.0.0` only; and `ATTRIBUTION.md` lists third-party sources and licenses for the `v1.0.1` review. As a publisher scope policy, separate setup/approval utility sessions outside the four research trails are not archived, and mixed records are kept by default. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text. According to the publisher, topic selection, high-level planning, and multi-round prompt drafting were produced in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before the prompts were sent to local Codex; those cloud conversations could not be exported in full and are not archived here, and no human domain experts edited prompts, proofs, or results outside the recorded workflow.
 
-可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话（38,891 个逻辑事件、61,572 条原始记录）。公开的 61,572 条原始记录保留自 62,255 条核对源记录；按 GitHub `v1.0.0` 统一日志包（`research-session-logs-public-2026-12-06.zip`）内 `INDEX.json` 及 `README_ZH.md` 明示规则（四个 Zenodo 分案日志包不含这两个索引文件）共过滤 683 条记录（四案例合计 664 条重复空轮询：PBE 34、PN4 422、C356 200、RNN 8；以及 C356 中可单独识别的 19 条 Codex 审批记录；四项研究主线之外的独立环境安装/审批辅助会话未收录，混合记录默认保留）。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。据发布者说明，选题、高层规划与多轮提示词系在向本地 Codex 发送指令前的几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成；因云端对话无法完整导出而未一并收录，且整个过程不存在日志外的人工领域专家修改。
+可以通过 session-analyzer 查看器或 Markdown 文件阅读 12 个主会话和 65 个子会话（38,891 个逻辑事件、61,572 条原始记录）。公开的 61,572 条原始记录保留自 62,255 条核对源记录，过滤 683 条（四案例合计 664 条重复空轮询：PBE 34、PN4 422、C356 200、RNN 8；以及 C356 中可单独识别的 19 条 Codex 审批记录）。各会话的源记录数、公开记录数及排除原因与数量见随包 `INDEX.json`（均收录于 `research-session-logs-public-v1.0.1.zip` 及全部四个 Zenodo `v1.0.1` 分案日志包）；`README_ZH.md` 说明归档结构、完整性校验与修订范围；`sanitize_report.json` 仅记录相对 `v1.0.0` 的本次修订；第三方内容的来源与许可见 `ATTRIBUTION.md`。按发布方收录范围说明，四项研究主线之外的独立环境安装/审批辅助会话未收录，混合记录默认保留。PBE 的 01-03 读取了审查 B 的推导说明，PN4 的 02-06 读取了全局证书的说明文件。审查 B 和云端生成证书的会话均未收录。`reasoning` 事件可能只有元数据。`user` 标签表示提交消息的角色，单凭它无法判断文本由谁起草。据发布者说明，选题、高层规划与多轮提示词系在向本地 Codex 发送指令前的几分钟至几小时内，通过云端与 GPT-6.2 Astra 及 Gemini（Neon）对话生成；因云端对话无法完整导出而未一并收录，且整个过程不存在日志外的人工领域专家修改。
 
-The **[historical sanitization audit](docs/sanitization-audit-v1.0.0.md)** locates 39 result references missing from text copies, two local code outputs labelled as PDF text and 14 distinct passages that escaped shortening. Check the structured results before citing and the original terms before reusing third-party text. These findings concern retained records. The archives and the count of 683 excluded records are unchanged.
+The **[v1.0.0 sanitization audit](docs/sanitization-audit-v1.0.0.md)** documented 39 result references missing from text copies, two local code outputs labelled as PDF text, and 14 distinct passages that escaped shortening in `v1.0.0`. Revision `v1.0.1` addresses those findings along with the PBE `01-02:172–173` divergent output mirror, third-party excerpt review across 201 locations, and replacing four third-party reference PDFs in the PBE materials bundle with `references.json` metadata. See `sanitize_report.json` and `ATTRIBUTION.md` at the root of the unified and per-case `v1.0.1` log ZIPs. The 683 excluded records remain unchanged and are counted separately.
 
-**[历史脱敏复核](docs/sanitization-audit-v1.0.0.md)** 列出文本副本中缺失的 39 处结果引用、被误标为 PDF 的两段本地代码输出，以及去重后 14 段漏截长文。引用前请核对结构化结果，转载第三方文字前请核对原始来源的条件。这些问题都发生在保留记录中，归档包及整条过滤的 683 条记录均未改变。
+**[v1.0.0 历史脱敏复核](docs/sanitization-audit-v1.0.0.md)** 记录了 `v1.0.0` 文本副本中缺失的 39 处结果引用、被误标为 PDF 的两段本地代码输出，以及去重后 14 段漏截长文。`v1.0.1` 修订版已逐项处理上述问题及后续核查发现（包括 PBE `01-02:172–173` 两份不同物理输出镜像、201 处第三方摘录复核，以及将 PBE 材料包中的四份第三方参考 PDF 改为 `references.json` 来源与校验记录）。详见 `v1.0.1` 统一及分案日志包根目录中的 `sanitize_report.json` 与 `ATTRIBUTION.md`；整条过滤的 683 条记录保持不变并另计。
 
 ### Recorded Local Execution Profile / 本地录制执行配置
 
-Extracted from the 77 archived `v1.0.0` rollout logs / 提取自 77 份已归档 `v1.0.0` rollout 日志：
+Extracted from the 77 archived `v1.0.1` rollout logs / 提取自 77 份已归档 `v1.0.1` rollout 日志：
 
 | Field / 项目 | Recorded value / 记录值 |
 |---|---|
@@ -45,7 +45,8 @@ Extracted from the 77 archived `v1.0.0` rollout logs / 提取自 77 份已归档
 - [`overlay/`](overlay/) — Finalized bilingual annotations (`annotations.json`, 34 reviewed entries), message translations (`translations.json`, 469 unique entries across 520 occurrences: 38 user / 57 occurrences + 431 Chinese assistant replies / 463 occurrences; see [translation revision log](docs/translation-revisions.md)), session titles (`sessions.json`, 77 English and 62 Chinese), and case groupings (`cases.json`).
 - [`tools/split_case_sites.py`](tools/split_case_sites.py) — Deterministic splitter dividing the public `codex-home` logs, overlays, and `cases.json` into the four per-case static export inputs (`pbe`, `pn4`, `c356`, `rnn`).
 - [`tools/build_site.py`](tools/build_site.py) and [`tools/package_site_bundle.py`](tools/package_site_bundle.py) — Rebuild the website from the public logs or package a completed static export. Both use [`tools/site-export-config.json`](tools/site-export-config.json).
-- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager producing per-case session-log and case-material ZIPs + `.sha256` sidecars (excluding `overlay/sessions.json` and filtering `overlay/translations.json` to the frozen `v1.0.0` user-message subset so `v1.0.0` log ZIPs stay byte-for-byte reproducible, and rewriting unshared PN4/RNN Google Docs/Drive links to in-package relative paths).
+- [`tools/package_logs_v101.py`](tools/package_logs_v101.py) and [`tools/build_pbe_v101.py`](tools/build_pbe_v101.py) — Deterministic `v1.0.1` unified/per-case session-log packager and PBE `v1.0.1` materials builder (replacing the 4 external reference PDFs with `references.json` and separating public vs. historical integrity verification).
+- [`tools/package_zenodo_split.py`](tools/package_zenodo_split.py) — Deterministic Zenodo Option B packager for reproducing the historical `v1.0.0` per-case session-log and case-material ZIPs + `.sha256` sidecars (excluding `overlay/sessions.json` and filtering `overlay/translations.json` to the frozen `v1.0.0` user-message subset so `v1.0.0` log ZIPs stay byte-for-byte reproducible).
 - [`wrangler.jsonc`](wrangler.jsonc) — Pure static configuration for Cloudflare Workers Static Assets (`./dist`).
 - [`LICENSE.md`](LICENSE.md), [`LICENSE-MIT`](LICENSE-MIT), & [`CITATION.cff`](CITATION.cff) — Repository licensing split (CC BY 4.0 for docs/overlays, MIT for repository scripts/checkers/tests) and standard citation metadata.
 
@@ -65,47 +66,45 @@ PN4 的前期探索使用了 Jean-Philippe Bruneton 主导的 Open Quantum Probl
 
 | Case | Outcome | Sessions | Zenodo Concept DOI | Key Verification & Scope Boundary |
 |---|---|---|---|---|
-| **PBE** (`/pbe/`) | Proof / 证明 | 28 (3 main + 25 sub) | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | Resolves the sign split on the PBE local monotonicity condition $Q=r_s F_c''+2F_c'\ge 0$ (condition C6): 192-bit Arb opposite-sign certification (fixed $s$ vs. fixed $\sigma=\lvert\nabla\rho\rvert^2$), 173,149-leaf interval certificate ($Q_s > 10^{-6}$; Review B raised to `3/8000` outside these logs), clean-directory minimal replay, and Lean 4 identity formalization. Density-weighted violation index (EVI) attribution is scoped to rebuilt H₂ only. |
+| **PBE** (`/pbe/`) | Proof / 证明 | 28 (3 main + 25 sub) | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | Resolves the sign split on the PBE local monotonicity condition $Q=r_s F_c''+2F_c'\ge 0$ (condition C6): 192-bit Arb opposite-sign certification (fixed $s$ vs. fixed $\sigma=\lvert\nabla\rho\rvert^2$), 173,149-leaf interval certificate ($Q_s > 10^{-6}$; Review B raised to `3/8000` outside these logs), clean-directory minimal replay, and Lean 4 identity formalization. Paired EVI attribution covers rebuilt W4-11 H₂ in Round 1 and rebuilt frozen grids for H₂, N₂, and H₂O in `round2/README_ZH.md` (no extrapolation to all 96 W4-11 molecules). |
 | **PN4** (`/pn4/`) | Proof / 证明 | 28 (7 main + 21 sub) | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | Refutation of 33 double-precision "counterexamples" via outward rounding, ≤3-component proof (1,283 leaves), cross-basis double-zero & single-zero hyperplanes, independent audit of the global certificate (`V₅`), and Lean 4 kernel check of the bound and 300 equality rays. Session `02-06` reads the certificate documentation after generation in a separate, unarchived cloud session. The 4 December Windows build covered 6,584,630 leaves and 821 tree modules. |
 | **C356** (`/c356/`) | Null-result audit / 零结果审计 | 4 (1 main + 3 sub) | [`10.5281/zenodo.25047871`](https://doi.org/10.5281/zenodo.25047871) | Audits C356 vs. C2 from `arXiv:2611.13329`: CPU audit confirms the validation-vs-test ranking flip across two non-covalent families, plus self-consistent T4/CUDA 12 trials (with O159 H₂ control) across 12 preselected reactions: self-consistency changes none of the 12 winners relative to fixed density (strictly scoped to those 12 reactions). |
 | **RNN** (`/rnn/`) | Inconclusive / 未定论 | 17 (1 main + 16 sub) | [`10.5281/zenodo.25047984`](https://doi.org/10.5281/zenodo.25047984) | Three rounds (`N = 64/128`, extended to `T = 8,192`) finding no robust positive Lyapunov exponent near coupling onset `g ≤ 1.15`, tracing seed 4's positive verdict to its initial segment, and deferring `N = 2048`. Includes blind readability review and a CRLF line-ending hash correction. |
 
 ## Release Artifacts / 发行包与校验
 
-Large archival bundles are published on **Zenodo** (per-case Option B records aggregated in the [**AgentResearchTrails** Zenodo Community](https://zenodo.org/communities/agentresearchtrails)) alongside unified **GitHub Releases** mirrors (outside git history):
+Large archival bundles are published on **Zenodo** (per-case Option B records aggregated in the [**AgentResearchTrails** Zenodo Community](https://zenodo.org/communities/agentresearchtrails)), alongside the unified **`v1.0.1`** session-log archive and cross-case manifest on **GitHub Releases** (outside git history):
 
-### Zenodo Community & Per-Case DOI Datasets
+### Zenodo Community & Per-Case DOI Datasets (`v1.0.1`)
 
 - **Zenodo Community**: https://zenodo.org/communities/agentresearchtrails (CC BY 4.0; authored verification scripts and Lean 4 code also reusable under MIT)
 
-| Case | Concept DOI (All Versions) | `v1.0.0` Record & DOI | Session-Log ZIP (`agentresearchtrails-<case>-logs-2026-12-06.zip`) | Case-Material ZIP (`agentresearchtrails-<case>-materials-2026-12-09.zip`) |
+| Case | Concept DOI (All Versions) | `v1.0.1` Record & DOI | Session-Log ZIP (`agentresearchtrails-<case>-logs-v1.0.1.zip`) | Case-Material ZIP (`pbe`: `v1.0.1`; others: `2026-12-09`) |
 |---|---|---|---|---|
-| **PBE** | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | [`10.5281/zenodo.25047152`](https://doi.org/10.5281/zenodo.25047152) (`25047152`) | `4,298,120` B · `6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8` | `440,732,524` B · `80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9` |
-| **PN4** | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | [`10.5281/zenodo.25047014`](https://doi.org/10.5281/zenodo.25047014) (`25047014`) | `8,075,416` B · `f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f` | `91,474,024` B · `7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5` |
-| **C356** | [`10.5281/zenodo.25047871`](https://doi.org/10.5281/zenodo.25047871) | [`10.5281/zenodo.25047872`](https://doi.org/10.5281/zenodo.25047872) (`25047872`) | `2,714,679` B · `4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243` | `236,048,175` B · `f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6` |
-| **RNN** | [`10.5281/zenodo.25047984`](https://doi.org/10.5281/zenodo.25047984) | [`10.5281/zenodo.25047985`](https://doi.org/10.5281/zenodo.25047985) (`25047985`) | `4,931,095` B · `e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269` | `257,062,968` B · `cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea` |
+| **PBE** | [`10.5281/zenodo.25047151`](https://doi.org/10.5281/zenodo.25047151) | [`10.5281/zenodo.25647934`](https://doi.org/10.5281/zenodo.25647934) (`25647934`) | `4,271,089` B · `5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49` | `424,360,122` B · `8f8c0cd1c80350471e1377b1f4e4e41bf55ba1fb75967d8899cfc16046f8879e` |
+| **PN4** | [`10.5281/zenodo.25047013`](https://doi.org/10.5281/zenodo.25047013) | [`10.5281/zenodo.25647860`](https://doi.org/10.5281/zenodo.25647860) (`25647860`) | `8,229,160` B · `9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654` | `91,474,024` B · `7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5` |
+| **C356** | [`10.5281/zenodo.25047871`](https://doi.org/10.5281/zenodo.25047871) | [`10.5281/zenodo.25647918`](https://doi.org/10.5281/zenodo.25647918) (`25647918`) | `2,731,030` B · `f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4` | `236,048,175` B · `f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6` |
+| **RNN** | [`10.5281/zenodo.25047984`](https://doi.org/10.5281/zenodo.25047984) | [`10.5281/zenodo.25647924`](https://doi.org/10.5281/zenodo.25647924) (`25647924`) | `4,949,098` B · `c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c` | `257,062,968` B · `cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea` |
 
-*(Each Zenodo record also includes `.sha256` sidecars; `pn4` and `rnn` material bundles apply the 2026-12-10 relative-link revision replacing unshared Google Docs/Drive links with in-package relative paths while leaving all inner archives byte-for-byte identical to GitHub Release `v1.0.0`.)*
+*(Each Zenodo record also includes `.sha256` sidecars. PBE `v1.0.1` materials reassemble `PBE_round3_Windows_full_audited.zip.001`–`.005` to `419,736,463` bytes, SHA-256 `634a7db2f792c9dd0ab3f46e6e18db774a88aa20c1410ad5ac0a60d84754ea84`, replacing 4 reference PDFs with `references.json` while keeping all 20 proof and replay files byte-identical. PN4, C356, and RNN materials ZIPs are carried forward byte-for-byte unchanged from Zenodo `v1.0.0`, including the 2026-12-10 relative-link revisions in PN4 and RNN. Historical `v1.0.0` record IDs: PBE `25047152`, PN4 `25047014`, C356 `25047872`, RNN `25047985`.)*
 
-### Unified GitHub Release Mirror
+### Unified GitHub Release (`v1.0.1`)
 
-- **Release [`v1.0.0`](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0)**:
-  - `research-session-logs-public-2026-12-06.zip` (20,231,740 bytes, 77 sessions: 12 main + 65 sub-sessions; 38,891 logical events; 61,572 raw records)
-    - SHA-256: `aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6`
-    - Direct download: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip
-  - `case-materials-public-2026-12-09.zip` (1,025,372,535 bytes / ~977.9 MiB, 39 top-level items: 14 sanitized case archives, redaction notes, hash mapping CSV, and `.files.json`; PBE Round-3 5-part combined SHA-256 `7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c`)
-    - SHA-256: `b6cfe63022e7f22ec20cbf24bd7e814656bce427d891148fd63d66b9d92e5159`
-    - Direct download: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/case-materials-public-2026-12-09.zip
+- **Release [`v1.0.1`](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1)**:
+  - `research-session-logs-public-v1.0.1.zip` (`20,161,357` bytes, 77 sessions: 12 main + 65 sub-sessions; 38,891 logical events; 61,572 raw records; 77/77 JSONLs byte-identical to the four Zenodo `v1.0.1` split log ZIPs)
+    - SHA-256: `45b8da539355e7cae9e5c9966b0ec87faf875e1828e5e2b9184bcf8d2b6e94b5`
+    - Direct download: https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/research-session-logs-public-v1.0.1.zip
+  - `research-session-logs-public-v1.0.1.zip.sha256`, `CHANGELOG-v1.0.1.md`, and `ARCHIVE-MANIFEST-v1.0.1.json` (pinning all four Zenodo per-case material bundles; GitHub Release `v1.0.1` does not bundle a separate ~1 GB combined materials ZIP).
 
 ## Reproducing the Static Site Build / 静态导出复现
 
 ### Rebuild from the public ZIP / 从公开日志一键重建
 
-Run from the repository root with Python 3.11+, Git, Node 22.23.5 and npm 12.0.2. Download the [unified v1.0.0 log ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip) and provide a local clone of [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) containing the pinned commit.
+Run from the repository root with Python 3.11+, Git, Node 22.23.5 and npm 12.0.2. Download the [unified v1.0.1 log ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/research-session-logs-public-v1.0.1.zip) and provide a local clone of [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) containing the pinned commit.
 
 ```bash
 python3 tools/build_site.py \
-  --logs ./research-session-logs-public-2026-12-06.zip \
+  --logs ./research-session-logs-public-v1.0.1.zip \
   --exporter ../session-analyzer --out ./build/release --check-pinned
 ```
 
@@ -123,16 +122,16 @@ Each command writes `AgentResearchTrails-dist.zip` and `AgentResearchTrails-dist
 
 ### Manual export steps / 手动导出步骤
 
-1. Unpack `research-session-logs-public-2026-12-06.zip` locally (for example into `./logs`, yielding `./logs/research-session-logs-public-2026-12-06/codex-home`).
-2. Split into `{pbe,pn4,c356,rnn}` using this repository's updated `./overlay` (do not reuse the older `overlay/` inside the `v1.0.0` log ZIP, which predates `sessions.json`):
+1. Unpack `research-session-logs-public-v1.0.1.zip` locally (for example into `./logs`, yielding `./logs/research-session-logs-public-v1.0.1/codex-home`).
+2. Split into `{pbe,pn4,c356,rnn}` using this repository's `./overlay`:
    ```bash
    python3 tools/split_case_sites.py \
-     --codex-home ./logs/research-session-logs-public-2026-12-06/codex-home \
+     --codex-home ./logs/research-session-logs-public-v1.0.1/codex-home \
      --overlay ./overlay \
      --cases ./overlay/cases.json \
      --out ./build/case-sites
    ```
-   *(When reproducing the published `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and the frozen `v1.0.0` `annotations.json` / `translations.json` snapshots under `overlay/v1.0.0/` are filtered per case so the generated ZIPs preserve their published SHA-256 digests.)*
+   *(When reproducing the historical `v1.0.0` Zenodo session-log ZIPs via `tools/package_zenodo_split.py`, `overlay/sessions.json` is automatically excluded and the frozen `v1.0.0` `annotations.json` / `translations.json` snapshots under `overlay/v1.0.0/` are filtered per case so the generated `v1.0.0` ZIPs preserve their historical SHA-256 digests.)*
 3. Export each case with [`Yijia-Zhou/session-analyzer`](https://github.com/Yijia-Zhou/session-analyzer) (`v0.3.0-development` @ [`a9e2eaa`](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8)) after `npm ci` and `npm run build` in the exporter checkout (Node 22.23.5, npm 12.0.2). Exact per-case `--title`, `--description`, `--canonical-url`, `--package-url`, `--package-sha256`, and expected `dataVersion` digests are pinned in [`tools/site-export-config.json`](tools/site-export-config.json) (all flags participate in `dataVersion`, so use the exact values from that file to reproduce the release digests):
    ```bash
    # Repeat for each case in {pbe, pn4, c356, rnn} using the exact values from tools/site-export-config.json
@@ -159,13 +158,13 @@ Each command writes `AgentResearchTrails-dist.zip` and `AgentResearchTrails-dist
 ## Licensing, Citation & Open Attribution / 许可、引用与开放署名
 
 - **Repository licensing**: Documentation, website copy, and publisher overlays are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); repository scripts, checkers, and tests are licensed under the [MIT License](LICENSE-MIT). See [`LICENSE.md`](LICENSE.md) for the full breakdown (including [`release-prep/LICENSE`](release-prep/LICENSE) and [`site-root/viewer-notices.txt`](site-root/viewer-notices.txt)).
-- **Citation**: See [`CITATION.cff`](CITATION.cff) or cite the corresponding Zenodo Concept / `v1.0.0` DOI above.
-- **Open Content Attribution / 开放许可署名**: Problem pages, research notes, and PDF excerpts from `openquantumproblems.com` (*Open Problems in Quantum Mechanics for AI Agents*, J.-P. Bruneton and contributors, https://openquantumproblems.com/) included inside the session logs are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Citation**: See [`CITATION.cff`](CITATION.cff) or cite the corresponding Zenodo Concept / `v1.0.1` DOI above.
+- **Open Content Attribution / 开放许可署名**: Third-party material retains its original licenses (see `ATTRIBUTION.md` at the root of the unified and per-case `v1.0.1` log ZIPs), including `openquantumproblems.com` (*Open Problems in Quantum Mechanics for AI Agents*, J.-P. Bruneton and contributors, CC BY 4.0), `pedersor/DFT_exconditions` (Apache 2.0), `arXiv:2611.13329v1` / GSCDB / Google Cloud documentation (CC BY 4.0), and `davidclark1/rnn-lyapunov` (MIT).
 
 ## Manual Cloudflare deployment / 手动部署
 
 The **Deploy verified website** workflow runs only on manual dispatch from
-`main`. It uses the prebuilt `site-v1.3.0` release. No build, push or PR
+`main`. It uses the prebuilt `site-v1.4.0` release. No build, push or PR
 automatically deploys the site.
 
 1. In Settings → Environments → `production`, restrict deployment to the
@@ -196,7 +195,7 @@ automatically deploys the site.
    and the run name in the workflow via review, using the independently
    scanned ZIP digest. Keep the ZIP layout as files under dist/ without
    directory entries. Review wrangler.jsonc and the pinned CLI at the same time.
-   The `v1.0.0` research archive stays separate.
+   The `v1.0.1` research archive stays separate.
 
 默认只做预检。生产部署前请在 GitHub 的 production 环境设置分支限制及审批规则。
 如果未设置审批，选择 production 后可能直接上线。线上检查失败不会自动回滚。

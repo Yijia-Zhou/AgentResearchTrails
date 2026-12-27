@@ -106,8 +106,9 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), (self.root / 'second' / self.archive.name).read_bytes())
         with zipfile.ZipFile(self.archive) as archive:
             self.assertEqual(archive.namelist(), sorted('dist/' + p for p in pack.inventory(other)))
+            expected_stamp = pack.datetime.fromisoformat(self.cfg['packaging']['timestamp']).timetuple()[:6]
             for item in archive.infolist():
-                self.assertEqual(item.date_time, (2026, 12, 25, 0, 0, 0))
+                self.assertEqual(item.date_time, expected_stamp)
                 self.assertEqual(item.compress_type, zipfile.ZIP_DEFLATED)
                 self.assertEqual((item.create_system, item.external_attr >> 16), (3, 0o100644))
 

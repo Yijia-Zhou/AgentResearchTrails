@@ -4,14 +4,14 @@ The [README](../README.md#reproducing-the-static-site-build--静态导出复现)
 
 ## Full build
 
-1. Place the [unified v1.0.0 log ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip) in the repository root. Keep it zipped. The builder checks its byte length and SHA-256 before extracting the session index and rollouts. The case-material ZIP and the four Zenodo downloads are unnecessary.
+1. Place the [unified v1.0.1 log ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/research-session-logs-public-v1.0.1.zip) in the repository root. Keep it zipped. The builder checks its byte length and SHA-256 before extracting the session index and rollouts. The case-material ZIP and the four Zenodo downloads are unnecessary.
 2. Use Python 3.11 or later with zlib, Git, Node 22.23.5 and npm 12.0.2. The builder checks the exact Node and npm versions. Allow roughly 6 GiB of spare disk space across the system temporary directory and the output filesystem. The latter holds the staged ZIP and a full verification copy of the site.
 3. If you already have a local [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) clone containing [the configured commit](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8), skip the clone command and pass that directory to `--exporter`.
 
 ```bash
 git clone --branch v0.3.0-development https://github.com/Yijia-Zhou/session-analyzer.git ../session-analyzer
 python3 tools/build_site.py \
-  --logs ./research-session-logs-public-2026-12-06.zip \
+  --logs ./research-session-logs-public-v1.0.1.zip \
   --exporter ../session-analyzer --check-pinned
 ```
 
@@ -41,7 +41,7 @@ Both commands default to `--out ./build/release`. Choose a new directory outside
 | `CANDIDATE` | Without `--check-pinned`, all input and round-trip checks still run. The ZIP digest is available for review. |
 | Failure | Check the first failing input, version, path or hash. The scripts leave any existing destination untouched and do not save a failed candidate. |
 
-For `site-v1.3.0`, the reference build on Linux with Python 3.12.16 and zlib 1.4 produced 2,000 files (2,203,753,537 uncompressed bytes) and a 233,930,962-byte ZIP. Different compressor versions can produce different bytes. If the case versions match but the whole ZIP differs, compare the input file hashes, root line endings, ZIP settings and the Python/zlib versions printed by the packager.
+For `site-v1.4.0`, the reference build on Linux with Python 3.12.16 and zlib 1.3 produced 1,996 files (2,195,998,303 uncompressed bytes) and a 231,687,636-byte ZIP. Different compressor versions can produce different bytes. If the case versions match but the whole ZIP differs, compare the input file hashes, root line endings, ZIP settings and the Python/zlib versions printed by the packager.
 
 ## Reviewing an intentional change
 
