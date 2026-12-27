@@ -1,0 +1,292 @@
+{
+  "verificationPhase": "P2-D.2 (post-publication anonymous public download verification)",
+  "verifiedAtUtc": "2026-12-27T05:31:47Z",
+  "authenticationUsed": "none (strictly anonymous HTTP GET)",
+  "publicationDate": "2026-12-27",
+  "summary": {
+    "recordsPublishedAndLatest": 4,
+    "totalFilesDownloadedAnonymously": 16,
+    "filesMatchedManifestBytesMd5Sha256": 16,
+    "reusedFromV100DownloadedAndByteIdentical": 6
+  },
+  "downstreamChecksOnLiveAnonymousDownloads": {
+    "pn4StructuralCheck": {
+      "exitCode": 0,
+      "sourceUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1",
+      "output": [
+        "{",
+        "  \"zip_sha256\": \"b2bdf136e0e4b2bcc5eb787ccd7d58c662d6d283351ca3b9959d32cf37670ed4\",",
+        "  \"manifest_count\": 1276,",
+        "  \"frozen_count\": 420,",
+        "  \"input_zip_sha256\": \"e33248ff2f133b1eefe4c3523bde6cd5e487a90741ad9257be2c0273f76e9b96\",",
+        "  \"original_tree_sha256\": \"ad1f67b75c400f849b3456cd1bd3c93df6ee944c8201bf6a1e7f5fb021fb7db8\",",
+        "  \"bytes_confirmed\": 13169004,",
+        "  \"top_splits\": 255,",
+        "  \"subtrees\": 12149,",
+        "  \"join_modules\": 441,",
+        "  \"modules\": 821,",
+        "  \"original_depth\": 45,",
+        "  \"leaves\": {",
+        "    \"strict\": 5387228,",
+        "    \"domain\": 1131134,",
+        "    \"cap\": 66268",
+        "  },",
+        "  \"numerical\": {",
+        "    \"strict\": [",
+        "      2631,",
+        "      5387228",
+        "    ],",
+        "    \"domain\": [",
+        "      553,",
+        "      1131134",
+        "    ],",
+        "    \"weights\": [",
+        "      128,",
+        "      262144",
+        "    ]",
+        "  },",
+        "  \"root_sha256\": \"7051735e4e8c064fecd8a31a85feb9cf8ec11c59d3711b4f5ad6e53362d55abe\",",
+        "  \"recorded_olean_sha256\": \"7f84a6b9a9b116294ace3898e226117ec8dfc583b10c3619c49a31d7cd0d1abe\"",
+        "}"
+      ]
+    },
+    "agentResearchProofsCheck": {
+      "exitCode": 0,
+      "pbeVersionFlag": "v1.0.1",
+      "pbeSourceUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-materials-v1.0.1.zip?download=1",
+      "pn4SourceUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1",
+      "output": [
+        "PASS: 1296 snapshot files, toolchains, tree inventory and archived evidence",
+        "PASS: 20 files matched the pinned archive under pbe/",
+        "PASS: 18 files matched the pinned archive under pn4/replay-2026-12-14/",
+        "PASS: 1257 files matched the pinned archive under pn4/"
+      ]
+    }
+  },
+  "cases": {
+    "pbe": {
+      "zenodoRecordId": 25647934,
+      "versionDoi": "10.5281/zenodo.25647934",
+      "conceptDoi": "10.5281/zenodo.25047151",
+      "conceptLatestResolvedTo": 25647934,
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "isLatest": true,
+      "publicationDate": "2026-12-27",
+      "files": [
+        {
+          "filename": "agentresearchtrails-pbe-logs-v1.0.1.zip",
+          "downloadUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-logs-v1.0.1.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 4271089,
+          "md5": "79e533ca4c19ede4841cb58de1604ee7",
+          "sha256": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-pbe-logs-v1.0.1.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-logs-v1.0.1.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 106,
+          "md5": "53c6c6b2cc997c4c73d21ab54aa69165",
+          "sha256": "33509044ec8e4c5e5893f345cf8e50bdcdf520238fe2db1c0bc63a189ad41687",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-pbe-materials-v1.0.1.zip",
+          "downloadUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-materials-v1.0.1.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 424360122,
+          "md5": "fd605f949a2e40ef633301b0e1f63417",
+          "sha256": "8f8c0cd1c80350471e1377b1f4e4e41bf55ba1fb75967d8899cfc16046f8879e",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-pbe-materials-v1.0.1.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-materials-v1.0.1.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 111,
+          "md5": "a82a579bd4462dd454f17a0529cbc43f",
+          "sha256": "dc18aa97abd899ea07e80f93fd85fe942b3680dcdbd540c2e3276197e4ead1ac",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        }
+      ]
+    },
+    "pn4": {
+      "zenodoRecordId": 25647860,
+      "versionDoi": "10.5281/zenodo.25647860",
+      "conceptDoi": "10.5281/zenodo.25047013",
+      "conceptLatestResolvedTo": 25647860,
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "isLatest": true,
+      "publicationDate": "2026-12-27",
+      "files": [
+        {
+          "filename": "agentresearchtrails-pn4-logs-v1.0.1.zip",
+          "downloadUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-logs-v1.0.1.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 8229160,
+          "md5": "60798248c7c2ffe27d087a40208583f7",
+          "sha256": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-pn4-logs-v1.0.1.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-logs-v1.0.1.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 106,
+          "md5": "d240095229078caec56629e19b9eefb9",
+          "sha256": "5ffc08a6a829884f8dd0ebf0560e9afc1ee814d8f3b0629c80597fb281959504",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-pn4-materials-2026-12-09.zip",
+          "downloadUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 91474024,
+          "md5": "c52708048b8c26c9f3585cc7d0c064dd",
+          "sha256": "7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5",
+          "matchedManifest": true,
+          "reusedFromV100": true,
+          "anonymousByteIdenticalToLiveV100": true
+        },
+        {
+          "filename": "agentresearchtrails-pn4-materials-2026-12-09.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-materials-2026-12-09.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 115,
+          "md5": "95e9c9c3ac2cd75417379fd9f8318df6",
+          "sha256": "c4de9dcb614bb3f8fcaa8d65e51405a0293213ecd66b6eb47193ed6796a8c220",
+          "matchedManifest": true,
+          "reusedFromV100": true,
+          "anonymousByteIdenticalToLiveV100": true
+        }
+      ]
+    },
+    "c356": {
+      "zenodoRecordId": 25647918,
+      "versionDoi": "10.5281/zenodo.25647918",
+      "conceptDoi": "10.5281/zenodo.25047871",
+      "conceptLatestResolvedTo": 25647918,
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "isLatest": true,
+      "publicationDate": "2026-12-27",
+      "files": [
+        {
+          "filename": "agentresearchtrails-c356-logs-v1.0.1.zip",
+          "downloadUrl": "https://zenodo.org/records/25647918/files/agentresearchtrails-c356-logs-v1.0.1.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 2731030,
+          "md5": "9aacb2e75dca35f5f93dbb36f871aee9",
+          "sha256": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-c356-logs-v1.0.1.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647918/files/agentresearchtrails-c356-logs-v1.0.1.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 107,
+          "md5": "27dfc41765d7df7435cbdd95f8e0fc36",
+          "sha256": "fc8c4c16ef73cc26bd4fec94a7cd858d791eb2b23303707221069c546f6a69c4",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-c356-materials-2026-12-09.zip",
+          "downloadUrl": "https://zenodo.org/records/25647918/files/agentresearchtrails-c356-materials-2026-12-09.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 236048175,
+          "md5": "26f24fc2f1d165d9dcdc2ce2bbd6ad3c",
+          "sha256": "f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6",
+          "matchedManifest": true,
+          "reusedFromV100": true,
+          "anonymousByteIdenticalToLiveV100": true
+        },
+        {
+          "filename": "agentresearchtrails-c356-materials-2026-12-09.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647918/files/agentresearchtrails-c356-materials-2026-12-09.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 116,
+          "md5": "a8b3514d7488fb39127319578e048f2b",
+          "sha256": "b0532f1522c4317c13a5c8e467f4b3227c7a7aca4c01bcf895ed6f9fe61d7ab9",
+          "matchedManifest": true,
+          "reusedFromV100": true,
+          "anonymousByteIdenticalToLiveV100": true
+        }
+      ]
+    },
+    "rnn": {
+      "zenodoRecordId": 25647924,
+      "versionDoi": "10.5281/zenodo.25647924",
+      "conceptDoi": "10.5281/zenodo.25047984",
+      "conceptLatestResolvedTo": 25647924,
+      "version": "1.0.1",
+      "versionIndex": 2,
+      "isLatest": true,
+      "publicationDate": "2026-12-27",
+      "files": [
+        {
+          "filename": "agentresearchtrails-rnn-logs-v1.0.1.zip",
+          "downloadUrl": "https://zenodo.org/records/25647924/files/agentresearchtrails-rnn-logs-v1.0.1.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 4949098,
+          "md5": "a9b207dd28f4971ca6be224c0bd435d9",
+          "sha256": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-rnn-logs-v1.0.1.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647924/files/agentresearchtrails-rnn-logs-v1.0.1.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 106,
+          "md5": "2a1fa32eb224949d5fad2e31e09cd703",
+          "sha256": "e9e525e11e774e4ed5d6cdd96072f4a6489ca351e76ed3273163bda52a714caf",
+          "matchedManifest": true,
+          "reusedFromV100": false,
+          "anonymousByteIdenticalToLiveV100": null
+        },
+        {
+          "filename": "agentresearchtrails-rnn-materials-2026-12-09.zip",
+          "downloadUrl": "https://zenodo.org/records/25647924/files/agentresearchtrails-rnn-materials-2026-12-09.zip?download=1",
+          "httpStatus": 200,
+          "bytes": 257062968,
+          "md5": "7a14acac81e17216ed149f1de8d56780",
+          "sha256": "cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea",
+          "matchedManifest": true,
+          "reusedFromV100": true,
+          "anonymousByteIdenticalToLiveV100": true
+        },
+        {
+          "filename": "agentresearchtrails-rnn-materials-2026-12-09.zip.sha256",
+          "downloadUrl": "https://zenodo.org/records/25647924/files/agentresearchtrails-rnn-materials-2026-12-09.zip.sha256?download=1",
+          "httpStatus": 200,
+          "bytes": 115,
+          "md5": "e1832b76472345f1555bf423c8b14b19",
+          "sha256": "d94accecc3494019c78271ae270ae2bee11148544c3f8a3a2662a287bc05c65d",
+          "matchedManifest": true,
+          "reusedFromV100": true,
+          "anonymousByteIdenticalToLiveV100": true
+        }
+      ]
+    }
+  }
+}
