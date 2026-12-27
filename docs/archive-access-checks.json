@@ -1,0 +1,413 @@
+{
+  "dateUTC": "2026-12-27",
+  "scope": "Public archive access and production website after migration",
+  "result": "PASS for the checks listed",
+  "review": "OpenAI Codex ran the public checks and compared the results with the published files and GitHub Actions jobs.",
+  "timeConvention": "All times are UTC on the stated date. Request times mark the end of each check, to the second. HTTP codes describe the observed response. A range check and a full download are separate requests.",
+  "before": "The pre-migration checks used public record metadata on Zenodo and anonymous ZIP and checksum prefixes for historical GitHub assets. The original hashes identify historical files without requiring access to restricted bytes.",
+  "limitations": [
+    "This snapshot covers anonymous access from the networks used for testing. It does not determine private grants, prior copies or behavior at every edge location.",
+    "The site tests cover the two custom domains. Worker version previews, aliases, workers.dev and traffic allocation were outside the public checks."
+  ],
+  "manifest": {"downloadUrl": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/ARCHIVE-MANIFEST-v1.0.1.json", "sha256": "e8459522fbbc84e10ca9c40b79c87c734981746a994982820ad1bfda36002fd4"},
+  "githubActions": {
+    "siteVerifyOnly": {
+      "name": "preflight",
+      "url": "https://github.com/Yijia-Zhou/AgentResearchTrails/actions/runs/52080408855/job/161220254198",
+      "commit": "c0069fe7ddaa02441c9ce6078e198c17e0571cbf",
+      "attempt": 2,
+      "finished": "16:31:36",
+      "result": "success",
+      "deployment": "skipped",
+      "bundleFiles": 1996,
+      "filesPerDomain": 13,
+      "custom404PerDomain": 1
+    },
+    "archiveAndProofChecks": [
+      {"name": "structure", "url": "https://github.com/Yijia-Zhou/AgentResearchTrails/actions/runs/52074596865/job/161163222124", "commit": "c0069fe7ddaa02441c9ce6078e198c17e0571cbf", "attempt": 2, "finished": "14:07:58", "result": "success"},
+      {"name": "Compare with Zenodo and Windows evidence", "url": "https://github.com/Yijia-Zhou/AgentResearchProofs/actions/runs/52074587735/job/161163098492", "commit": "72fc8e480ce43979eb432e7d933d36c277c0f7553f82795c14be986e1fef43a4", "attempt": 2, "finished": "14:10:49", "result": "success"},
+      {"name": "PBE Lean build and axiom audit", "url": "https://github.com/Yijia-Zhou/AgentResearchProofs/actions/runs/52074587735/job/161164685692", "commit": "72fc8e480ce43979eb432e7d933d36c277c0f7553f82795c14be986e1fef43a4", "attempt": 3, "finished": "14:12:10", "result": "success"},
+      {"name": "Snapshot and archived evidence (ubuntu-latest)", "url": "https://github.com/Yijia-Zhou/AgentResearchProofs/actions/runs/52074587735/job/161165210381", "commit": "72fc8e480ce43979eb432e7d933d36c277c0f7553f82795c14be986e1fef43a4", "attempt": 4, "finished": "14:12:34", "result": "success"},
+      {"name": "Snapshot and archived evidence (windows-latest)", "url": "https://github.com/Yijia-Zhou/AgentResearchProofs/actions/runs/52074587735/job/161165431546", "commit": "72fc8e480ce43979eb432e7d933d36c277c0f7553f82795c14be986e1fef43a4", "attempt": 5, "finished": "14:13:16", "result": "success"}
+    ]
+  },
+  "github": {
+    "latest": "v1.0.1",
+    "apiSnapshotCompleted": "16:33:58",
+    "tagCheck": "16:34:02",
+    "totals": {"firstHop404s": 8, "oldAssetApi404s": 8, "exactFinalNotices": 3, "fullyMatchedCurrentFiles": 6, "currentBytesMatched": 251867483, "currentSidecarsVerified": 2, "releasePagesHttp200": 5, "renderedNoticeRows": 8},
+    "method": "Read the release and asset APIs. Check Git tag targets, release pages and anonymous downloads. Compare every current file in full. A withdrawn download must return 404 without redirection. File sizes and hashes for withdrawn assets refer to the original release. Automatic source archives are separate.",
+    "releases": {
+      "v1.0.0": {
+        "id": 475405752,
+        "page": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.0",
+        "tagTarget": "b45accc86549e5fb9ba9a09faa0c33126a073070",
+        "pageHttp": 200,
+        "pageChecked": "16:34:01",
+        "originalNotesPreserved": true,
+        "noticeUpdated": "15:16:50",
+        "bilingualNoticeAndTableVerified": "16:34:03",
+        "currentRelease": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1",
+        "uploadedAssetsRemaining": 0,
+        "assets": [
+          {"id": 856461148, "file": "case-materials-public-2026-12-09.zip", "bytes": 1025372535, "sha256": "b6cfe63022e7f22ec20cbf24bd7e814656bce427d891148fd63d66b9d92e5159", "assetApi": 404, "downloadChecked": "16:33:57", "downloadHttp": 404, "beforePrefixChecked": "14:22:01", "beforeHttp": 200, "redirects": 0},
+          {"id": 856474295, "file": "case-materials-public-2026-12-09.zip.sha256", "bytes": 104, "sha256": "1ce3d9eba08258b9daa3e823e1fb94988d75c15f8b8a7c21de527f467b0a32c3", "assetApi": 404, "downloadChecked": "16:34:01", "downloadHttp": 404, "beforePrefixChecked": "14:22:10", "beforeHttp": 200, "redirects": 0},
+          {"id": 856373539, "file": "research-session-logs-public-2026-12-06.zip", "bytes": 20231740, "sha256": "aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6", "assetApi": 404, "downloadChecked": "16:33:57", "downloadHttp": 404, "beforePrefixChecked": "14:22:10", "beforeHttp": 200, "redirects": 0},
+          {"id": 856373368, "file": "research-session-logs-public-2026-12-06.zip.sha256", "bytes": 110, "sha256": "353ed130158feea3a9a2f152e68e949019352e7d488d035ff16af89df941b885", "assetApi": 404, "downloadChecked": "16:33:57", "downloadHttp": 404, "beforePrefixChecked": "14:22:10", "beforeHttp": 200, "redirects": 0}
+        ]
+      },
+      "site-v1.1.0": {
+        "id": 479660631,
+        "page": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/site-v1.1.0",
+        "tagTarget": "a4e151955960dbb3a45860bf0156b3fbb8836528",
+        "pageHttp": 200,
+        "pageChecked": "16:34:05",
+        "originalNotesPreserved": true,
+        "noticeUpdated": "15:27:13",
+        "bilingualNoticeAndTableVerified": "16:34:03",
+        "currentRelease": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/site-v1.4.0",
+        "uploadedAssetsRemaining": 0,
+        "assets": [
+          {"id": 871057973, "file": "AgentResearchTrails-dist.zip", "bytes": 286021260, "sha256": "5b7a07d070520aaead43c514bd6859d5d7c482ed439c13206897d8fdad73030a", "assetApi": 404, "downloadChecked": "16:33:52", "downloadHttp": 404, "beforePrefixChecked": "14:22:01", "beforeHttp": 200, "redirects": 0},
+          {"id": 870990537, "file": "AgentResearchTrails-dist.zip.sha256", "bytes": 95, "sha256": "6c7165756b77137f65e641f88fbc031d8d13c65d9c3bc62525b3908bdddeee5d", "assetApi": 404, "downloadChecked": "16:33:52", "downloadHttp": 404, "beforePrefixChecked": "14:22:01", "beforeHttp": 200, "redirects": 0}
+        ]
+      },
+      "site-v1.2.0": {
+        "id": 490935355,
+        "page": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/site-v1.2.0",
+        "tagTarget": "6a3caa6ec5ddff44cc5d3f81582f6c3a341fff04",
+        "pageHttp": 200,
+        "pageChecked": "16:34:04",
+        "originalNotesPreserved": true,
+        "noticeUpdated": "15:32:14",
+        "bilingualNoticeAndTableVerified": "16:34:08",
+        "currentRelease": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/site-v1.4.0",
+        "uploadedAssetsRemaining": 0,
+        "assets": [
+          {"id": 914974761, "file": "AgentResearchTrails-dist.zip", "bytes": 233827489, "sha256": "515989ddae1b403272a9110f19f3a45f230ae1c9a1a244fda4305ed919a75e12", "assetApi": 404, "downloadChecked": "16:33:48", "downloadHttp": 404, "beforePrefixChecked": "14:21:53", "beforeHttp": 200, "redirects": 0},
+          {"id": 915024202, "file": "AgentResearchTrails-dist.zip.sha256", "bytes": 95, "sha256": "8d56455d80d169f7ec333fe23acd84b24ec625651c6ac775d7c8fac0aa1aff26", "assetApi": 404, "downloadChecked": "16:33:49", "downloadHttp": 404, "beforePrefixChecked": "14:21:53", "beforeHttp": 200, "redirects": 0}
+        ]
+      },
+      "v1.0.1": {
+        "id": 498167822,
+        "page": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/v1.0.1",
+        "tagTarget": "c0069fe7ddaa02441c9ce6078e198c17e0571cbf",
+        "pageHttp": 200,
+        "pageChecked": "16:34:05",
+        "originalNotesPreserved": true,
+        "assets": [
+          {"id": 950477414, "file": "ARCHIVE-MANIFEST-v1.0.1.json", "bytes": 10472, "sha256": "e8459522fbbc84e10ca9c40b79c87c734981746a994982820ad1bfda36002fd4", "assetApi": 200, "downloadChecked": "16:33:46", "downloadHttp": 200, "fullHashMatch": true},
+          {"id": 950477600, "file": "CHANGELOG-v1.0.1.md", "bytes": 7817, "sha256": "a2c882240fd2b9e37a6692b873e5841e4ace22bca732274c8fe5b535c6686d54", "assetApi": 200, "downloadChecked": "16:33:46", "downloadHttp": 200, "fullHashMatch": true},
+          {"id": 945383453, "file": "research-session-logs-public-v1.0.1.zip", "bytes": 20161357, "sha256": "45b8da539355e7cae9e5c9966b0ec87faf875e1828e5e2b9184bcf8d2b6e94b5", "assetApi": 200, "downloadChecked": "16:33:47", "downloadHttp": 200, "fullHashMatch": true},
+          {"id": 945383290, "file": "research-session-logs-public-v1.0.1.zip.sha256", "bytes": 106, "sha256": "e861b6dc07893ba3ee2a6374bb2c691fb0df46a08b0daba38f982bf221ec6292", "assetApi": 200, "downloadChecked": "16:33:46", "downloadHttp": 200, "fullHashMatch": true, "targetVerified": "research-session-logs-public-v1.0.1.zip"}
+        ]
+      },
+      "site-v1.4.0": {
+        "id": 498167875,
+        "page": "https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/site-v1.4.0",
+        "tagTarget": "c0069fe7ddaa02441c9ce6078e198c17e0571cbf",
+        "pageHttp": 200,
+        "pageChecked": "16:34:04",
+        "originalNotesPreserved": true,
+        "assets": [
+          {"id": 950491528, "file": "AgentResearchTrails-dist.zip", "bytes": 231687636, "sha256": "ded54c5e10a295c65be8c6b625f50e3eb5ce4bd750a9fed037a311e9c0a97e26", "assetApi": 200, "downloadChecked": "16:34:02", "downloadHttp": 200, "fullHashMatch": true},
+          {"id": 950491233, "file": "AgentResearchTrails-dist.zip.sha256", "bytes": 95, "sha256": "fb35318899df3f6dcf6a13789f0e87daa8c773bddacdd9c31a2cda5d1cb75fc1", "assetApi": 200, "downloadChecked": "16:33:52", "downloadHttp": 200, "fullHashMatch": true, "targetVerified": "AgentResearchTrails-dist.zip"}
+        ]
+      }
+    }
+  },
+  "zenodo": {
+    "method": "Check public record metadata, DOI landing pages and latest version redirects. For each historical file, test the plain link, the same link with ?download=1 and the content API. HTTP 302 means a redirect to sign in. HTTP 403 means the API denied permission. For current files, compare sizes, MD5 and SHA-256 with the release manifest. Read and validate the ZIP checksum files. Retry transient failures.",
+    "cases": {
+      "pbe": {
+        "1.0.0": {"id": "25047152", "before": "08:59:50", "beforeFiles": "public", "utc": "16:29:45", "http": 200, "record": "public", "files": "restricted", "updated": "11:28:57", "latest": false, "bilingualNotice": true, "fileList": {"utc": "16:29:44", "http": 403}},
+        "1.0.1": {"id": "25647934", "before": "08:59:51", "beforeFiles": "public", "utc": "16:29:44", "http": 200, "record": "public", "files": "public", "updated": "05:29:14", "latest": true},
+        "resolutions": {
+          "oldDOI": {"utc": "16:30:44", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047152", "target": "https://zenodo.org/records/25047152"},
+          "newDOI": {"utc": "16:32:15", "http": 200, "retries": 1, "url": "https://doi.org/10.5281/zenodo.25647934", "target": "https://zenodo.org/records/25647934"},
+          "concept": {"utc": "16:30:58", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047151", "target": "https://zenodo.org/records/25647934"},
+          "latest": {"utc": "16:32:06", "http": 200, "retries": 1, "url": "https://zenodo.org/api/records/25047152/versions/latest", "target": "https://zenodo.org/api/records/25647934"}
+        },
+        "historicalFiles": [
+          {"file": "agentresearchtrails-pbe-logs-2026-12-06.zip", "publishedSha256": "6f5dba9aee099110f6ca8c8161e4fe802752b9b623d0aad4a53541e547d2d7e8", "plain": {"utc": "16:33:23", "http": 302}, "download": {"utc": "16:32:16", "http": 302}, "contentApi": {"utc": "16:32:28", "http": 403}},
+          {"file": "agentresearchtrails-pbe-logs-2026-12-06.zip.sha256", "publishedSha256": "e5c1cbbffe5007b582c198c2f77033b5f89001e5cd05cd0a7bcb00c2c55d82a4", "plain": {"utc": "16:33:10", "http": 302}, "download": {"utc": "16:32:22", "http": 302}, "contentApi": {"utc": "16:32:24", "http": 403}},
+          {"file": "agentresearchtrails-pbe-materials-2026-12-09.zip", "publishedSha256": "80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9", "plain": {"utc": "16:33:06", "http": 302}, "download": {"utc": "16:34:03", "http": 302, "retries": 1}, "contentApi": {"utc": "16:32:40", "http": 403}},
+          {"file": "agentresearchtrails-pbe-materials-2026-12-09.zip.sha256", "publishedSha256": "6f71ba01a0602998560088021d366d417d6ec82de89b4b4741f5f1926d2ff07d", "plain": {"utc": "16:33:12", "http": 302}, "download": {"utc": "16:32:43", "http": 302}, "contentApi": {"utc": "16:32:42", "http": 403}}
+        ],
+        "currentFiles": [
+          {"file": "agentresearchtrails-pbe-logs-v1.0.1.zip", "bytes": 4271089, "sha256": "5b16f37409f78e3207b9bb71ce5d3ad5887174fe088fe6795056e2dbb7744a49", "sameAsPrevious": false, "full": {"utc": "16:31:00", "http": 200}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-pbe-logs-v1.0.1.zip.sha256", "bytes": 106, "sha256": "33509044ec8e4c5e5893f345cf8e50bdcdf520238fe2db1c0bc63a189ad41687", "sameAsPrevious": false, "full": {"utc": "16:30:59", "http": 200}, "checksumVerified": true, "fullHashMatch": true},
+          {"file": "agentresearchtrails-pbe-materials-v1.0.1.zip", "bytes": 424360122, "sha256": "8f8c0cd1c80350471e1377b1f4e4e41bf55ba1fb75967d8899cfc16046f8879e", "sameAsPrevious": false, "first4096Bytes": {"utc": "16:31:14", "http": 206}, "full": {"utc": "16:43:03", "http": 200, "retries": 1}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-pbe-materials-v1.0.1.zip.sha256", "bytes": 111, "sha256": "dc18aa97abd899ea07e80f93fd85fe942b3680dcdbd540c2e3276197e4ead1ac", "sameAsPrevious": false, "full": {"utc": "16:31:04", "http": 200}, "checksumVerified": true, "fullHashMatch": true}
+        ]
+      },
+      "pn4": {
+        "1.0.0": {"id": "25047014", "before": "09:00:05", "beforeFiles": "public", "utc": "16:29:48", "http": 200, "record": "public", "files": "restricted", "updated": "12:41:11", "latest": false, "bilingualNotice": true, "fileList": {"utc": "16:29:52", "http": 403}},
+        "1.0.1": {"id": "25647860", "before": "09:00:04", "beforeFiles": "public", "utc": "16:29:59", "http": 200, "record": "public", "files": "public", "updated": "05:29:15", "latest": true},
+        "resolutions": {
+          "oldDOI": {"utc": "16:31:14", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047014", "target": "https://zenodo.org/records/25047014"},
+          "newDOI": {"utc": "16:31:49", "http": 200, "url": "https://doi.org/10.5281/zenodo.25647860", "target": "https://zenodo.org/records/25647860"},
+          "concept": {"utc": "16:31:30", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047013", "target": "https://zenodo.org/records/25647860"},
+          "latest": {"utc": "16:30:50", "http": 200, "url": "https://zenodo.org/api/records/25047014/versions/latest", "target": "https://zenodo.org/api/records/25647860"}
+        },
+        "historicalFiles": [
+          {"file": "agentresearchtrails-pn4-logs-2026-12-06.zip", "publishedSha256": "f34242b4105d022359475866748477e7abcb469b04464051e1b828aafd844d1f", "plain": {"utc": "16:32:56", "http": 302}, "download": {"utc": "16:32:47", "http": 302}, "contentApi": {"utc": "16:32:47", "http": 403}},
+          {"file": "agentresearchtrails-pn4-logs-2026-12-06.zip.sha256", "publishedSha256": "5e6f50b7e8ed23e675f3e055eada9b7e5598e475d16c361c3249e3aaaee4e69f", "plain": {"utc": "16:32:53", "http": 302}, "download": {"utc": "16:32:59", "http": 302}, "contentApi": {"utc": "16:33:02", "http": 403}},
+          {"file": "agentresearchtrails-pn4-materials-2026-12-09.zip", "publishedSha256": "7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5", "plain": {"utc": "16:32:50", "http": 302}, "download": {"utc": "16:33:04", "http": 302}, "contentApi": {"utc": "16:33:15", "http": 403}},
+          {"file": "agentresearchtrails-pn4-materials-2026-12-09.zip.sha256", "publishedSha256": "c4de9dcb614bb3f8fcaa8d65e51405a0293213ecd66b6eb47193ed6796a8c220", "plain": {"utc": "16:32:48", "http": 302}, "download": {"utc": "16:33:18", "http": 302}, "contentApi": {"utc": "16:33:13", "http": 403}}
+        ],
+        "currentFiles": [
+          {"file": "agentresearchtrails-pn4-logs-v1.0.1.zip", "bytes": 8229160, "sha256": "9beec90bea7176c81f6163601f14a06f612f97391d1cd217a3220188dc697654", "sameAsPrevious": false, "full": {"utc": "16:31:19", "http": 200}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-pn4-logs-v1.0.1.zip.sha256", "bytes": 106, "sha256": "5ffc08a6a829884f8dd0ebf0560e9afc1ee814d8f3b0629c80597fb281959504", "sameAsPrevious": false, "full": {"utc": "16:31:46", "http": 200}, "checksumVerified": true, "fullHashMatch": true},
+          {"file": "agentresearchtrails-pn4-materials-2026-12-09.zip", "bytes": 91474024, "sha256": "7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5", "sameAsPrevious": true, "first4096Bytes": {"utc": "16:31:31", "http": 206}, "full": {"utc": "16:44:12", "http": 200}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-pn4-materials-2026-12-09.zip.sha256", "bytes": 115, "sha256": "c4de9dcb614bb3f8fcaa8d65e51405a0293213ecd66b6eb47193ed6796a8c220", "sameAsPrevious": true, "full": {"utc": "16:31:51", "http": 200}, "checksumVerified": true, "fullHashMatch": true}
+        ]
+      },
+      "c356": {
+        "1.0.0": {"id": "25047872", "before": "09:00:04", "beforeFiles": "public", "utc": "16:29:57", "http": 200, "record": "public", "files": "restricted", "updated": "12:45:20", "latest": false, "bilingualNotice": true, "fileList": {"utc": "16:30:02", "http": 403}},
+        "1.0.1": {"id": "25647918", "before": "09:00:20", "beforeFiles": "public", "utc": "16:30:00", "http": 200, "record": "public", "files": "public", "updated": "05:29:16", "latest": true},
+        "resolutions": {
+          "oldDOI": {"utc": "16:31:53", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047872", "target": "https://zenodo.org/records/25047872"},
+          "newDOI": {"utc": "16:32:12", "http": 200, "url": "https://doi.org/10.5281/zenodo.25647918", "target": "https://zenodo.org/records/25647918"},
+          "concept": {"utc": "16:31:52", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047871", "target": "https://zenodo.org/records/25647918"},
+          "latest": {"utc": "16:30:42", "http": 200, "url": "https://zenodo.org/api/records/25047872/versions/latest", "target": "https://zenodo.org/api/records/25647918"}
+        },
+        "historicalFiles": [
+          {"file": "agentresearchtrails-c356-logs-2026-12-06.zip", "publishedSha256": "4e641396bd1647c6bc27c3352df3bfb1cf91486c2aabfb282124bb9b093cf243", "plain": {"utc": "16:32:45", "http": 302}, "download": {"utc": "16:33:19", "http": 302}, "contentApi": {"utc": "16:33:20", "http": 403}},
+          {"file": "agentresearchtrails-c356-logs-2026-12-06.zip.sha256", "publishedSha256": "f5ac161a076fc2c6f8de575430e87b136b26ad1841b240cdb3b5ea5ddd40f15c", "plain": {"utc": "16:33:04", "http": 302}, "download": {"utc": "16:33:30", "http": 302}, "contentApi": {"utc": "16:33:23", "http": 403}},
+          {"file": "agentresearchtrails-c356-materials-2026-12-09.zip", "publishedSha256": "f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6", "plain": {"utc": "16:32:43", "http": 302}, "download": {"utc": "16:33:24", "http": 302}, "contentApi": {"utc": "16:33:26", "http": 403}},
+          {"file": "agentresearchtrails-c356-materials-2026-12-09.zip.sha256", "publishedSha256": "b0532f1522c4317c13a5c8e467f4b3227c7a7aca4c01bcf895ed6f9fe61d7ab9", "plain": {"utc": "16:32:41", "http": 302}, "download": {"utc": "16:33:36", "http": 302}, "contentApi": {"utc": "16:33:34", "http": 403}}
+        ],
+        "currentFiles": [
+          {"file": "agentresearchtrails-c356-logs-v1.0.1.zip", "bytes": 2731030, "sha256": "f0f98ce1869d727ced51fe55729eacc0fd8d4535dc2d71a091bb59ee0c3c1be4", "sameAsPrevious": false, "full": {"utc": "16:32:06", "http": 200}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-c356-logs-v1.0.1.zip.sha256", "bytes": 107, "sha256": "fc8c4c16ef73cc26bd4fec94a7cd858d791eb2b23303707221069c546f6a69c4", "sameAsPrevious": false, "full": {"utc": "16:31:55", "http": 200}, "checksumVerified": true, "fullHashMatch": true},
+          {"file": "agentresearchtrails-c356-materials-2026-12-09.zip", "bytes": 236048175, "sha256": "f16e07fe881727d78d61d825b6ce30972e93854f310c55aa10c48faa409ca4e6", "sameAsPrevious": true, "first4096Bytes": {"utc": "16:32:02", "http": 206}, "full": {"utc": "16:44:57", "http": 200}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-c356-materials-2026-12-09.zip.sha256", "bytes": 116, "sha256": "b0532f1522c4317c13a5c8e467f4b3227c7a7aca4c01bcf895ed6f9fe61d7ab9", "sameAsPrevious": true, "full": {"utc": "16:32:16", "http": 200}, "checksumVerified": true, "fullHashMatch": true}
+        ]
+      },
+      "rnn": {
+        "1.0.0": {"id": "25047985", "before": "09:00:20", "beforeFiles": "public", "utc": "16:30:09", "http": 200, "record": "public", "files": "restricted", "updated": "12:47:30", "latest": false, "bilingualNotice": true, "fileList": {"utc": "16:30:29", "http": 403}},
+        "1.0.1": {"id": "25647924", "before": "09:00:21", "beforeFiles": "public", "utc": "16:30:11", "http": 200, "record": "public", "files": "public", "updated": "05:29:18", "latest": true},
+        "resolutions": {
+          "oldDOI": {"utc": "16:32:07", "http": 200, "url": "https://doi.org/10.5281/zenodo.25047985", "target": "https://zenodo.org/records/25047985"},
+          "newDOI": {"utc": "16:32:39", "http": 200, "url": "https://doi.org/10.5281/zenodo.25647924", "target": "https://zenodo.org/records/25647924"},
+          "concept": {"utc": "16:33:08", "http": 200, "retries": 1, "url": "https://doi.org/10.5281/zenodo.25047984", "target": "https://zenodo.org/records/25647924"},
+          "latest": {"utc": "16:30:57", "http": 200, "url": "https://zenodo.org/api/records/25047985/versions/latest", "target": "https://zenodo.org/api/records/25647924"}
+        },
+        "historicalFiles": [
+          {"file": "agentresearchtrails-rnn-logs-2026-12-06.zip", "publishedSha256": "e1817674d5ec500223b96ba5859c77ed782c6ac4e64d5ff4fe0e5eecf9e96269", "plain": {"utc": "16:32:41", "http": 302}, "download": {"utc": "16:33:45", "http": 302}, "contentApi": {"utc": "16:34:58", "http": 403, "retries": 1}},
+          {"file": "agentresearchtrails-rnn-logs-2026-12-06.zip.sha256", "publishedSha256": "7c049cc36934391fd3f03c9e4a1b3df86b015a1932a2d3190b7991b72945e6ed", "plain": {"utc": "16:32:33", "http": 302}, "download": {"utc": "16:33:48", "http": 302}, "contentApi": {"utc": "16:33:48", "http": 403}},
+          {"file": "agentresearchtrails-rnn-materials-2026-12-09.zip", "publishedSha256": "cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea", "plain": {"utc": "16:32:38", "http": 302}, "download": {"utc": "16:35:43", "http": 302, "retries": 1}, "contentApi": {"utc": "16:33:55", "http": 403}},
+          {"file": "agentresearchtrails-rnn-materials-2026-12-09.zip.sha256", "publishedSha256": "d94accecc3494019c78271ae270ae2bee11148544c3f8a3a2662a287bc05c65d", "plain": {"utc": "16:32:28", "http": 302}, "download": {"utc": "16:33:58", "http": 302}, "contentApi": {"utc": "16:34:09", "http": 403}}
+        ],
+        "currentFiles": [
+          {"file": "agentresearchtrails-rnn-logs-v1.0.1.zip", "bytes": 4949098, "sha256": "c246e54655ed25737539d1b26978e0c5f02572dc886df0558de7ef7809c84e7c", "sameAsPrevious": false, "full": {"utc": "16:32:43", "http": 200}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-rnn-logs-v1.0.1.zip.sha256", "bytes": 106, "sha256": "e9e525e11e774e4ed5d6cdd96072f4a6489ca351e76ed3273163bda52a714caf", "sameAsPrevious": false, "full": {"utc": "16:32:08", "http": 200}, "checksumVerified": true, "fullHashMatch": true},
+          {"file": "agentresearchtrails-rnn-materials-2026-12-09.zip", "bytes": 257062968, "sha256": "cdd052cb73d7c792d004fa917f7a05afadf6e29c040bb23826952d406518faea", "sameAsPrevious": true, "first4096Bytes": {"utc": "16:32:41", "http": 206}, "full": {"utc": "16:42:32", "http": 200, "retries": 1}, "fullHashMatch": true},
+          {"file": "agentresearchtrails-rnn-materials-2026-12-09.zip.sha256", "bytes": 115, "sha256": "d94accecc3494019c78271ae270ae2bee11148544c3f8a3a2662a287bc05c65d", "sameAsPrevious": true, "full": {"utc": "16:32:29", "http": 200}, "checksumVerified": true, "fullHashMatch": true}
+        ]
+      }
+    },
+    "totals": {
+      "metadata": 8,
+      "doi": 12,
+      "latestVersion": 4,
+      "historicalFileLists403": 4,
+      "historicalFileRequests302": 32,
+      "historicalFileApi403": 16,
+      "currentFilesDownloaded": 16,
+      "currentBytes": 1029126548,
+      "checksumsChecked": 8,
+      "additionalMaterialPrefixChecks": 4,
+      "filesReused": 6,
+      "requestsRequiringRetries": 8
+    }
+  },
+  "website": {
+    "responseComparison": "All canonical bodies matched the release, including the custom HTTP 404 page. Every www response redirected to the exact canonical URL.",
+    "release": "site-v1.4.0",
+    "sha256": "ded54c5e10a295c65be8c6b625f50e3eb5ce4bd750a9fed037a311e9c0a97e26",
+    "userAgent": "AgentResearchTrails-DeployCheck/1.0 (+https://github.com/Yijia-Zhou/AgentResearchTrails)",
+    "canonicalHost": "agentresearchtrails.org",
+    "redirectHost": "www.agentresearchtrails.org",
+    "method": "Request each path over HTTPS on both hosts. Check that www redirects to the same path on the canonical host. Compare each canonical response byte for byte to the corresponding release file or custom 404 page. Raw and Agent Markdown checks are samples. Retired paths are identified by SHA-256 of the UTF-8 path including its leading slash. These hashes do not describe response bodies.",
+    "counts": {
+      "anonymousHttpsRequests": 290,
+      "uniquePaths": 145,
+      "exactWww301": 145,
+      "historicalDataPaths": 32,
+      "obsoleteMarkdownPaths": 4,
+      "synthetic404Paths": 1,
+      "matchedRawShards": 7,
+      "rawRecordsInMatchedShards": 1832,
+      "matchedMarkdownBlocks": 8,
+      "standardPathsIncluding404": 14,
+      "categoriesByPath": {"standard": 13, "probe404": 1, "reader": 20, "data": 24, "raw": 7, "query": 16, "agentMarkdown": 8, "sessionIndex": 4, "oldManifest": 8, "oldRaw": 8, "oldRawSearchEn": 8, "oldRawSearchZh": 8, "retiredMarkdown": 4, "locale": 16},
+      "canonical200": 108,
+      "canonical404": 37
+    },
+    "offlineCheck": {
+      "method": "Check every data manifest entry and Agent Markdown block against the archived sizes and hashes. Match each Raw record by session, line number, record ID and text to the unified v1.0.1 JSONL files.",
+      "start": "16:32:33",
+      "end": "16:32:44",
+      "verifiedSessions": 77,
+      "verifiedRawRecords": 61572,
+      "verifiedManifestItems": 1473,
+      "verifiedMarkdownBlocks": 378,
+      "cases": {
+        "pbe": {"dataVersion": "a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5", "rawRecordsVerified": 12826, "markdownBlocksVerified": 78, "manifestItemsVerified": 389},
+        "pn4": {"dataVersion": "8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1", "rawRecordsVerified": 32500, "markdownBlocksVerified": 195, "manifestItemsVerified": 673},
+        "c356": {"dataVersion": "2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268", "rawRecordsVerified": 8765, "markdownBlocksVerified": 57, "manifestItemsVerified": 167},
+        "rnn": {"dataVersion": "95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3", "rawRecordsVerified": 7481, "markdownBlocksVerified": 48, "manifestItemsVerified": 244}
+      }
+    },
+    "observations": [
+      {"category": "standard", "apexAt": "16:30:55", "apexHttp": 200, "wwwAt": "16:30:59", "wwwHttp": 301, "path": "/"},
+      {"category": "standard", "apexAt": "16:30:55", "apexHttp": 200, "wwwAt": "16:30:59", "wwwHttp": 301, "path": "/favicon.ico"},
+      {"category": "standard", "apexAt": "16:30:55", "apexHttp": 200, "wwwAt": "16:30:59", "wwwHttp": 301, "path": "/llms.txt"},
+      {"category": "standard", "apexAt": "16:30:58", "apexHttp": 200, "wwwAt": "16:30:59", "wwwHttp": 301, "path": "/robots.txt"},
+      {"category": "standard", "apexAt": "16:30:58", "apexHttp": 200, "wwwAt": "16:30:59", "wwwHttp": 301, "path": "/sitemap.xml"},
+      {"category": "probe404", "apexAt": "16:31:01", "apexHttp": 404, "wwwAt": "16:31:00", "wwwHttp": 301, "path": "/__verify_not_found_404__"},
+      {"category": "standard", "apexAt": "16:31:01", "apexHttp": 200, "wwwAt": "16:31:00", "wwwHttp": 301, "path": "/pbe/"},
+      {"category": "standard", "apexAt": "16:31:01", "apexHttp": 200, "wwwAt": "16:31:00", "wwwHttp": 301, "path": "/pbe/static-config.json"},
+      {"category": "reader", "apexAt": "16:31:01", "apexHttp": 200, "wwwAt": "16:31:02", "wwwHttp": 301, "path": "/pbe/llms.txt"},
+      {"category": "reader", "apexAt": "16:31:01", "apexHttp": 200, "wwwAt": "16:31:02", "wwwHttp": 301, "path": "/pbe/agents/index.json"},
+      {"category": "reader", "apexAt": "16:31:03", "apexHttp": 200, "wwwAt": "16:31:02", "wwwHttp": 301, "path": "/pbe/assets/app.js"},
+      {"category": "reader", "apexAt": "16:31:03", "apexHttp": 200, "wwwAt": "16:31:02", "wwwHttp": 301, "path": "/pbe/assets/publisher-overlay.js"},
+      {"category": "reader", "apexAt": "16:31:03", "apexHttp": 200, "wwwAt": "16:31:04", "wwwHttp": 301, "path": "/pbe/styles.css"},
+      {"category": "data", "apexAt": "16:31:03", "apexHttp": 200, "wwwAt": "16:31:04", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/catalog.json"},
+      {"category": "data", "apexAt": "16:31:05", "apexHttp": 200, "wwwAt": "16:31:04", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/manifest.json"},
+      {"category": "data", "apexAt": "16:31:05", "apexHttp": 200, "wwwAt": "16:31:04", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/overlay/index.json"},
+      {"category": "data", "apexAt": "16:31:05", "apexHttp": 200, "wwwAt": "16:31:06", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/overlay/sessions.json"},
+      {"category": "data", "apexAt": "16:31:05", "apexHttp": 200, "wwwAt": "16:31:06", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/overlay/a/0.json"},
+      {"category": "data", "apexAt": "16:31:07", "apexHttp": 200, "wwwAt": "16:31:06", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/overlay/t/0.json"},
+      {"category": "raw", "apexAt": "16:31:07", "apexHttp": 200, "wwwAt": "16:31:06", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/f0d1dc87c7ea509da90aa5e4/raw/0.json", "rawLines": 423},
+      {"category": "query", "apexAt": "16:31:07", "apexHttp": 200, "wwwAt": "16:31:07", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/f0d1dc87c7ea509da90aa5e4/q/en/main/0.json"},
+      {"category": "query", "apexAt": "16:31:07", "apexHttp": 200, "wwwAt": "16:31:07", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/f0d1dc87c7ea509da90aa5e4/q/en/raw/1.json"},
+      {"category": "query", "apexAt": "16:31:09", "apexHttp": 200, "wwwAt": "16:31:07", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/f0d1dc87c7ea509da90aa5e4/q/zh-CN/main/0.json"},
+      {"category": "query", "apexAt": "16:31:09", "apexHttp": 200, "wwwAt": "16:31:09", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/f0d1dc87c7ea509da90aa5e4/q/zh-CN/raw/1.json"},
+      {"category": "agentMarkdown", "apexAt": "16:31:09", "apexHttp": 200, "wwwAt": "16:31:09", "wwwHttp": 301, "path": "/pbe/agents/sessions/f0d1dc87c7ea509da90aa5e4/00001.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "agentMarkdown", "apexAt": "16:31:09", "apexHttp": 200, "wwwAt": "16:31:11", "wwwHttp": 301, "path": "/pbe/agents/sessions/f0d1dc87c7ea509da90aa5e4/00005.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "sessionIndex", "apexAt": "16:31:12", "apexHttp": 200, "wwwAt": "16:31:11", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/f0d1dc87c7ea509da90aa5e4/index.json"},
+      {"category": "raw", "apexAt": "16:31:12", "apexHttp": 200, "wwwAt": "16:31:11", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/ed72f6550d9437c3101df06a/raw/0.json", "rawLines": 552},
+      {"category": "raw", "apexAt": "16:31:12", "apexHttp": 200, "wwwAt": "16:31:13", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/s/209e91f57dea07989bfbd71f/raw/0.json", "rawLines": 189},
+      {"category": "oldManifest", "apexAt": "16:31:12", "apexHttp": 404, "wwwAt": "16:31:13", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.1.0"], "pathSha256": "8e97bae7801ace4bfad2e3e767058e9a8c91de7e4d230efce97c575f46d482f5"},
+      {"category": "oldRaw", "apexAt": "16:31:13", "apexHttp": 404, "wwwAt": "16:31:13", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.1.0"], "pathSha256": "59a384b7eb40bbeb76d2c60cf1da7621e971d3e643cd28e3b65e90b06e664ea2"},
+      {"category": "oldRawSearchEn", "apexAt": "16:31:13", "apexHttp": 404, "wwwAt": "16:31:13", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.1.0"], "pathSha256": "dbb13a6743215b27ee6b789d30baffcdaab8acc5a048015618a3427b4d03efea"},
+      {"category": "oldRawSearchZh", "apexAt": "16:31:15", "apexHttp": 404, "wwwAt": "16:31:13", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.1.0"], "pathSha256": "7400b280036b06a4f65d5ea34c50305b2c1ad26dc379e8b00f9f5bb8e51b3464"},
+      {"category": "retiredMarkdown", "apexAt": "16:31:15", "apexHttp": 404, "wwwAt": "16:31:16", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.1.0", "site-v1.2.0"], "pathSha256": "29e25730e748dbe781f80b8ef7389c5dd612fca62cf99a3dee8661e570f01d29"},
+      {"category": "oldManifest", "apexAt": "16:31:15", "apexHttp": 404, "wwwAt": "16:31:16", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.2.0"], "pathSha256": "0f8c699d57901a9fecfc7484c7e19ca614ae8335e630a046d0f665e2c72f7cdd"},
+      {"category": "oldRaw", "apexAt": "16:31:15", "apexHttp": 404, "wwwAt": "16:31:16", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.2.0"], "pathSha256": "a4b99ed981827015962c13d1db413d6cd583da0bf18387dd383206a442e3d932"},
+      {"category": "oldRawSearchEn", "apexAt": "16:31:17", "apexHttp": 404, "wwwAt": "16:31:16", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.2.0"], "pathSha256": "efbe54dbdf9b6548b282b175a9999ebb0693d66c003c7a03329439f4612cd96b"},
+      {"category": "oldRawSearchZh", "apexAt": "16:31:17", "apexHttp": 404, "wwwAt": "16:31:18", "wwwHttp": 301, "case": "pbe", "fromTags": ["site-v1.2.0"], "pathSha256": "c4b7a415e7d8172320ba080e54ebbe0fa1acdfb3091f117f53fb480331857f4a"},
+      {"category": "standard", "apexAt": "16:31:17", "apexHttp": 200, "wwwAt": "16:31:18", "wwwHttp": 301, "path": "/pn4/"},
+      {"category": "standard", "apexAt": "16:31:17", "apexHttp": 200, "wwwAt": "16:31:18", "wwwHttp": 301, "path": "/pn4/static-config.json"},
+      {"category": "reader", "apexAt": "16:31:18", "apexHttp": 200, "wwwAt": "16:31:18", "wwwHttp": 301, "path": "/pn4/llms.txt"},
+      {"category": "reader", "apexAt": "16:31:18", "apexHttp": 200, "wwwAt": "16:31:20", "wwwHttp": 301, "path": "/pn4/agents/index.json"},
+      {"category": "reader", "apexAt": "16:31:20", "apexHttp": 200, "wwwAt": "16:31:20", "wwwHttp": 301, "path": "/pn4/assets/app.js"},
+      {"category": "reader", "apexAt": "16:31:20", "apexHttp": 200, "wwwAt": "16:31:20", "wwwHttp": 301, "path": "/pn4/assets/publisher-overlay.js"},
+      {"category": "reader", "apexAt": "16:31:20", "apexHttp": 200, "wwwAt": "16:31:20", "wwwHttp": 301, "path": "/pn4/styles.css"},
+      {"category": "data", "apexAt": "16:31:22", "apexHttp": 200, "wwwAt": "16:31:20", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/catalog.json"},
+      {"category": "data", "apexAt": "16:31:22", "apexHttp": 200, "wwwAt": "16:31:22", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/manifest.json"},
+      {"category": "data", "apexAt": "16:31:22", "apexHttp": 200, "wwwAt": "16:31:22", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/overlay/index.json"},
+      {"category": "data", "apexAt": "16:31:22", "apexHttp": 200, "wwwAt": "16:31:22", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/overlay/sessions.json"},
+      {"category": "data", "apexAt": "16:31:24", "apexHttp": 200, "wwwAt": "16:31:22", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/overlay/a/0.json"},
+      {"category": "data", "apexAt": "16:31:24", "apexHttp": 200, "wwwAt": "16:31:25", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/overlay/t/0.json"},
+      {"category": "raw", "apexAt": "16:31:24", "apexHttp": 200, "wwwAt": "16:31:25", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/s/45855e1a7348e6e1b503980a/raw/3.json", "rawLines": 133},
+      {"category": "query", "apexAt": "16:31:24", "apexHttp": 200, "wwwAt": "16:31:25", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/s/45855e1a7348e6e1b503980a/q/en/main/7.json"},
+      {"category": "query", "apexAt": "16:31:26", "apexHttp": 200, "wwwAt": "16:31:25", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/s/45855e1a7348e6e1b503980a/q/en/raw/c.json"},
+      {"category": "query", "apexAt": "16:31:26", "apexHttp": 200, "wwwAt": "16:31:27", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/s/45855e1a7348e6e1b503980a/q/zh-CN/main/7.json"},
+      {"category": "query", "apexAt": "16:31:26", "apexHttp": 200, "wwwAt": "16:31:27", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/s/45855e1a7348e6e1b503980a/q/zh-CN/raw/c.json"},
+      {"category": "agentMarkdown", "apexAt": "16:31:26", "apexHttp": 200, "wwwAt": "16:31:27", "wwwHttp": 301, "path": "/pn4/agents/sessions/45855e1a7348e6e1b503980a/00001.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "agentMarkdown", "apexAt": "16:31:28", "apexHttp": 200, "wwwAt": "16:31:27", "wwwHttp": 301, "path": "/pn4/agents/sessions/45855e1a7348e6e1b503980a/00029.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "sessionIndex", "apexAt": "16:31:28", "apexHttp": 200, "wwwAt": "16:31:30", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/s/45855e1a7348e6e1b503980a/index.json"},
+      {"category": "oldManifest", "apexAt": "16:31:28", "apexHttp": 404, "wwwAt": "16:31:30", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.1.0"], "pathSha256": "5fa6a87f0d241f829172ec817b6e0d36bc9880ce1d680fed723910c817e7513c"},
+      {"category": "oldRaw", "apexAt": "16:31:28", "apexHttp": 404, "wwwAt": "16:31:30", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.1.0"], "pathSha256": "9f20ce7c1fdcb02b5466027804b418d6c314e2a0b9b61d4a49b5565c35a8c00e"},
+      {"category": "oldRawSearchEn", "apexAt": "16:31:30", "apexHttp": 404, "wwwAt": "16:31:30", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.1.0"], "pathSha256": "b832aa2f83424d7c0d1bf8cac25d133b0426604ab5dccc55215ce84a1608a38d"},
+      {"category": "oldRawSearchZh", "apexAt": "16:31:30", "apexHttp": 404, "wwwAt": "16:31:32", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.1.0"], "pathSha256": "2e9c6bfce07fdfd5260778cc98e3bb7ce7124f4d9105e11fad0ca4068c01d742"},
+      {"category": "oldManifest", "apexAt": "16:31:33", "apexHttp": 404, "wwwAt": "16:31:32", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.2.0"], "pathSha256": "fd748a20e4043b1832d6e4e57aad6008a00eca0861f187856991086b5f7e11c0"},
+      {"category": "oldRaw", "apexAt": "16:31:33", "apexHttp": 404, "wwwAt": "16:31:32", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.2.0"], "pathSha256": "5f8a9bc0e46d0ae8ccf9def3f7940b5eca3a8cb0a775a9ce45d818084133180c"},
+      {"category": "oldRawSearchEn", "apexAt": "16:31:33", "apexHttp": 404, "wwwAt": "16:31:34", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.2.0"], "pathSha256": "959ea218a330049b9f9aed4a30b7dd6e03bafd17e005845ff24e4e280794ba0c"},
+      {"category": "oldRawSearchZh", "apexAt": "16:31:33", "apexHttp": 404, "wwwAt": "16:31:34", "wwwHttp": 301, "case": "pn4", "fromTags": ["site-v1.2.0"], "pathSha256": "4f95cc7d3600f8956758385fb232b3340030bc93d55abda607a62c7ca76bfa83"},
+      {"category": "standard", "apexAt": "16:31:34", "apexHttp": 200, "wwwAt": "16:31:34", "wwwHttp": 301, "path": "/c356/"},
+      {"category": "standard", "apexAt": "16:31:34", "apexHttp": 200, "wwwAt": "16:31:34", "wwwHttp": 301, "path": "/c356/static-config.json"},
+      {"category": "reader", "apexAt": "16:31:36", "apexHttp": 200, "wwwAt": "16:31:37", "wwwHttp": 301, "path": "/c356/llms.txt"},
+      {"category": "reader", "apexAt": "16:31:36", "apexHttp": 200, "wwwAt": "16:31:37", "wwwHttp": 301, "path": "/c356/agents/index.json"},
+      {"category": "reader", "apexAt": "16:31:36", "apexHttp": 200, "wwwAt": "16:31:37", "wwwHttp": 301, "path": "/c356/assets/app.js"},
+      {"category": "reader", "apexAt": "16:31:38", "apexHttp": 200, "wwwAt": "16:31:37", "wwwHttp": 301, "path": "/c356/assets/publisher-overlay.js"},
+      {"category": "reader", "apexAt": "16:31:38", "apexHttp": 200, "wwwAt": "16:31:39", "wwwHttp": 301, "path": "/c356/styles.css"},
+      {"category": "data", "apexAt": "16:31:38", "apexHttp": 200, "wwwAt": "16:31:39", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/catalog.json"},
+      {"category": "data", "apexAt": "16:31:38", "apexHttp": 200, "wwwAt": "16:31:39", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/manifest.json"},
+      {"category": "data", "apexAt": "16:31:40", "apexHttp": 200, "wwwAt": "16:31:39", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/overlay/index.json"},
+      {"category": "data", "apexAt": "16:31:40", "apexHttp": 200, "wwwAt": "16:31:41", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/overlay/sessions.json"},
+      {"category": "data", "apexAt": "16:31:40", "apexHttp": 200, "wwwAt": "16:31:41", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/overlay/a/0.json"},
+      {"category": "data", "apexAt": "16:31:40", "apexHttp": 200, "wwwAt": "16:31:41", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/overlay/t/0.json"},
+      {"category": "raw", "apexAt": "16:31:42", "apexHttp": 200, "wwwAt": "16:31:41", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/s/4c7df5a77326101f9f2a2b54/raw/1.json", "rawLines": 126},
+      {"category": "query", "apexAt": "16:31:42", "apexHttp": 200, "wwwAt": "16:31:43", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/s/4c7df5a77326101f9f2a2b54/q/en/main/2.json"},
+      {"category": "query", "apexAt": "16:31:42", "apexHttp": 200, "wwwAt": "16:31:43", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/s/4c7df5a77326101f9f2a2b54/q/en/raw/4.json"},
+      {"category": "query", "apexAt": "16:31:42", "apexHttp": 200, "wwwAt": "16:31:43", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/s/4c7df5a77326101f9f2a2b54/q/zh-CN/main/2.json"},
+      {"category": "query", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:43", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/s/4c7df5a77326101f9f2a2b54/q/zh-CN/raw/4.json"},
+      {"category": "agentMarkdown", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:45", "wwwHttp": 301, "path": "/c356/agents/sessions/4c7df5a77326101f9f2a2b54/00001.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "agentMarkdown", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:45", "wwwHttp": 301, "path": "/c356/agents/sessions/4c7df5a77326101f9f2a2b54/00010.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "sessionIndex", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:45", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/s/4c7df5a77326101f9f2a2b54/index.json"},
+      {"category": "oldManifest", "apexAt": "16:31:47", "apexHttp": 404, "wwwAt": "16:31:45", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.1.0"], "pathSha256": "7ea581ac7aa5e0e156e7fa743f172345a044d29464fd5b940e8fb7c94cfec3e4"},
+      {"category": "oldRaw", "apexAt": "16:31:47", "apexHttp": 404, "wwwAt": "16:31:47", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.1.0"], "pathSha256": "759af7a691f3b93283c9131a32fa42fe64ca25e57ef336735085d2339492baa3"},
+      {"category": "oldRawSearchEn", "apexAt": "16:31:47", "apexHttp": 404, "wwwAt": "16:31:47", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.1.0"], "pathSha256": "91f56120c0d76b517ac0327f69b6cbcf81fb1873ca1c3cde0db26fc38b251bf0"},
+      {"category": "oldRawSearchZh", "apexAt": "16:31:47", "apexHttp": 404, "wwwAt": "16:31:47", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.1.0"], "pathSha256": "eb3c1253b75e454082da5600db8f07790efe85428ea11d54487e8bbe0c3ff846"},
+      {"category": "retiredMarkdown", "apexAt": "16:31:49", "apexHttp": 404, "wwwAt": "16:31:47", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.1.0", "site-v1.2.0"], "pathSha256": "38526eb09caa399e0b997dbbc4912b394b9d9632cbef6db22a577944e708db29"},
+      {"category": "oldManifest", "apexAt": "16:31:49", "apexHttp": 404, "wwwAt": "16:31:49", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.2.0"], "pathSha256": "23fb4be68e1941f05fe2e47ec7b8a2562985cf4df5965fc13dba69687f85f33f"},
+      {"category": "oldRaw", "apexAt": "16:31:49", "apexHttp": 404, "wwwAt": "16:31:49", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.2.0"], "pathSha256": "b7a32c81c6fafb9da49564d737a81e76bab51bfd57a659076940eaa9d77ae9c7"},
+      {"category": "oldRawSearchEn", "apexAt": "16:31:49", "apexHttp": 404, "wwwAt": "16:31:51", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.2.0"], "pathSha256": "3686ea168df9312502619dd3d381d8f5f7abc7ae9d6e2d50de9d3c75fd9042cc"},
+      {"category": "oldRawSearchZh", "apexAt": "16:31:52", "apexHttp": 404, "wwwAt": "16:31:51", "wwwHttp": 301, "case": "c356", "fromTags": ["site-v1.2.0"], "pathSha256": "0170a0538b18c599d8749f4ae97841df57eb354fa074e4d7aaa134d988ce871f"},
+      {"category": "standard", "apexAt": "16:31:53", "apexHttp": 200, "wwwAt": "16:31:51", "wwwHttp": 301, "path": "/rnn/"},
+      {"category": "standard", "apexAt": "16:31:52", "apexHttp": 200, "wwwAt": "16:31:54", "wwwHttp": 301, "path": "/rnn/static-config.json"},
+      {"category": "reader", "apexAt": "16:31:52", "apexHttp": 200, "wwwAt": "16:31:54", "wwwHttp": 301, "path": "/rnn/llms.txt"},
+      {"category": "reader", "apexAt": "16:31:54", "apexHttp": 200, "wwwAt": "16:31:54", "wwwHttp": 301, "path": "/rnn/agents/index.json"},
+      {"category": "reader", "apexAt": "16:31:54", "apexHttp": 200, "wwwAt": "16:31:54", "wwwHttp": 301, "path": "/rnn/assets/app.js"},
+      {"category": "reader", "apexAt": "16:31:56", "apexHttp": 200, "wwwAt": "16:31:56", "wwwHttp": 301, "path": "/rnn/assets/publisher-overlay.js"},
+      {"category": "reader", "apexAt": "16:31:56", "apexHttp": 200, "wwwAt": "16:31:56", "wwwHttp": 301, "path": "/rnn/styles.css"},
+      {"category": "data", "apexAt": "16:31:56", "apexHttp": 200, "wwwAt": "16:31:56", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/catalog.json"},
+      {"category": "data", "apexAt": "16:31:57", "apexHttp": 200, "wwwAt": "16:31:56", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/manifest.json"},
+      {"category": "data", "apexAt": "16:31:57", "apexHttp": 200, "wwwAt": "16:31:58", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/overlay/index.json"},
+      {"category": "data", "apexAt": "16:31:57", "apexHttp": 200, "wwwAt": "16:31:58", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/overlay/sessions.json"},
+      {"category": "data", "apexAt": "16:31:57", "apexHttp": 200, "wwwAt": "16:31:58", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/overlay/a/0.json"},
+      {"category": "data", "apexAt": "16:31:59", "apexHttp": 200, "wwwAt": "16:31:58", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/overlay/t/0.json"},
+      {"category": "raw", "apexAt": "16:31:59", "apexHttp": 200, "wwwAt": "16:32:01", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/aad13c784e5efa7744a68046/raw/0.json", "rawLines": 214},
+      {"category": "query", "apexAt": "16:31:59", "apexHttp": 200, "wwwAt": "16:32:01", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/aad13c784e5efa7744a68046/q/en/main/0.json"},
+      {"category": "query", "apexAt": "16:31:59", "apexHttp": 200, "wwwAt": "16:32:01", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/aad13c784e5efa7744a68046/q/en/raw/0.json"},
+      {"category": "query", "apexAt": "16:32:02", "apexHttp": 200, "wwwAt": "16:32:01", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/aad13c784e5efa7744a68046/q/zh-CN/main/0.json"},
+      {"category": "query", "apexAt": "16:32:02", "apexHttp": 200, "wwwAt": "16:32:03", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/aad13c784e5efa7744a68046/q/zh-CN/raw/0.json"},
+      {"category": "agentMarkdown", "apexAt": "16:32:02", "apexHttp": 200, "wwwAt": "16:32:03", "wwwHttp": 301, "path": "/rnn/agents/sessions/aad13c784e5efa7744a68046/00001.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "agentMarkdown", "apexAt": "16:32:02", "apexHttp": 200, "wwwAt": "16:32:03", "wwwHttp": 301, "path": "/rnn/agents/sessions/aad13c784e5efa7744a68046/00002.md", "contentDiffersFrom": ["site-v1.1.0", "site-v1.2.0"]},
+      {"category": "sessionIndex", "apexAt": "16:32:04", "apexHttp": 200, "wwwAt": "16:32:03", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/aad13c784e5efa7744a68046/index.json"},
+      {"category": "raw", "apexAt": "16:32:04", "apexHttp": 200, "wwwAt": "16:32:05", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/s/880d3d4966690350bc2ef87e/raw/0.json", "rawLines": 195},
+      {"category": "oldManifest", "apexAt": "16:32:04", "apexHttp": 404, "wwwAt": "16:32:05", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.1.0"], "pathSha256": "367355fbf46923c97710b2ca85bb46adab4da3cb4d49328bdd47cb71e858404f"},
+      {"category": "oldRaw", "apexAt": "16:32:04", "apexHttp": 404, "wwwAt": "16:32:05", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.1.0"], "pathSha256": "7bf88ba428f35d46694fbd73de33965d0c33bef3be364f7fff84a5bf6299c1a9"},
+      {"category": "oldRawSearchEn", "apexAt": "16:32:07", "apexHttp": 404, "wwwAt": "16:32:05", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.1.0"], "pathSha256": "d1d845e2b4425d01de2751d3d0d6e8fd42ba8dd825b5f64df969d746559516f4"},
+      {"category": "oldRawSearchZh", "apexAt": "16:32:07", "apexHttp": 404, "wwwAt": "16:32:08", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.1.0"], "pathSha256": "b9053e2a9aa2484fd5032847fe1e3e05703b5f7088dec68cbdd1af1ef91297bd"},
+      {"category": "retiredMarkdown", "apexAt": "16:32:07", "apexHttp": 404, "wwwAt": "16:32:08", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.1.0", "site-v1.2.0"], "pathSha256": "17c02dfd4b067deec79c7ec083c66f4b96d4a898ac856128548e48d93b1a6ef5"},
+      {"category": "retiredMarkdown", "apexAt": "16:32:07", "apexHttp": 404, "wwwAt": "16:32:08", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.1.0", "site-v1.2.0"], "pathSha256": "aeff4b8d8c3f1647c085fe24ff790cc455464b61c7a933beb24e292cb6139baa"},
+      {"category": "oldManifest", "apexAt": "16:32:09", "apexHttp": 404, "wwwAt": "16:32:08", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.2.0"], "pathSha256": "9860319bf0fc305e0034c91d8d5f8350b4c69cbb69ec666ea72fa16f49418422"},
+      {"category": "oldRaw", "apexAt": "16:32:09", "apexHttp": 404, "wwwAt": "16:32:09", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.2.0"], "pathSha256": "9f329bdabf913b19bb08e07dd791de4b89efd6566dcc38020bf4a0a7acab3b07"},
+      {"category": "oldRawSearchEn", "apexAt": "16:32:09", "apexHttp": 404, "wwwAt": "16:32:09", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.2.0"], "pathSha256": "11e5a33b6277468818e301d13859da1d17a3c9ab1a0d07774f1af864e4878f8c"},
+      {"category": "oldRawSearchZh", "apexAt": "16:32:09", "apexHttp": 404, "wwwAt": "16:32:09", "wwwHttp": 301, "case": "rnn", "fromTags": ["site-v1.2.0"], "pathSha256": "a0124c73ca726de1abccbcf9bc7f87c0de01310224f3f80f7c1a364d85495a4c"},
+      {"category": "locale", "apexAt": "16:31:40", "apexHttp": 200, "wwwAt": "16:31:39", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/sessions.en.json"},
+      {"category": "locale", "apexAt": "16:31:41", "apexHttp": 200, "wwwAt": "16:31:41", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/state.en.json"},
+      {"category": "locale", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:41", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/sessions.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:43", "wwwHttp": 301, "path": "/pbe/data/a554576fbc2dff494c236d85e21b10b2e1e765b1ee05875cfd259f075726a8c5/state.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:44", "apexHttp": 200, "wwwAt": "16:31:46", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/sessions.en.json"},
+      {"category": "locale", "apexAt": "16:31:46", "apexHttp": 200, "wwwAt": "16:31:46", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/state.en.json"},
+      {"category": "locale", "apexAt": "16:31:48", "apexHttp": 200, "wwwAt": "16:31:48", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/sessions.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:48", "apexHttp": 200, "wwwAt": "16:31:50", "wwwHttp": 301, "path": "/pn4/data/8fc853c0adb3385825ae56e7eced94a195cd7f2afe6b44b67e72f1361cf46ea1/state.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:50", "apexHttp": 200, "wwwAt": "16:31:50", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/sessions.en.json"},
+      {"category": "locale", "apexAt": "16:31:50", "apexHttp": 200, "wwwAt": "16:31:52", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/state.en.json"},
+      {"category": "locale", "apexAt": "16:31:52", "apexHttp": 200, "wwwAt": "16:31:52", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/sessions.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:53", "apexHttp": 200, "wwwAt": "16:31:54", "wwwHttp": 301, "path": "/c356/data/2afd9a1f35ec7027904bc4c2fe771ee5e96849247d3bd7f5d4ea570a43f2c268/state.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:55", "apexHttp": 200, "wwwAt": "16:31:54", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/sessions.en.json"},
+      {"category": "locale", "apexAt": "16:31:55", "apexHttp": 200, "wwwAt": "16:31:56", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/state.en.json"},
+      {"category": "locale", "apexAt": "16:31:56", "apexHttp": 200, "wwwAt": "16:31:56", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/sessions.zh-CN.json"},
+      {"category": "locale", "apexAt": "16:31:57", "apexHttp": 200, "wwwAt": "16:31:58", "wwwHttp": 301, "path": "/rnn/data/95ba3d958754e266ebfb0f70fec5f810da90877ed6976a8ec8a114385e926af3/state.zh-CN.json"}
+    ],
+    "selection": "For each earlier bundle and each case, sample a manifest, a Raw shard and one Raw search file in each language. Include the four distinct retired Markdown paths. On shared Markdown paths, compare two current blocks per case against both older bundles. Check each redirect on www separately from its destination."
+  }
+}

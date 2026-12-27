@@ -1,6 +1,6 @@
 # PN4 · Notes on the sanitized v1.0.0 archive
 
-The [concept DOI](https://doi.org/10.5281/zenodo.25047013) follows releases. These notes refer to [Zenodo 25047014](https://doi.org/10.5281/zenodo.25047014). The original deposit is unchanged.
+The [concept DOI](https://doi.org/10.5281/zenodo.25047013) follows releases. These notes refer to [Zenodo 25047014](https://doi.org/10.5281/zenodo.25047014), whose files now have restricted access. The same PN4 materials ZIP is publicly available, byte for byte, in [v1.0.1](https://doi.org/10.5281/zenodo.25647860).
 
 ## E001 · Different hash domains in the optional tree check
 
