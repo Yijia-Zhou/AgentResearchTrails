@@ -18,9 +18,13 @@ These findings can overlap on the same line. All concern **retained records**. O
 
 ## How to check a reference / 如何核对引用
 
-Use the [unified GitHub ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.0/research-session-logs-public-2026-12-06.zip). Its top directory, `research-session-logs-public-2026-12-06/`, contains `INDEX.json` and `sanitize_report.json`. The four case-specific Zenodo log ZIPs omit both files. The 77 session JSONL files matched across the two distributions.
+For current citations use the [revised v1.0.1 downloads](archive-migration.md). The steps below reproduce the **v1.0.0** audit using a copy of the original unified ZIP matching the digest below. The v1.0.1 report records only the revisions.
 
-请使用 GitHub 统一日志包。上述顶层目录内含索引和处理报告，Zenodo 四个分案日志包均不含这两个文件。两种分发形式中的 77 份会话 JSONL 文件逐字节一致。
+当前引用请查阅 [v1.0.1 修订版](archive-migration.md)。下列步骤用于复核 **v1.0.0**，需使用与下方摘要一致的旧版统一日志包。v1.0.1 的报告仅记录本次修订。
+
+In v1.0.0, `research-session-logs-public-2026-12-06/` contained `INDEX.json` and `sanitize_report.json`. The four Zenodo log ZIPs for that version omitted both files. The 77 session JSONL files matched across the two distributions.
+
+v1.0.0 统一包的上述顶层目录内含索引和处理报告。该版 Zenodo 四个分案日志包均不含这两个文件。两种分发形式中的 77 份会话 JSONL 文件逐字节一致。
 
 - ZIP · `research-session-logs-public-2026-12-06.zip`
 - SHA-256 · `aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6`
