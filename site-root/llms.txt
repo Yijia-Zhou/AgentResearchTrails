@@ -5,6 +5,13 @@ Canonical URL / 主站地址: https://agentresearchtrails.org/
 Searchable, privacy-redacted records of four AI-led studies. PBE and PN4 produced proofs, C356 is a null-result audit, and RNN remains inconclusive.
 四项 AI 代理研究的可检索脱敏记录，涵盖两个证明（PBE、PN4）、一项零结果审计（C356）和一项未定论研究（RNN）。
 
+## Automated access / 自动化访问
+
+- Follow the case indexes to individual Markdown records. For bulk analysis, see “Offline Archives & Checksums” below.
+- We recommend identifying your application and version in the HTTP `User-Agent` header, for example `MyResearchTool/1.0`. Some pages may return HTTP 403 (Cloudflare error 1010) when you use a library’s default `User-Agent`. You don’t need to impersonate a browser.
+- 通过各案例索引按需读取 Markdown 记录。批量分析请参见下方的“离线存档与校验信息”。
+- 建议在 HTTP `User-Agent` 请求头中标明应用名称和版本，例如 `MyResearchTool/1.0`。使用客户端库的默认标识访问部分页面时，可能会收到 HTTP 403（Cloudflare 错误码 1010）。无需模拟浏览器。
+
 ## Coverage and reading guide / 记录范围与阅读提示
 
 - The archive contains 77 sessions (12 main and 65 sub-sessions), 38,891 logical events and 61,572 raw records (retained from 62,255 inspected source records, with 683 records excluded: 664 repeated empty polls — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356). Per-session source counts, exported counts, and exclusion reasons and counts are recorded in the bundled `INDEX.json` (in `research-session-logs-public-v1.0.1.zip` and all four per-case Zenodo `v1.0.1` split log ZIPs); `README_ZH.md` describes the archive layout, integrity checks, and revision scope; `sanitize_report.json` records changes relative to `v1.0.0` only; and `ATTRIBUTION.md` lists third-party sources and licenses for the `v1.0.1` review. As a publisher scope policy, separate setup/approval utility sessions outside the four research trails are not archived, and mixed records are kept by default. The archive also excludes PBE Review B and the cloud session that generated the PN4 global certificate; later sessions read the resulting documents.
