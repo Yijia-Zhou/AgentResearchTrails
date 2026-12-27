@@ -6,6 +6,36 @@ Browse **77 redacted sessions** from four studies led by AI agents. PBE and PN4 
 
 [Browse the cases / 浏览案例](https://agentresearchtrails.org/#cases) · [Text index / 文本索引](https://agentresearchtrails.org/llms.txt) · [PN4 proof guide / 证明导读](verification/pn4/PROOF.md) · [ReleasePrep / 脱敏练习](release-prep/README.md)
 
+## Automated access / 自动化访问
+
+Start with [llms.txt](https://agentresearchtrails.org/llms.txt) and follow the case indexes to individual Markdown records. For bulk analysis, use the [downloadable archives](docs/archive-migration.md).
+
+We recommend identifying your application and version in the HTTP `User-Agent` header, for example `MyResearchTool/1.0`. Some pages may return HTTP 403 (Cloudflare error 1010) when you use a library’s default `User-Agent`. You don’t need to impersonate a browser.
+
+从 [llms.txt](https://agentresearchtrails.org/llms.txt) 进入各案例索引，即可按需读取 Markdown 记录。批量分析建议使用[离线存档](docs/archive-migration.md)。
+
+建议在 HTTP `User-Agent` 请求头中标明应用名称和版本，例如 `MyResearchTool/1.0`。使用客户端库的默认标识访问部分页面时，可能会收到 HTTP 403（Cloudflare 错误码 1010）。无需模拟浏览器。
+
+<details>
+<summary>Python example with urllib / Python urllib 请求示例</summary>
+
+Replace `MyResearchTool/1.0` with your application’s name and version. 请将 `MyResearchTool/1.0` 换成你的应用名称和版本。
+
+```python
+from urllib.request import Request, urlopen
+
+request = Request(
+    "https://agentresearchtrails.org/llms.txt",
+    headers={"User-Agent": "MyResearchTool/1.0"},
+)
+with urlopen(request, timeout=15) as response:
+    index = response.read().decode("utf-8")
+
+print(index)
+```
+
+</details>
+
 ## What the records cover / 记录范围
 
 The archive contains 12 main sessions and 65 sub-sessions (38,891 logical events and 61,572 raw records). The 61,572 published raw records are retained from 62,255 inspected source records, with 683 records excluded (664 repeated empty polls across all four cases — 34 PBE, 422 PN4, 200 C356, 8 RNN — plus 19 standalone Codex approval records in C356). Per-session source counts, exported counts, and exclusion reasons and counts are recorded in the bundled `INDEX.json` (present in `research-session-logs-public-v1.0.1.zip` and in all four per-case Zenodo `v1.0.1` split log ZIPs); `README_ZH.md` describes the archive layout, integrity checks, and revision scope; `sanitize_report.json` records changes relative to `v1.0.0` only; and `ATTRIBUTION.md` lists third-party sources and licenses for the `v1.0.1` review. As a publisher scope policy, separate setup/approval utility sessions outside the four research trails are not archived, and mixed records are kept by default. The [session-analyzer](https://github.com/Yijia-Zhou/session-analyzer) viewer and Markdown files offer two ways to read them. Two known gaps matter for interpreting the results. PBE session 01-03 reads a note from Review B. PN4 session 02-06 reads the global certificate's README. The sessions that produced those materials are outside this archive. A `reasoning` entry can contain metadata alone. A message labelled `user` identifies the submitting role, which by itself does not establish who drafted the text. According to the publisher, topic selection, high-level planning, and multi-round prompt drafting were produced in cloud conversations with GPT-6.2 Astra and Gemini (Neon) minutes to hours before the prompts were sent to local Codex; those cloud conversations could not be exported in full and are not archived here, and no human domain experts edited prompts, proofs, or results outside the recorded workflow.

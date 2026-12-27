@@ -2252,10 +2252,12 @@
           <ul class="clean-list" data-lang="zh-CN">
             <li><strong>总索引入口：</strong><a href="./llms.txt"><code>/llms.txt</code></a> 汇总四个案例。各案例的 <code>llms.txt</code> 收录全部导览节点。“转折点”列出研究方向的变化，“其他导览节点”列出验证、无效尝试和撤回。</li>
             <li><strong>Markdown 文本块：</strong>每个节点都链接到相应的 Markdown 事件和查看器。可直接阅读约 200 KB 的文本块，或用 <code>agents/index.json</code> 查找相邻记录。</li>
+            <li><strong>自动化访问</strong>时，建议在 HTTP <code>User-Agent</code> 请求头中标明应用名称和版本，例如 <code>MyResearchTool/1.0</code>。使用客户端库的默认标识访问部分页面时，可能会收到 HTTP 403（Cloudflare 错误码 1010）。无需模拟浏览器。批量分析建议使用<a href="#archives">离线存档</a>。</li>
           </ul>
           <ul class="clean-list" data-lang="en">
             <li><strong>Root &amp; case indexes:</strong> <a href="./llms.txt"><code>/llms.txt</code></a> links to each case’s <code>llms.txt</code>. Find changes in research direction under <em>Turning points</em> and checks, dead ends and retractions under <em>Other trail nodes</em>.</li>
             <li><strong>Markdown blocks:</strong> Each node links to the event in both Markdown and the viewer. Read the roughly 200 KB blocks without JavaScript or use <code>agents/index.json</code> to locate nearby records.</li>
+            <li>For <strong>automated access</strong>, we recommend identifying your application and version in the HTTP <code>User-Agent</code> header, for example <code>MyResearchTool/1.0</code>. A library’s default <code>User-Agent</code> may trigger HTTP 403 (Cloudflare error 1010) on some pages. You don’t need to impersonate a browser. For bulk analysis, use the <a href="#archives">downloadable archives</a>.</li>
           </ul>
 
           <div class="prompt-box">
