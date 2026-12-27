@@ -1,8 +1,17 @@
 # v1.0.1 private review build · 26 December 2026
 
-P2-B ends at local verification. The [six candidate hashes](p2b-candidates.sha256) identify review inputs. The current releases, DOI records, citation guidance, website and deployment pins remain unchanged. No ZIPs or private source logs are committed here.
+P2-B ended at local verification. The [six candidate hashes](p2b-candidates.sha256) identify review inputs. At that stage the releases, DOI records, citation guidance, website and deployment pins remained unchanged. No ZIPs or private source logs are committed here.
 
-## Rebuild from public inputs
+## Replaying the historical build / 重演历史构建
+
+See [current downloads and the proposed changes to historical access](archive-migration.md). The commands below require both original archives. If access changes, use authorized copies matching the digests below. The [published site build](reproducing-site.md) uses the revised unified ZIP as its sole log input.
+
+本页记录 12 月 26 日的候选版复核，另见[当前下载和旧版访问调整计划](archive-migration.md)。下列命令需要两份原始归档。若访问权限调整，请核对授权副本与下表的摘要是否一致。[重建站点](reproducing-site.md)所需的日志均来自修订版统一包。
+
+| Historical input / 历史输入 | SHA-256 |
+|---|---|
+| `research-session-logs-public-2026-12-06.zip` | `aba7987963acdeec88b6aaaee407637ac09aab75607b792e3ab41bba6435b5a6` |
+| `agentresearchtrails-pbe-materials-2026-12-09.zip` | `80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9` |
 
 Use a clean checkout of this revision with Python 3.12.16 and zlib 1.4 for byte comparisons. Inputs must be the original v1.0.0 unified **logs** archive, the original Zenodo **PBE materials** ZIP and a copy of [local_condition_checks.py](https://github.com/pedersor/DFT_exconditions/blob/b2fdb79d3c6ca593f75c78dbace0af2eb42b3774/dft_exconditions/local_condition_checks.py). The same file is in the joined PBE archive as `materials/sources/PB_local_condition_checks.py`. The scripts check the inputs against fixed SHA-256 values and never execute the downloaded Python source. Use an empty output directory.
 
@@ -20,7 +29,7 @@ The checksum command assumes this checkout is named `AgentResearchTrails`. All p
 
 ## Log scope
 
-The starting point is the published, already masked archive. No private data is required to rebuild. The [historical audit](sanitization-audit-v1.0.0.md) remains a record of v1.0.0. The new per-package `sanitize_report.json` records the delta only. For historical actions consult the original report. Each ZIP includes its own session index and the applicable credit notices.
+The starting point is the masked archive published as v1.0.0. The scripts require neither unmasked logs nor a private mapping. The [historical audit](sanitization-audit-v1.0.0.md) remains a record of v1.0.0. The new per-package `sanitize_report.json` records the delta only. For historical actions consult the original report. Each ZIP includes its own session index and the applicable credit notices.
 
 * [changes.json](../tools/logs_v101/changes.json) uses one-based JSONL lines and zero-based indices, with `@` for one layer of decoded JSON. Half-open edit ranges refer to Unicode code points in the **v1.0.0 public leaf**, before any edits. Tool-truncated strings that are no longer valid JSON remain strings. The ledger records 147 inspected fields including unchanged decisions. 124 changed fields span 108 rows of 30 sessions. All 61,572 records stay in order.
 * 18 affected boundaries across 14 fields recover 39 reference IDs using only the title, existing URL or placeholder, and reference from the recorded source row. This includes 35 public URL occurrences, three masked URLs and one error. No private mapping is consulted. A multi-line title and blank PDF titles are preserved as recorded. Original tool truncation outside these intervals remains.

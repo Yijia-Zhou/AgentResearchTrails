@@ -124,7 +124,7 @@ def build(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--logs', type=Path, required=True, help='Published v1.0.0 unified ZIP')
+    parser.add_argument('--logs', type=Path, required=True, help='Published unified log ZIP pinned in tools/site-export-config.json')
     parser.add_argument('--exporter', type=Path, required=True,
                         help='Local session-analyzer Git repository containing the pinned commit')
     parser.add_argument('--offline', action='store_true', help='Use only the local npm cache')
