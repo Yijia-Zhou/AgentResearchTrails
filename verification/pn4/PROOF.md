@@ -1,6 +1,6 @@
 # Why the six entropy measurements have exactly 300 minimizers
 
-This is a reading guide to the proof in [Zenodo 25047014](https://doi.org/10.5281/zenodo.25047014). It develops the main reductions and explains where finite certificates enter. The Lean files supply the full estimates and finite computations. File names below refer to `pn4_lean/PN4/` inside the final proof ZIP unless otherwise indicated. The [declaration map](FORMALIZATION.md) gives the entry points for checking the formal statements.
+This guide explains the main reductions in the [Zenodo v1.0.1 proof](https://doi.org/10.5281/zenodo.25647860) and where finite certificates enter. The materials ZIP is byte-identical to the one in v1.0.0 (record `25047014`). The Lean files supply the full estimates and finite computations. File names below refer to `pn4_lean/PN4/` inside the final proof ZIP unless otherwise indicated. The [declaration map](FORMALIZATION.md) gives the entry points for checking the formal statements.
 
 ## 1. The question and the result
 
