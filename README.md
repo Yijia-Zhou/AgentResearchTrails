@@ -73,7 +73,7 @@ PN4 的前期探索使用了 Jean-Philippe Bruneton 主导的 Open Quantum Probl
 
 ## Release Artifacts / 发行包与校验
 
-[Current downloads and planned changes to historical file access / 当前下载与历史文件访问调整计划](docs/archive-migration.md)
+[Current downloads and historical file access / 当前下载与历史文件访问](docs/archive-migration.md)
 
 Large archival bundles are published on **Zenodo** (per-case Option B records aggregated in the [**AgentResearchTrails** Zenodo Community](https://zenodo.org/communities/agentresearchtrails)), alongside the unified **`v1.0.1`** session-log archive and cross-case manifest on **GitHub Releases** (outside git history):
 

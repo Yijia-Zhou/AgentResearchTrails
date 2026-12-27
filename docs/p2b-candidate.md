@@ -4,9 +4,9 @@ P2-B ended at local verification. The [six candidate hashes](p2b-candidates.sha2
 
 ## Replaying the historical build / 重演历史构建
 
-See [current downloads and the proposed changes to historical access](archive-migration.md). The commands below require both original archives. If access changes, use authorized copies matching the digests below. The [published site build](reproducing-site.md) uses the revised unified ZIP as its sole log input.
+The commands below require authorized copies of both original archives. Check their SHA-256 digests against the table before starting. See [current downloads and historical file access](archive-migration.md). To [rebuild the published site](reproducing-site.md), use the revised unified ZIP as the only log input.
 
-本页记录 12 月 26 日的候选版复核，另见[当前下载和旧版访问调整计划](archive-migration.md)。下列命令需要两份原始归档。若访问权限调整，请核对授权副本与下表的摘要是否一致。[重建站点](reproducing-site.md)所需的日志均来自修订版统一包。
+本页记录 12 月 26 日的候选版复核。执行下列命令前，请准备两份获准使用的原始归档，并按下表核对 SHA-256。详见[当前下载与历史文件访问](archive-migration.md)。[重建已发布的站点](reproducing-site.md)所需的日志均来自修订版统一包。
 
 | Historical input / 历史输入 | SHA-256 |
 |---|---|
