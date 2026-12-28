@@ -1,5 +1,6 @@
 import io
 import json
+import re
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -101,6 +102,17 @@ class LiveCheckTests(unittest.TestCase):
         for field in ('first_offset=3', 'HTTP=200', 'sample-ray', 'HIT', '/cdn-cgi/', 'actual='):
             self.assertIn(field, message)
         self.assertNotIn('private', message)
+
+    def test_site_version_labels_match_export_tag(self):
+        tag = json.loads((REPO_ROOT / 'tools/site-export-config.json').read_bytes())['siteTag']
+        self.assertRegex(tag, r'^site-v[0-9]+\.[0-9]+\.[0-9]+$')
+        for path, prefix in (('site-root/llms.txt', '- Tooling:'),
+                             ('.github/workflows/deploy-cloudflare.yml', 'run-name:')):
+            with self.subTest(path=path):
+                lines = (REPO_ROOT / path).read_text(encoding='utf-8').splitlines()
+                labels = [line for line in lines if line.startswith(prefix)]
+                self.assertEqual(len(labels), 1)
+                self.assertEqual(re.findall(r'site-v[\w.-]+', labels[0]), [tag])
 
     def test_site_export_config_matches_pinned_release_and_root_files(self):
         config = json.loads((REPO_ROOT / 'tools' / 'site-export-config.json').read_text(encoding='utf-8'))

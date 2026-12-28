@@ -1,5 +1,5 @@
 name: Deploy verified website
-run-name: "Cloudflare · site-v1.4.0 · ${{ inputs.mode }}"
+run-name: "Cloudflare · site-v1.4.1 · ${{ inputs.mode }}"
 on:
   workflow_dispatch:
     inputs:
@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 env:
-  SITE_TAG: site-v1.4.0
-  SITE_SHA256: ded54c5e10a295c65be8c6b625f50e3eb5ce4bd750a9fed037a311e9c0a97e26
+  SITE_TAG: site-v1.4.1
+  SITE_SHA256: ecfd640335c6e786a9ce1b4b351f7a360c9cf75d2aa1091401adf3791539004d
   WRANGLER_SEND_METRICS: "false"
   WRANGLER_HIDE_BANNER: "true"
 

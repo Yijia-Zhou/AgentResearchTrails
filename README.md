@@ -130,9 +130,9 @@ Large archival bundles are published on **Zenodo** (per-case Option B records ag
 
 ## Reproducing the Static Site Build / 静态导出复现
 
-> To reproduce a published site bundle, first check out the matching Git tag (for example, `git switch --detach site-v1.4.0`) and follow the build instructions at that revision. The `main` branch may contain unpublished changes.
+> To reproduce a published site bundle, first check out the matching Git tag (for example, `git switch --detach site-v1.4.1`) and follow the build instructions at that revision. The `main` branch may contain unpublished changes.
 >
-> 复现已发布的站点包时，请先检出对应的 Git 标签（例如 `git switch --detach site-v1.4.0`），再按该版本的说明构建。`main` 分支可能包含尚未发布的改动。
+> 复现已发布的站点包时，请先检出对应的 Git 标签（例如 `git switch --detach site-v1.4.1`），再按该版本的说明构建。`main` 分支可能包含尚未发布的改动。
 
 ### Rebuild from the public ZIP / 从公开日志一键重建
 
@@ -200,7 +200,7 @@ Each command writes `AgentResearchTrails-dist.zip` and `AgentResearchTrails-dist
 ## Manual Cloudflare deployment / 手动部署
 
 The **Deploy verified website** workflow runs only on manual dispatch from
-`main`. It uses the prebuilt `site-v1.4.0` release. No build, push or PR
+`main`. It requires the published `site-v1.4.1` ZIP and checksum. No build, push or PR
 automatically deploys the site.
 
 1. In Settings → Environments → `production`, restrict deployment to the

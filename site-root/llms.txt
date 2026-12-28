@@ -73,6 +73,8 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
 
 ## Offline Archives & Checksums / 离线存档与校验信息
 
+- [Guide to current downloads and historical files / 当前下载与历史文件访问指南](https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/docs/archive-migration.md)
+
 - **Zenodo Community & Per-Case Datasets / Zenodo 社区与分案数据集**:
   - Community URL: https://zenodo.org/communities/agentresearchtrails (CC BY 4.0; authored verification scripts & Lean 4 code also reusable under MIT)
   - PBE Concept DOI: https://doi.org/10.5281/zenodo.25047151 (`v1.0.1` Record `25647934`: https://doi.org/10.5281/zenodo.25647934; supersedes `v1.0.0` `25047152`)
@@ -100,4 +102,4 @@ Note: Each case sub-site is standalone, so viewer search runs within that single
 - `v1.0.1` 已处理 `v1.0.0` 复核表记录的问题（补回 39 处缺失检索引用、按 Apache 2.0 恢复两段误标本地代码输出、分别处理 PBE `01-02:172–173` 两份不同物理输出、复核 201 处第三方摘录，并将 PBE 四份参考 PDF 迁至 `references.json`）。详见 `v1.0.1` 统一及分案日志包根目录的 `sanitize_report.json` 与 `ATTRIBUTION.md`；整条过滤的 683 条记录另计。
 - Publisher annotations (34), message translations (469 unique entries covering 520 user & assistant occurrences: 38 user / 57 occurrences + 431 Chinese assistant replies / 463 occurrences), and session titles (77 English, 62 Chinese) are publisher additions. The original titles and text remain authoritative. See the [translation revision log / 译文修订记录](https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/docs/translation-revisions.md).
 - Open-license attribution: Third-party material retains its original terms (see `ATTRIBUTION.md` at the root of the unified and per-case `v1.0.1` log ZIPs), including `openquantumproblems.com` (*Open Problems in Quantum Mechanics for AI Agents*, J.-P. Bruneton and contributors, CC BY 4.0), `pedersor/DFT_exconditions` (Apache 2.0), `arXiv:2611.13329v1` / GSCDB / Google Cloud documentation (CC BY 4.0), and `davidclark1/rnn-lyapunov` (MIT).
-- Tooling: Exported with [session-analyzer a9e2eaa](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8) · [Viewer licenses / 查看器许可说明](./viewer-notices.txt) · [Repository license](https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/LICENSE.md) · site-v1.4.0
+- Tooling: Exported with [session-analyzer a9e2eaa](https://github.com/Yijia-Zhou/session-analyzer/commit/a9e2eaa44afe77a91d0ed6a27af597eaab492fe8) · [Viewer licenses / 查看器许可说明](./viewer-notices.txt) · [Repository license](https://github.com/Yijia-Zhou/AgentResearchTrails/blob/main/LICENSE.md) · site-v1.4.1
