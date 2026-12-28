@@ -41,7 +41,16 @@ Both commands default to `--out ./build/release`. Choose a new directory outside
 | `CANDIDATE` | Without `--check-pinned`, all input and round-trip checks still run. The ZIP digest is available for review. |
 | Failure | Check the first failing input, version, path or hash. The scripts leave any existing destination untouched and do not save a failed candidate. |
 
-For `site-v1.4.0`, the reference build on Linux with Python 3.12.16 and zlib 1.3 produced 1,996 files (2,195,998,303 uncompressed bytes) and a 231,687,636-byte ZIP. Different compressor versions can produce different bytes. If the case versions match but the whole ZIP differs, compare the input file hashes, root line endings, ZIP settings and the Python/zlib versions printed by the packager.
+The Linux reference builds used Python 3.12.16 and zlib 1.3.
+
+| Site tag | Files | Uncompressed bytes | ZIP bytes |
+| --- | ---: | ---: | ---: |
+| `site-v1.4.1` | 1,996 | 2,196,000,491 | 231,688,597 |
+| `site-v1.4.0` | 1,996 | 2,195,998,303 | 231,687,636 |
+
+To reproduce `site-v1.4.1` by repackaging, verify the [site-v1.4.0 ZIP](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/tag/site-v1.4.0) against its [recorded digest](p2c-site-acceptance.json) and extract it into an empty directory. Replace only `dist/index.html` and `dist/llms.txt` with their counterparts from `site-root/` at the `site-v1.4.1` revision. Run the standalone packaging command above from that revision with `--dist` pointing to the extracted `dist/`. The result must match the full build from the v1.0.1 logs byte for byte.
+
+Different compressor versions can produce different bytes. If the case versions match but the whole ZIP differs, compare the input file hashes, root line endings, ZIP settings and the Python/zlib versions printed by the packager.
 
 ## Reviewing an intentional change
 

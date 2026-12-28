@@ -1,18 +1,33 @@
 # Current downloads and historical file access / 当前下载与历史文件访问
 
-For reading and verification, use **v1.0.1** and **site-v1.4.0**. The [revision notes](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/CHANGELOG-v1.0.1.md) cover corrected tool outputs, source attribution and third-party excerpts. PBE replaces four reference PDFs with bibliographic records and checksums. The mathematical conclusions, certificates and proof sources are unchanged.
+Use **v1.0.1** for the research archive and **site-v1.4.1** for the offline reader. The [revision notes](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/CHANGELOG-v1.0.1.md) cover corrected tool outputs, source attribution and third-party excerpts. PBE replaces four reference PDFs with bibliographic records and checksums. The mathematical conclusions, certificates and proof sources are unchanged.
 
-阅读和核验请使用 **v1.0.1** 和 **site-v1.4.0**。[修订说明](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/CHANGELOG-v1.0.1.md) 记录了工具输出、来源归属及第三方摘录的修订。PBE 材料以书目和校验记录替代四份参考 PDF。数学结论、证书和证明源码保持不变。
+研究归档请使用 **v1.0.1**，离线阅读请使用 **site-v1.4.1**。[修订说明](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/CHANGELOG-v1.0.1.md) 记录了工具输出、来源归属及第三方摘录的修订。PBE 材料以书目和校验记录替代四份参考 PDF。数学结论、证书和证明源码保持不变。
 
 | Download / 下载 | Verification / 核验 |
 |---|---|
 | [Unified logs / 统一日志](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/research-session-logs-public-v1.0.1.zip) | [SHA-256](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/research-session-logs-public-v1.0.1.zip.sha256) |
 | Case logs and materials / 分案日志与材料 · [PBE](https://zenodo.org/records/25647934) · [PN4](https://zenodo.org/records/25647860) · [C356](https://zenodo.org/records/25647918) · [RNN](https://zenodo.org/records/25647924) | [File URLs and hashes / 文件直链与摘要](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/v1.0.1/ARCHIVE-MANIFEST-v1.0.1.json) |
-| [Offline site / 离线站点](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/site-v1.4.0/AgentResearchTrails-dist.zip) | [SHA-256](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/site-v1.4.0/AgentResearchTrails-dist.zip.sha256) |
+| [Offline site / 离线站点 · `site-v1.4.1`](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/site-v1.4.1/AgentResearchTrails-dist.zip) | [SHA-256](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/site-v1.4.1/AgentResearchTrails-dist.zip.sha256) |
+| [Site paired with the v1.0.1 manifest / v1.0.1 清单配套站点 · `site-v1.4.0`](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/site-v1.4.0/AgentResearchTrails-dist.zip) | [SHA-256](https://github.com/Yijia-Zhou/AgentResearchTrails/releases/download/site-v1.4.0/AgentResearchTrails-dist.zip.sha256) |
+
+The v1.0.1 manifest and the [27 December checks](archive-access-checks.json) refer to `site-v1.4.0`. In `site-v1.4.1`, only the homepage and root `llms.txt` change. Both versions contain identical files for all four cases.
+
+v1.0.1 清单和 [12 月 27 日的核验回执](archive-access-checks.json)对应 `site-v1.4.0`。`site-v1.4.1` 仅更新首页和根目录的 `llms.txt`。两个版本的四案文件逐字节一致。
 
 The four case downloads replace the combined materials ZIP. PN4, C356 and RNN retain their original materials bytes and dated filenames.
 
 四案材料分别下载，取代原统一材料总包。PN4、C356 和 RNN 的材料包沿用原始字节和带日期的文件名。
+
+## Read offline / 离线阅读
+
+The case viewers load data over HTTP. Extract the site ZIP, then run this command from the folder containing `dist/` with Python 3. Open `http://127.0.0.1:8000/` in your browser. Press Ctrl+C in the terminal to stop the server.
+
+案例查看器通过 HTTP 加载数据。解压站点 ZIP 后，在包含 `dist/` 的目录中用 Python 3 运行下方命令，再用浏览器打开 `http://127.0.0.1:8000/`。阅读结束后，在终端按 Ctrl+C 停止服务。
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
 ## Earlier editions / 历史版本
 
@@ -36,9 +51,9 @@ The four case downloads replace the combined materials ZIP. PN4, C356 and RNN re
 
 ## Reproducing earlier work / 复核与重建
 
-The [historical audit](sanitization-audit-v1.0.0.md) requires an authorized copy of the original unified logs. Replaying the [revision process](p2b-candidate.md) also requires an authorized copy of the original Zenodo PBE materials ZIP and the pinned Python source. To [rebuild the published site](reproducing-site.md), check out the [site-v1.4.0 tag](https://github.com/Yijia-Zhou/AgentResearchTrails/tree/site-v1.4.0) and use the public v1.0.1 unified logs.
+The [historical audit](sanitization-audit-v1.0.0.md) requires an authorized copy of the original unified logs. Replaying the [revision process](p2b-candidate.md) also requires an authorized copy of the original Zenodo PBE materials ZIP and the pinned Python source. To [rebuild the published site](reproducing-site.md), use the public v1.0.1 unified logs and check out the tag for your ZIP (`site-v1.4.1` or `site-v1.4.0`).
 
-复核[历史审计](sanitization-audit-v1.0.0.md)需要获准使用的原版统一日志。重演[修订过程](p2b-candidate.md)还需要获准使用的 Zenodo 原版 PBE 材料包和指定版本的 Python 源文件。[重建已发布的站点](reproducing-site.md)时，请检出 [site-v1.4.0 标签](https://github.com/Yijia-Zhou/AgentResearchTrails/tree/site-v1.4.0)，并使用公开的 v1.0.1 统一日志。
+复核[历史审计](sanitization-audit-v1.0.0.md)需要获准使用的原版统一日志。重演[修订过程](p2b-candidate.md)还需要获准使用的 Zenodo 原版 PBE 材料包和指定版本的 Python 源文件。[重建已发布的站点](reproducing-site.md)时，请使用公开的 v1.0.1 统一日志，并检出与所选 ZIP 对应的标签（`site-v1.4.1` 或 `site-v1.4.0`）。
 
 ## Public access checks / 公开访问核验
 
